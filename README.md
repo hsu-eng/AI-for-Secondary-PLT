@@ -1,0 +1,64 @@
+# AI for Secondary Math
+
+Math games, visualizers and question generators made with AI tools. Each one is a single HTML file that runs in a browser.
+
+**[Open the gallery](https://hsu-eng.github.io/AI-for-Secondary-PLT/)** to try or download any of them.
+
+## Credits
+
+[Alex Freuman](https://teach.freuman.com/regentsbank) made significant contributions to the Regents Bank generators. Visit his site: https://teach.freuman.com/regentsbank
+
+Past exam questions come from New York State Regents Examinations.
+
+## Question generators
+
+Build worksheets, reviews, quizzes and practice exams with answer keys.
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/algebra1.html"><img src="thumbnails/regents-algebra-1.jpg" width="300" alt="Screenshot of Regents Bank · Algebra I"></a> | **Regents Bank · Algebra I**<br>Algebra I · 1.5 MB<br><br>Past Regents questions plus newly generated ones. Build a worksheet or a full practice exam, then print it with its key.<br><br>With significant contributions by [Alex Freuman](https://teach.freuman.com/regentsbank).<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/algebra1.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=regents-algebra-1)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/geometry.html"><img src="thumbnails/regents-geometry.jpg" width="300" alt="Screenshot of Regents Bank · Geometry"></a> | **Regents Bank · Geometry**<br>Geometry · 2.0 MB<br><br>Past Geometry Regents questions with their diagrams, plus new questions that draw their own figures.<br><br>With significant contributions by [Alex Freuman](https://teach.freuman.com/regentsbank).<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/geometry.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=regents-geometry)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/algebra2.html"><img src="thumbnails/regents-algebra-2.jpg" width="300" alt="Screenshot of Regents Bank · Algebra II"></a> | **Regents Bank · Algebra II**<br>Algebra II · 676 KB<br><br>The same worksheet and practice exam builder for Algebra II.<br><br>With significant contributions by [Alex Freuman](https://teach.freuman.com/regentsbank).<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/regents/algebra2.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=regents-algebra-2)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A_V4.5.html"><img src="thumbnails/mathengine-1a.jpg" width="300" alt="Screenshot of MathEngine · Algebra 1A"></a> | **MathEngine · Algebra 1A**<br>Algebra 1A · 441 KB<br><br>Practice sets, reviews, quizzes and a practice final for Algebra 1A, with matching answer keys.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A_V4.5.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=mathengine-1a)** |
+
+## Games
+
+Students solve problems to move the story forward.
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/AXIOM_Algebra1_Student.html"><img src="thumbnails/axiom-algebra-1.jpg" width="300" alt="Screenshot of AXIOM: Algebra 1"></a> | **AXIOM: Algebra 1**<br>Algebra 1 · 17.4 MB · made with Claude<br><br>A 3D role-playing game that covers Algebra 1 in 13 chapters. Players win battles by solving problems.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/AXIOM_Algebra1_Student.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=axiom-algebra-1)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/AXIOM_Algebra_1A_Lite_V1.0.html"><img src="thumbnails/axiom-1a-lite.jpg" width="300" alt="Screenshot of AXIOM: Algebra 1A Lite"></a> | **AXIOM: Algebra 1A Lite**<br>Algebra 1A · 9.4 MB · made with Claude<br><br>Chapters 1 to 5 in a smaller file: expressions, equations, inequalities, functions, lines and systems.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/AXIOM_Algebra_1A_Lite_V1.0.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=axiom-1a-lite)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Vista_Shores_V4_2D.html"><img src="thumbnails/vista-shores.jpg" width="300" alt="Screenshot of Vista Shores"></a> | **Vista Shores**<br>Algebra 1 · 8.2 MB · made with Claude<br><br>A driving game about systems of equations, with lesson videos built in.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Vista_Shores_V4_2D.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=vista-shores)** |
+
+## Visualizers and practice
+
+Show these to the class, or let students explore on their own.
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Zombie_Outbreak_V1.2.html"><img src="thumbnails/zombie-outbreak.jpg" width="300" alt="Screenshot of Zombie Outbreak"></a> | **Zombie Outbreak**<br>Algebra 1 · 2.5 MB · made with Claude<br><br>Exponential growth from one street to the whole world. Try your own equation, release a cure, or compare two outbreaks.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Zombie_Outbreak_V1.2.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=zombie-outbreak)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Bee_Contained_V1.7.html"><img src="thumbnails/bee-contained.jpg" width="300" alt="Screenshot of Bee Contained!"></a> | **Bee Contained!**<br>Algebra 1A · 31 KB<br><br>Type the domain and range to build a snug cage around a graph full of bees.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Bee_Contained_V1.7.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=bee-contained)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Mystery_Picture_Plotting.html"><img src="thumbnails/mystery-picture.jpg" width="300" alt="Screenshot of Mystery Picture Plotting"></a> | **Mystery Picture Plotting**<br>Algebra 1A · 34 KB · made with Claude<br><br>Plot coordinate points to reveal 12 hidden pictures. Each one also prints as a worksheet.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Mystery_Picture_Plotting.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=mystery-picture)** |
+
+## One lesson, three AI models
+
+The Penny Skyscraper asks: would you take \$1,000,000 now, or a penny that doubles every day for 30 days? Compare how each model built it.
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Claude_Code_V3.html"><img src="thumbnails/penny-claude.jpg" width="300" alt="Screenshot of Penny Skyscraper · Claude"></a> | **Penny Skyscraper · Claude**<br>Algebra 1 · 1.2 MB · made with Claude<br><br>A 3D stack of pennies at true height, climbing from a tabletop into orbit.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Claude_Code_V3.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=penny-claude)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_ChatGPT_Astra_V3.html"><img src="thumbnails/penny-chatgpt.jpg" width="300" alt="Screenshot of Penny Skyscraper · ChatGPT"></a> | **Penny Skyscraper · ChatGPT**<br>Algebra 1 · 35 KB · made with ChatGPT<br><br>An illustrated version with landmarks for scale and a linked graph, table and equation.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_ChatGPT_Astra_V3.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=penny-chatgpt)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Gemini_Neon.html"><img src="thumbnails/penny-gemini.jpg" width="300" alt="Screenshot of Penny Skyscraper · Gemini"></a> | **Penny Skyscraper · Gemini**<br>Algebra 1 · 129 KB · made with Gemini<br><br>A neon version that sets the doubling penny beside a \$100,000-a-day plan.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Gemini_Neon.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=penny-gemini)** |
+
+## Teacher tool
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/HTML_Notepad_V2.html"><img src="thumbnails/html-notepad.jpg" width="300" alt="Screenshot of HTML Notepad"></a> | **HTML Notepad**<br>Any class · 7 KB<br><br>Paste code from an AI chat, preview it, and save it as an HTML file.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/HTML_Notepad_V2.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=html-notepad)** |
+
+## Using the files
+
+- **Download** saves the HTML file. Open it in Chrome or another browser.
+- To keep the course tabs in the Regents Bank working, save `algebra1.html`, `geometry.html` and `algebra2.html` in the same folder.
+- Vista Shores loads its fonts from Google Fonts, so it looks slightly different offline.

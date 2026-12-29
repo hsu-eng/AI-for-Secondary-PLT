@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Penny Skyscraper • Growth Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091525;color:#f6f8fc;font:15px/1.42 system-ui,sans-serif;--gold:#ffb477;--blue:#196b94;--ink:#112338;font-variant-numeric:tabular-nums}button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:#ef9453}button,select{background:none;border:1px solid #ffffff38;border-radius:9px;min-height:40px;padding:7px 12px;font-weight:600}button:hover,select:hover{background-color:#8198ac25}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #36bfff;outline-offset:2px}button svg,header svg{height:20px;width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}header,.row,footer,nav,.between{display:flex;align-items:center;gap:9px}.between,header{justify-content:space-between}header{padding:11px 2.2vw;border-bottom:1px solid #ffffff20}header button{border-color:transparent;padding:7px 9px}h1{font:600 clamp(18px,2vw,27px) Georgia;margin:0;letter-spacing:-.6px}#logo{width:37px;height:37px;color:var(--gold)}main{display:grid;grid-template-columns:1fr clamp(370px,32vw,480px);min-height:515px;height:calc(100dvh - 151px)}#scene{position:relative;overflow:hidden;background:#132440}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;left:4%;right:4%;top:5%;pointer-events:none}.overlay button{pointer-events:auto;background:#101e36ba}.caps{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750}#stage{color:#ffcb9f}#day{font-size:clamp(32px,4vw,58px);line-height:1.15;letter-spacing:-2px;font-weight:650}#day small{font:500 18px system-ui;letter-spacing:0;color:#d1ddeb}.stats{position:absolute;bottom:0;width:100%;padding:32px 4% 15px;background:linear-gradient(transparent,#061222ec 40%);display:flex;justify-content:space-between;align-items:end}.stats b{font-size:clamp(19px,2vw,31px);display:block}.stats div+div{text-align:right}.stats .caps{color:#ffca97}
+aside,dialog{background:#f8f7f3;color:var(--ink);padding:clamp(16px,2vw,32px);overflow:auto}aside button,dialog button,dialog select{border-color:#b7c5ce}aside{display:flex;flex-direction:column;justify-content:safe center}h2{font:600 clamp(29px,2.7vw,42px)/1.07 Georgia;letter-spacing:-1px;margin:14px 0}p{margin:9px 0 15px}aside .caps,dialog .caps{color:#935022}#intro button.offer{display:block;width:100%;text-align:left;padding:15px 17px;margin:12px 0;background:white;border:1px solid #ced5d9;border-radius:13px}#intro button.offer:hover{border-color:#ad5726;background:#fff3e8}.offer b{font-size:20px}.offer span{display:block;font-weight:450;color:#43566a}.offer:before{content:'→';float:right;font-size:23px}.link{border:none;color:#155e83;text-decoration:underline;padding:5px}.money{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 12px}.money button{text-align:left;padding:10px 7px;font-size:12px}.money b{display:block;font-size:clamp(15px,1.35vw,21px);letter-spacing:-.6px}.money [aria-pressed=true]{background:#ffead7;border-color:#b25518;color:#823506;box-shadow:inset 0 0 0 1px #b25518}nav{gap:0;background:#e3e7e9;padding:3px;border-radius:10px;margin:12px 0}nav button{flex:1;border:none;min-height:34px;padding:5px}nav [aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}#rep{height:clamp(188px,30vh,320px);overflow:auto;font-size:14px}#rep svg{width:100%;height:calc(100% - 32px);display:block;touch-action:pan-y;cursor:crosshair}table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}td,th{padding:6px}th{position:sticky;top:0;background:#e5eaec}tr.active{background:#ffdfbf}td button{min-height:29px;padding:2px 8px}#prompt{border-top:1px solid #ccd3da;margin-top:10px;padding-top:11px;font-size:14px}#prompt button{margin-top:6px}.formula{font:22px Georgia;margin:5px 0}.legend{font-size:12px;font-weight:650;color:#a0440b}.blue{color:var(--blue)}footer{height:85px;padding:10px 2vw;gap:14px;border-top:1px solid #ffffff26}#timeline{flex:1;min-width:80px}input[type=range]{width:100%;margin:0;height:28px;display:block}#ticks{font-size:11px;position:relative;height:15px;margin:0 8px;color:#c5d4e1}#ticks span{position:absolute;transform:translateX(-50%)}.primary,button.primary:hover{background:var(--gold);color:#251508;border-color:transparent}button.primary:hover{filter:brightness(1.07)}footer button{min-height:45px}select option{color:#13243a;background:white}dialog{border:0;max-width:min(92vw,475px);max-height:90dvh;border-radius:18px}dialog::backdrop{background:#041121aa;backdrop-filter:blur(4px)}dialog label{display:block;margin:14px 0}dialog input[type=number]{width:125px;padding:7px;border:1px solid #95a6b6;border-radius:6px}details{font-size:14px;margin:16px 0}summary{cursor:pointer;font-weight:bold}#result{margin-top:15px}.muted{color:#546579;font-size:13px}
+@media(max-height:710px){aside{padding:13px 17px}nav{margin:7px 0}#rep{height:181px}.money{margin:5px 0}.money button{padding:6px}#prompt{margin-top:5px;padding-top:5px}}
+@media(max-width:920px){.wide{display:none}footer,.row{gap:5px}header button{padding:6px}footer{gap:8px}main{grid-template-columns:1fr 348px}}
+@media(max-width:760px){main{display:flex;flex-direction:column;height:auto;min-height:0}#scene{height:clamp(355px,54dvh,540px)}aside{overflow:visible;padding:20px}footer{position:sticky;bottom:0;background:#091525;flex-wrap:wrap;height:auto;justify-content:center;padding:4px 8px 8px;gap:5px}#timeline{order:-1;flex-basis:100%}footer button,footer select{padding:6px 7px;min-height:39px}header{padding:6px 9px}header .row{gap:1px}#logo{width:26px}.caps{font-size:10px}.stats{padding-bottom:9px}h1{max-width:118px;line-height:1}#rep{height:250px}.money b{font-size:17px}#jump{max-width:78px}header button{padding:4px}#predict{padding:5px 8px}.stats b{font-size:18px}}
+@media(max-width:370px){footer{gap:3px}footer button,footer select{font-size:13px;padding:5px}#jump{max-width:65px}.money b,.stats b{font-size:15px}aside{padding:14px}}
+#ratio{position:absolute;top:7%;left:50%;transform:translateX(-50%);color:#ffe0b5;font-size:14px;font-weight:600;text-align:center;max-width:40%}
+@media(max-width:1050px){#ratio{display:none}}
+#focusGraph{font-size:12px;color:#13597c;min-height:27px;padding:3px 7px}
+@media(max-width:760px){footer{display:grid;grid-template-columns:1.12fr .58fr 1.35fr .86fr 1.1fr}footer #timeline{grid-column:1/-1}footer button,footer select{min-width:0;padding:3px;font-size:13px;max-width:none!important}footer #next{font-size:0}footer #next:after{content:'Next →';font-size:13px}}
+@media(min-width:761px) and (max-height:665px){main{height:calc(100dvh - 116px);min-height:420px}footer{height:63px}header{padding:6px 2vw}#rep{height:154px}#prompt{font-size:13px}#intro h2{font-size:27px}#intro button.offer{margin:8px 0;padding:10px 13px}}
+</style></head>
+<body>
+<header><div class="row"><svg id="logo" viewBox="0 0 36 36"><ellipse cx="18" cy="8" rx="14" ry="5"/><path d="M4 8v19a14 5 0 0 0 28 0V8M4 14a14 5 0 0 0 28 0M4 20a14 5 0 0 0 28 0"/></svg><h1>The Penny Skyscraper</h1></div>
+<div class="row"><button id="reset" title="Restart and vote" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg> <span class="wide">Restart</span></button>
+<button id="settings" title="Settings and model notes" aria-label="Settings and model notes"><svg viewBox="0 0 24 24"><path d="M3 7h7m4 0h7M3 17h11m4 0h3"/><circle cx="12" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg></button>
+<button id="download" title="Download HTML" aria-label="Download HTML"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> <span class="wide">Download HTML</span></button>
+<button id="full" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
+<main><section id="scene"><canvas id="view" role="img"></canvas>
+<div class="overlay between"><div><div class="caps" id="stage"></div><div id="day"></div></div><button id="predict">Predict ↗</button></div>
+<div id="ratio"></div><div class="stats"><div><span class="caps" id="kind"></span><b id="count" aria-live="polite"></b></div><div><span class="caps">Stack height</span><b id="height"></b></div></div></section>
+<aside><div id="intro"><div class="caps">The 30-day challenge</div><h2>Which offer would<br>you take?</h2><p>You can only choose one. Make your pick and explain your reasoning.</p>
+<button class="offer" id="million"><b>$1,000,000 now</b><span>One payment. It’s yours to keep.</span></button>
+<button class="offer" id="penny"><b>A penny that doubles</b><span>Get 1¢ today, 2¢ tomorrow, 4¢ the next day… Keep every payment for 30 days.</span></button>
+<button class="link" id="skip">Explore without voting →</button></div>
+<div id="lab" hidden><div class="between"><span class="caps">Choose what to stack</span><button class="link" id="vote">Vote</button></div>
+<div class="money"><button id="daily">Today’s pay<b></b></button><button id="total">Total earned<b></b></button></div>
+<div id="compare"></div>
+<nav><button>Graph</button><button>Table</button><button>Equation</button></nav><div id="rep"></div><div id="prompt"></div></div></aside></main>
+<footer><button id="play" class="primary">▶ Play</button><button id="prev" aria-label="Previous day">←</button><button id="next" aria-label="Next day">Next day →</button><div id="timeline"><input type="range" id="range" min="1" max="30" value="1" aria-label="Day"><div id="ticks"></div></div>
+<select id="speed" aria-label="Playback speed"><option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="500">2×</option></select>
+<select id="jump" aria-label="Jump to day"><option value="">Jump to…</option><option value="1">1 · Penny</option><option value="7">7 · Desk</option><option value="11">11 · Human</option><option value="16">16 · City</option><option value="19">19 · Skyline</option><option value="23">23 · Peaks</option><option value="27">27 · Space</option><option value="30">30 · Finale</option></select></footer>
+<dialog id="modal"><div class="between"><span class="caps" id="topic"></span><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),source='<!doctype html>\n'+document.documentElement.outerHTML,
+fmt=n=>n.toLocaleString('en-US'),cash=n=>'$'+Math.floor(n/100).toLocaleString('en-US')+'.'+String(n%100).padStart(2,'0'),
+pay=d=>2**(d-1),sum=d=>2**d-1,meters=n=>n*152/100000,
+lengthText=m=>{let k=m>=1000?1000:m>=1?1:m>=.1?.01:.001;return (m/k).toLocaleString('en-US',{maximumFractionDigits:2})+({1000:' km',1:' m',0.01:' cm',0.001:' mm'})[k]};
+let solo=false,day=1,total=false,tab=0,wage=100,vote='',timer=0,quiet=matchMedia('(prefers-reduced-motion: reduce)').matches,sound=false,ctx,forecast=null;
+const coins=d=>total?sum(d):pay(d),fixed=d=>100*wage*(total?d:1);
+const refs=[
+[.016,'Paper · 50 sheets',.005,'paper'],[.056,'Eraser',.025,'eraser'],[.16,'Coffee mug',.10,'mug'],[.52,'Water bottle',.26,'bottle'],[2.5,'Person',1.75,'person'],[10,'House',7,'house'],[38,'Pine tree',25,'pine'],[155,'Office tower',100,'office'],[1200,'Empire State',443,'empire'],[2700,'Mountain',2000,'peak'],[14500,'Everest',8849,'peak'],[38000,'Jet cruise',11000,'jet'],[175000,'Space boundary',100000,'line'],[Infinity,'ISS orbit',408000,'iss']];
+const ref=m=>refs.find(r=>m<=r[0]);
+const C=$('view'),g=C.getContext('2d'),bg=document.createElement('canvas'),transition=document.createElement('canvas');let W,H,D,key='',frame=0,lastM=.00152,lastN=1;
+let seed=5;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function grad(x,y,u,v,...colors){let a=g.createLinearGradient(x,y,u,v);colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));return a}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function oval(x,y,w,h,c){g.beginPath();g.ellipse(x,y,Math.abs(w),Math.abs(h),0,0,7);g.fillStyle=c;g.fill()}
+function path(a,c,l=0){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);if(l){g.strokeStyle=c;g.lineWidth=l;g.stroke()}else{g.fillStyle=c;g.fill()}}
+function glow(x,y,r,c){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(1,'transparent');oval(x,y,r,r,a)}
+function tree(x,y,h,c){rect(x-h*.016,y-h*.5,h*.032,h*.5,c);for(let i=0;i<13;i++){let a=h*(.05+i*.012),b=y-h+i*h*.057;path([x,b,x-a,b+h*.24,x,b+h*.195,x+a,b+h*.24],c)}}
+function landscape(zone){
+seed=121;let space=zone>=4,city=zone==2,desk=zone==0;
+rect(0,0,W,H,grad(0,0,0,H*.79,...(space?['#030915','#08152e','#10284c','#216198']:['#091a33','#264677','#9d7794','#ffac7a','#ffe2a4'])));
+for(let i=0;i<550;i++){let x=rand()*W,y=rand()*H*(space?.83:.48);g.globalAlpha=rand()*.83;oval(x,y,rand()**5*1+.35,.7,'white')}g.globalAlpha=1;
+let x=W*.78,y=H*.245,s=Math.min(W,H)*.037;
+glow(x,y,s*4,'#fff3c656');oval(x,y,s,s,'#fff0ca');for(let i=0;i<40;i++){let a=rand()*6.28,b=rand()*s*.8;oval(x+Math.cos(a)*b,y+Math.sin(a)*b,rand()*s*.15,rand()*s*.12,'#c4916228')}
+if(space){
+for(let i=0;i<1150;i++){
+let x=rand()*W,y=H*(.54-.46*x/W+(rand()+rand()+rand()-1.5)*.21);
+if(i%30===0)glow(x,y,rand()*70+15,'#847aff15');
+oval(x,y,rand()*.75,rand()*.8,'#d3e3ff7a')
+}
+for(let i=0;i<14;i++){let x=rand()*W,y=rand()*H*.67;glow(x,y,9,'#b5dfff77');path([x-3,y,x+3,y],'#ecfbffac',.6);path([x,y-4,x,y+4],'#ecfbffac',.6)}
+let R=W*1.5,Y=H*.8+R;
+g.save();g.shadowColor='#51ddff';g.shadowBlur=28;oval(W/2,Y,R,R,'#ebffff');g.restore();oval(W/2,Y+4,R,R,grad(0,H*.8,0,H,'#78dbff','#1463ac','#041633'));
+g.save();g.clip();
+for(let j=0;j<32;j++){let x=rand()*W,y=H*(.8+rand()*.17);for(let i=0;i<100;i++){x+=rand()*10-4;y+=rand()*3-1.5;oval(x,y,rand()*14,rand()*3,'#bfdeef19')}}
+for(let i=0;i<1400;i++){let X=rand()*W;oval(X,H*(.81+rand()*.24)+12*Math.sin(X*.035),rand()*22,rand()*2,'#d5ffff26')}g.restore();
+}else{
+for(let i=0;i<70;i++){let a=rand()*W,b=H*(.31+rand()*.36);oval(a,b,rand()*W*.19,rand()*3,'#ffd6bd20')}
+for(let j=0;j<4;j++){
+let a=[0,H];for(let i=0;i<=W+4;i+=4){let t=i/W;let q=.53+j*.062-.105*Math.cos(t*6.28)+.045*Math.sin(t*15+j*4)+.016*Math.sin(t*44+j)+rand()*.012;
+a.push(i,q*H);if(j===3&&!city&&rand()<.65)tree(i,q*H+3,rand()*H*.085,'#142539')}
+path([...a,W,H],['#896682','#614f70','#353b5c','#142539'][j])}
+if(city)for(let j=0;j<3;j++)for(let i=0;i<W;){let w=11+rand()*40,h=(.05+rand()*.29-j*.04)*H,y=.82*H-h;rect(i,y,w,h,['#514463','#292e49','#111f35'][j]);rect(i+4,y-6,w*.5,8,'#283048');for(let a=3;a<w-3;a+=5)for(let b=4;b<h;b+=7)if(rand()<.31)rect(i+a,y+b,2,3,'#ffd18a99');i+=w+3}
+if(city){
+for(let i=0;i<9;i++){let x=rand()*W,y=H*(.48+rand()*.24);rect(x,y,1,H*.8-y,'#2a2634');rect(x-3,y+24,7,H*.8-y-24,'#2a2634');glow(x,y,6,'#ff3216');oval(x,y,1,1,'#ffc199')}
+}
+if(desk){let t=H*.675;rect(0,t,W,H-t,grad(0,t,0,H,'#de9166','#88452f','#361e24','#171724'));for(let i=0;i<1500;i++){let x=rand()*W,y=t+rand()*H*.32;rect(x,y,rand()*160,rand()*1.6,i%2?'#ffce9523':'#15081932')}for(let i=-3;i<6;i++)path([W*(.5+i*.25),t,W*(.5+i*.55),H],'#2f151677',2)}
+else rect(0,H*.8,W,H*.2,grad(0,H*.8,0,H,'#121f36','#273951','#081220'));
+}
+for(let i=0;i<W*H/25;i++)rect(rand()*W,rand()*H,1,1,'#ffffff0d')
+}
+function face(x,y,r,tilt){
+g.save();g.translate(x,y);g.scale(r/100,r*tilt/100);
+let metal=grad(-80,-76,74,88,'#fff2bc','#e49758','#994024','#fda56a','#ffdc9e','#883a24');
+oval(0,0,100,100,metal);oval(0,0,97,97,'#8f4022');oval(0,-1,95,95,metal);
+if(r>35){
+for(let i=0;i<96;i++){g.rotate(Math.PI/48);oval(0,89,1.25,2.1,'#813317');oval(0,88,1,1.7,'#ffce89')}
+seed=31;for(let i=0;i<2300;i++){let a=rand()*6.28,b=rand()*87;rect(b*Math.cos(a),b*Math.sin(a),.85,.85,i%2?'#49180b35':'#ffe9af44')}
+for(let j of [-1,1]){g.save();g.scale(j,1);for(let i=0;i<11;i++){g.save();g.rotate(.31+i*.175);path([0,70,6,67,13,68,0,72,-6,71],'#853618');path([0,69,6,66,13,67,0,71,-6,70],'#ffd290');path([0,70,8,61,14,59,9,66],'#9d431f');path([0,69,8,60,14,58,9,65],'#ffce90');g.restore()}g.restore()}
+g.textAlign='center';function relief(t,y,f){g.font='bold '+f+'px Georgia';for(let [dy,c] of [[2.6,'#692710'],[-1.5,'#ffefb8'],[0,metal]]){g.fillStyle=c;g.fillText(t,0,y+dy)}}
+relief('1',12,90);relief('C E N T',42,19);relief('★  ★  ★',-57,14);
+}g.restore()
+}
+function stack(x,y,h,r,n,hero){
+let tilt=hero?.45:Math.min(.19,6/r),th=h/n;
+let metal=grad(x-r,0,x+r,0,'#733018','#ef8a48','#ffdb90','#ba5929','#84341b','#ec8e54','#ffcc83','#9c4022');
+g.save();if(!hero&&r<12){g.shadowBlur=12;g.shadowColor='#ff883b'}
+oval(x,y,r,r*tilt,metal);rect(x-r,y-h,r*2,h,metal);g.restore();
+let step=th<2?3:th;
+for(let i=0;i<h-.01;i+=step){let t=y-i;g.beginPath();g.ellipse(x,t,r,tilt*r,0,0,Math.PI);g.lineWidth=Math.min(2,step*.23);g.strokeStyle=th<2?'#66221070':'#612315';g.stroke();g.strokeStyle='#ffdf9b9c';g.beginPath();g.ellipse(x,t-Math.min(2,step*.25),r,tilt*r,0,0,Math.PI);g.stroke()}
+face(x,y-h,r,tilt);
+}
+function object(type,x,y,h){
+g.save();g.translate(x,y);g.scale(h/100,h/100);seed=427;
+let pale='#f4e8cc',dark='#16243b',shade='#849aaf',gold='#ffd591';
+if(type==='paper'||type==='eraser'){
+let w=type==='paper'?145:83;
+rect(-w,-100,2*w,100,grad(-w,0,w,0,pale,'#fffdf4','#cec1b5'));
+if(type==='paper')for(let i=0;i<50;i++)rect(-w,-i*2,2*w,.65,'#9a8274');else{rect(-w,-100,100,100,'#b34d36');rect(-w,-94,100,5,pale);rect(-w,-12,100,5,pale)}
+}else if(type==='mug'||type==='bottle'){
+let m=type==='mug',w=m?44:14;
+if(m){oval(44,-51,28,35,'#0e3947');oval(44,-51,20,26,'#a77871')}else{rect(-7,-100,14,13,dark);path([-7,-87,-14,-77,14,-77,7,-87],shade)}
+rect(-w,m?-96:-78,w*2,m?92:75,grad(-w,0,w,0,'#08354a','#3c92a3','#1f6279','#092835'));oval(0,-4,w,4,'#103343');oval(0,m?-96:-78,w,m?4:1,pale);if(m)oval(0,-96,41,3,'#402621');else rect(-14,-50,28,20,pale)
+}else if(type==='person'){
+oval(0,-93,5,7,dark);path([-3,-88,-4,-84,-11,-81,-15,-49,-12,-43,-7,-69,-7,-47,-10,-4,-14,0,-5,0,0,-37,5,0,13,0,9,-4,8,-47,7,-69,12,-43,15,-49,11,-81,4,-84,3,-88],dark);path([-11,-81,0,-85,11,-81,10,-52,-9,-52],'#b84c24')
+}else if(type==='house'){
+rect(-50,-59,100,59,'#ebe0c6');for(let i=0;i<14;i++)rect(-50,-i*4,100,.6,'#ad988c');path([-58,-57,0,-100,58,-57],dark);rect(-9,-33,18,33,dark);for(let i of [-32,32]){rect(i-10,-40,20,24,dark);rect(i-8,-38,16,20,gold);rect(i-1,-39,2,22,dark);rect(i-9,-30,18,2,dark)}
+}else if(type==='pine'){tree(0,0,100,'#092e33');tree(-1,-2,95,'#15504d')}
+else if(type==='office'||type==='empire'){
+const emp=type==='empire';
+for(let [w,b,t] of emp?[[14,0,10],[11,10,18],[9,18,69],[7,69,76],[5,76,81],[2,81,86],[.5,86,100]]:[[20,0,100]]){
+rect(-w,-t,w*2,t-b,grad(-w,0,w,0,'#ffc489','#c28d71','#524361','#242b49'));rect(-w,-t,w*2,.65,pale);
+for(let i=-w+1;i<w;i+=1.7)for(let j=b+1;j<t-1;j+=2)rect(i,-j,.82,1.2,rand()<.35?gold:dark)}
+}else if(type==='peak'){
+path([-110,0,-59,-42,-43,-48,-24,-78,-14,-81,0,-100,8,-94,24,-63,34,-61,94,0],'#536687');
+path([0,-100,-13,-61,-10,-55,-46,0,94,0,34,-61,24,-63,8,-94],'#243755');
+path([-55,-43,-24,-78,-14,-81,0,-100,-8,-72,-22,-48,-20,-62,-38,-42,-32,-56],'#fff0da');
+path([0,-100,8,-94,24,-63,34,-61,56,-33,19,-55,14,-51,6,-76,1,-69],'#adc2dc');
+for(let i=0;i<60;i++){let a=rand()*60-30,b=-70+Math.abs(a)*1.3+rand()*26;path([a,b,a*1.4+rand()*8,b+13,a*2,0],'#a6b9d333',rand()*2)}
+}else{
+path([-W*100/h,-100,W*100/h,-100],'#ace7ff99',.6);
+let k=Math.min(1,165/h);g.translate(0,-100);g.scale(k,k);
+if(type==='jet')path([-27,0,-32,-8,-28,-8,-20,-2,-5,-2,-16,-14,-10,-14,6,-2,20,-2,27,1,20,3,6,3,-12,13,-16,13,-4,3,-21,3],pale);
+if(type==='iss'){g.rotate(-.27);rect(-33,-1,66,2,shade);for(let i of [-32,-20,11,23]){rect(i,-16,9,32,gold);for(let j=-15;j<16;j+=3)rect(i+.4,j,8,2.4,'#384981')}rect(-5,-8,10,17,pale);rect(-12,-3,24,6,shade)}
+}g.restore()
+}
+function draw(m,n,r,hero,alpha=1,zoom=1,lift=0){
+let idx=refs.indexOf(r),zone=idx<4?0:idx<7?1:idx<9?2:idx<11?3:4;
+if(key!==zone){landscape(zone);bg.width=C.width;bg.height=C.height;bg.getContext('2d').drawImage(C,0,0);key=zone}
+else g.drawImage(bg,0,0,W,H);
+let narrow=W<500,base=H*(hero?.62:zone===0?.76:.8),x=W*(hero?.5:.29),X=W*.71,room=H*.455;
+let scale=zoom*room/Math.max(m,r[2],.018),h=m*scale,radius=Math.min(W*.155,Math.max(7,.009525*scale));
+function label(t,x,y,color='#fff'){
+g.font='600 '+(narrow?12:14)+'px system-ui';let w=g.measureText(t).width+18;
+x=Math.max(w/2+4,Math.min(W-w/2-4,x));g.fillStyle='#071527df';g.beginPath();g.roundRect(x-w/2,y-13,w,26,6);g.fill();g.fillStyle=color;g.textAlign='center';g.fillText(t,x,y+5)}
+if(hero){radius=Math.min(W*.32,H*.335);h=radius*.16;oval(x,base+radius*.11,radius*1.14,radius*.5,'#2c101277');stack(x,base,h,radius,1,true);label('1 penny  •  1.52 mm thick',x,H*.28,'#ffd09d');return}
+let rh=r[2]*scale,yy=base-rh;
+g.save();g.globalAlpha=alpha;
+if(idx<9)oval(X,base,Math.min(W*.18,rh*.45),5,'#03081470');
+let squeeze=Math.min(1,W*.195/(rh*[1.45,.83,.72,.14,.14,.58,.24,.2,.14,1.10,1.10,.4,.4,.4][idx]));
+if(idx<11){g.translate(X,0);g.scale(squeeze,1);g.translate(-X,0)}
+object(r[3],X,base,rh);
+g.restore();
+g.setLineDash([4,5]);path([W*.07,base-h,W*.94,base-h],'#ffdb9988',1);g.setLineDash([]);
+path([W*.07,base,W*.94,base],'#fff6',1);
+oval(x,base,radius*1.28,Math.min(11,radius*.24),'#050d19a8');
+if(lift&&n<=64&&n>1){
+let one=h/n;
+stack(x,base,h-one,radius,n-1,false);
+stack(x,base-h+one-lift,one,radius,1,false)
+}else stack(x,base,h,radius,n,false);
+label(lengthText(m),x,base-h-25-lift,'#ffc390');
+label(r[1]+' · '+lengthText(r[2]),X,yy-(idx===13?38:25));
+if(day>1&&m===lastM&&h>82){
+let py=base-meters(coins(day-1))*scale;
+path([x-radius-6,py,x+radius+6,py],'#fff9d8',2);
+if(W>465&&radius<W*.10)label('Day '+(day-1),x-radius-43,py);
+}
+if(idx>=4){let a=W*.066;path([a,base,a,base-room],'#d1e7ff88',1);for(let i=0;i<=10;i++)rect(a,base-i*room/10,i%5?5:11,1,'#ecf7ffab')}
+}
+function renderScene(animate){
+cancelAnimationFrame(frame);let n=coins(day),m=meters(n),r=ref(m),start=lastM,N=lastN;lastM=m;lastN=n;
+C.setAttribute('aria-label',n===1?'One penny in close-up':lengthText(m)+' stack compared with '+r[1]+' at '+lengthText(r[2]));
+if(!animate||quiet||m===start||n===1)return draw(m,n,r,n===1);
+let t0=performance.now(),oldZone=key;
+let old=transition;if(N===1||ref(start)!==r){old.width=C.width;old.height=C.height;old.getContext('2d').drawImage(C,0,0)}
+function tick(t){let p=Math.min(1,Math.max(0,(t-t0)/460)),q=p*p*(3-2*p),a=Math.round(N*(n/N)**q);
+let lift=0;if(n>N&&n<=64&&p>0){let phase=p*Math.min(6,n-N);a=N+Math.ceil(phase)*(n-N)/Math.min(6,n-N);a=Math.round(a);lift=p===1?0:Math.sin(Math.PI*(phase%1))*H*.045}
+draw(meters(a),a,r,false,ref(start)===r?1:p,1-.12*Math.sin(Math.PI*p),lift);
+if(p<.57&&(key!==oldZone||N===1||ref(start)!==r)){g.save();g.globalAlpha=(1-p/.57)**2;g.drawImage(old,0,0,W,H);g.restore()}
+if(p<1)frame=requestAnimationFrame(tick)}
+frame=requestAnimationFrame(tick)
+}
+new ResizeObserver(()=>{W=C.clientWidth;H=C.clientHeight;if(!W||!H)return;D=Math.min(devicePixelRatio,1.65,Math.sqrt(2200000/(W*H)));C.width=Math.round(W*D);C.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);key='';renderScene(false)}).observe(C);
+function graph(){
+let max=Math.max(solo?0:fixed(day),coins(day)),b=10**Math.floor(Math.log10(max));max=Math.ceil(max/b*2)*b/2;
+let X=d=>52+264*(d-1)/Math.max(1,day-1),Y=c=>142-127*c/max;
+let svg='<svg viewBox="0 0 330 170" role="img" aria-label="Dollars by day through day '+day+'">';
+for(let i=0;i<=4;i++){let y=Y(max*i/4),v=max*i/400;
+let label=v<1&&v>0?+(v*100).toFixed(3)+"¢":v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1000?+(v/1000).toFixed(2)+'k':+v.toFixed(3);
+svg+='<path d="M52 '+y+'H316" stroke="#c9d2d7"/><text x="48" y="'+(y+4)+'" font-size="10.5" text-anchor="end">'+(v<1&&v>0?"":"$")+label+'</text>'}
+for(let d=1;d<=day;d++){if(d===day||d===1||d%Math.ceil(day/6)===0&&day-d>day/14&&d-1>day/15)svg+='<text x="'+X(d)+'" y="159" font-size="12" text-anchor="middle">'+d+'</text>'}
+for(let f of solo?[coins]:[fixed,coins]){
+let pts='',marks='',color=f===fixed?'#196b94':'#b44f13';
+for(let d=1;d<=day;d++){let x=X(d),y=Y(f(d));pts+=x+','+y+' ';marks+='<circle cx="'+x+'" cy="'+y+'" r="'+(d===day?4:2.4)+'"><title>Day '+d+' · '+cash(f(d))+'</title></circle>'}
+svg+='<g fill="'+color+'"><polyline points="'+pts+'" stroke="'+color+'" stroke-width="2" '+(f===fixed?'stroke-dasharray="5 3"':'')+' fill="none"/>'+marks+'</g>'}
+$('rep').innerHTML='<div class="legend"><div class="between"><span>● Penny '+(solo?'':'　<span class="blue">┄ Wage</span>')+'　<span class="muted">Day →</span></span><button id="focusGraph">'+(solo?'Show wage':'Penny only')+'</button></div></div>'+svg+'</svg>';
+$('rep').querySelector('svg').onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());go(Math.max(1,Math.min(day,1+Math.round((p.x-52)*(day-1)/264))))}
+}
+function represent(){
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+let el=$('rep');el.scrollTop=0;
+if(tab===0)return graph();
+if(tab===1){
+el.innerHTML='<table><thead><tr><th>Day</th><th>Today</th><th>Total</th><th>Wage '+(total?'total':'today')+'</th></tr></thead><tbody>'+Array.from({length:day},(_,i)=>{let d=i+1;return '<tr class="'+(day===d?'active':'')+'"><td><button data-day="'+d+'">'+d+'</button></td><td>'+cash(pay(d))+'</td><td>'+cash(sum(d))+'</td><td>'+cash(fixed(d))+'</td></tr>'}).join('')+'</tbody></table>';el.scrollTop=el.scrollHeight;return}
+let d=day;
+el.innerHTML=(total?'<strong>Total pennies through day d</strong><div class="formula">T(d) = 2<sup>d</sup> − 1</div>'+(d===1?"One payment of 1 penny":d<=5?Array.from({length:d},(_,j)=>2**j).join(' + ')+' = '+fmt(sum(d)):'Add every daily payment through day '+d)+'. That’s one penny less than the next payment if doubling continues.<div class="formula">2<sup>'+d+'</sup> − 1 = '+fmt(sum(d))+'</div>':'<strong>Exponential growth · pennies on day d</strong><div class="formula">P(d) = 1 · 2<sup>d − 1</sup></div>Start at 1. Double '+(d-1)+' time'+(d===2?'':'s')+'.<div class="formula">'+(d<=5?'1'+' × 2'.repeat(d-1)+' = ':'')+'2<sup>'+(d-1)+'</sup> = '+fmt(pay(d))+'</div>')+'<div class="blue">'+(total?'Linear growth · dollars earned':'Fixed pay · dollars per day')+'<br>'+(total?'L(d) = '+wage+'d. On day '+d+', '+cash(fixed(d)):'W(d) = $'+wage+' every day')+'</div>'
+}
+function promptText(){
+if(day===30)return 'The payments add up to <b>'+cash(sum(30))+'</b>. '+(vote?'You chose '+vote+'. ':'')+'<button class="link" id="review">See the outcome →</button>';
+if(day===27||day===28)return day===27?'The total just passed $1 million. Did today’s payment also pass it?':'Today’s payment just passed $1 million. Why did the total get there first?';
+if(day===1&&total)return 'Which plan adds the same amount each day? Which plan doubles its daily payment?';
+if(day===1)return 'Why is the exponent zero on day 1? Open Equation to check.';
+if(day<7&&total)return 'From one day to the next, double the total and add one penny. Why does that work?';
+if(day<7)return 'How many times have you doubled since day 1? Check Equation.';
+if(day<16)return total?'Which plan has a constant difference in total earnings?':'Which plan has a constant daily payment? Switch to Total earned to see linear growth.';
+if(total&&day>1&&fixed(day)<sum(day)&&fixed(day-1)>=sum(day-1))return 'The penny total just overtook the wage total. How can you check the crossover in the table?';
+if(day<22)return 'Switch between today and total. Why is the total almost twice today’s pay?';
+return total?'If you add tomorrow’s payment, will the total exactly double?':'How many more doublings would make the stack over 10 times as tall?'
+}
+function update(animate=false){
+let n=coins(day),m=meters(n),i=refs.indexOf(ref(m));
+$('ratio').textContent=day===1?'':(m/ref(m)[2]).toLocaleString('en-US',{maximumFractionDigits:2})+'× '+ref(m)[1].replace('Paper · 50 sheets','paper height');
+$('predict').textContent=day===30?'Outcome ↗':'Predict ↗';
+$('stage').textContent=day===1?'Macro view':i<4?'Tabletop':i<7?'Street level':i<9?'City skyline':i<11?'Mountain range':i<12?'Atmosphere':'Near space';
+$('day').innerHTML='Day '+day+' <small>/ 30</small>';$('range').value=day;$('prev').disabled=day===1;$('next').disabled=day===30;
+$('count').textContent=fmt(n)+(n===1?' penny':' pennies');$('height').textContent=lengthText(m);
+$('kind').textContent=total?'All payments':'Today’s payment';
+for(let id of ['daily','total']){let t=id==='total';$(id).setAttribute('aria-pressed',total===t);$(id).firstElementChild.textContent=cash(t?sum(day):pay(day))}
+$('compare').innerHTML='<div class="between blue"><strong>Fixed wage · $'+fmt(wage)+'/day</strong><b>'+cash(fixed(day))+'</b></div><div class="muted">'+(total?'Total adds $'+fmt(wage)+' each day.':'Daily pay is constant.')+' '+(tab===0?'Axes rescale.':'')+'</div>';
+$('prompt').innerHTML='<span class="caps">Discuss</span>　'+promptText();
+if(!$('lab').hidden)represent();if(W)renderScene(animate);$('play').textContent=timer?'Ⅱ Pause':day===30?'↻ Replay':'▶ Play';
+}
+function stop(){clearTimeout(timer);timer=0;$('play').textContent=day===30?'↻ Replay':'▶ Play'}
+function enter(){ $('intro').hidden=true;$('lab').hidden=false }
+function go(d,animate=true,auto=false){if(!auto){stop();if(forecast&&d>forecast.d)forecast=null}enter();day=Math.min(30,Math.max(1,d));update(animate);if(animate&&sound)chime();
+if(forecast&&day===forecast.d){stop();let {d,guess,mode}=forecast;forecast=null;let a=(mode?sum:pay)(d);
+show('Prediction check','<h2>Day '+d+'</h2><p>You predicted '+fmt(guess)+' pennies '+(mode?'in total':'for today')+'.</p><p>Actual count <b>'+fmt(a)+'</b> ('+cash(a)+'). '+(a===guess?'Exactly right!':'What explains the difference of '+fmt(Math.abs(a-guess))+' pennies?')+'</p>')}
+}
+function play(){if(timer)return stop();enter();if(day===30){day=1;forecast=null;}
+function advance(){if(day===30){stop();review();return}go(day+1,true,true);if(timer)timer=setTimeout(advance,+$('speed').value)}
+timer=setTimeout(advance,+$('speed').value);update()}
+function show(t,html){stop();$('topic').textContent=t;$('body').innerHTML=html;$('modal').showModal()}
+function review(){show('The 30-day result','<h2>The penny wins.</h2><p>'+(vote?'You chose '+vote+'. ':'')+'Keeping every payment gives you <b>'+cash(sum(30))+'</b>, or '+cash(sum(30)-100000000)+' more than the lump sum.</p><p>Day 27 was the first million in total. Day 28 was the first single payment over a million.</p><p>Day 30 alone pays '+cash(pay(30))+'. All 29 earlier payments together are worth just one cent less. Why?</p><button class="primary" id="inspect">Compare on day 27</button>');$('inspect').onclick=()=>{$('modal').close();total=true;go(27,false)}}
+function predict(){
+if(day===30)return review();
+show('Make a prediction','<h2>Look ahead</h2><form id="guess"><label>On day <input id="target" type="number" min="'+(day+1)+'" max="30" value="'+Math.min(30,day+3)+'" required></label><label>How many pennies '+(total?'will you have earned in total':'will you receive that day')+'?</label><input aria-label="Predicted penny count" id="estimate" type="number" min="0" max="9007199254740991" required> <button class="primary">Play to check</button><p class="muted">Count pennies, not dollars. Playback pauses on your chosen day.</p></form>');
+$('guess').onsubmit=e=>{e.preventDefault();forecast={d:+$('target').value,guess:+$('estimate').value,mode:total};$('modal').close();play()}
+}
+function chime(){try{ctx??=new AudioContext();ctx.resume();let t=ctx.currentTime;for(let hz of [1340,3210]){let osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=hz;gain.gain.setValueAtTime(.024,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.19);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(t+.2)}}catch{sound=false}}
+$('settings').onclick=()=>{
+show('Display & model','<h2>Lab settings</h2><form id="options"><label>Daily wage in dollars <input id="rate" type="number" min="1" max="10000" required value="'+wage+'"></label><label><input id="reduce" type="checkbox" '+(quiet?'checked':'')+'> Reduce motion</label><label><input id="audio" type="checkbox" '+(sound?'checked':'')+'> Coin sound</label><button class="primary">Apply</button></form><details open><summary>How to read the view</summary><p>Each penny adds 1.52 mm. Day 1 is a close-up. After that, compare the tops from a common baseline. The camera zooms out automatically. Widths, coin bands, background scenery and aircraft or spacecraft sizes are illustrative. Heights are rounded. This ideal stack ignores compression and stability.</p><p>The white mark on taller stacks shows the previous day on the same scale. Everyday objects use example heights. Empire State includes the antenna. Everest is measured from sea level. The space boundary is the 100 km convention. The station’s orbital altitude varies.</p><p>Graphs show dollars at whole days, with lines connecting the points. The fixed wage is a separate comparison from the million-dollar offer.</p></details><p>← / → change day · Space plays or pauses · Esc closes dialogs.</p>');
+$('options').onsubmit=e=>{e.preventDefault();wage=+$('rate').value;quiet=$('reduce').checked;sound=$('audio').checked;if(sound)chime();$('modal').close();update()}
+}
+$('close').onclick=()=>$('modal').close();
+$('predict').onclick=predict;$('play').onclick=play;$('prev').onclick=()=>go(day-1);$('next').onclick=()=>go(day+1);
+$('range').oninput=e=>go(+e.target.value,false);$('jump').onchange=e=>{if(e.target.value)go(+e.target.value,false);e.target.value=''};
+$('rep').onclick=e=>{if(e.target.id==='focusGraph'){solo=!solo;graph();$('focusGraph').focus({preventScroll:true});return}if(e.target.dataset.day)go(+e.target.dataset.day,false)};
+$('prompt').onclick=e=>{if(e.target.id==='review')review()};
+$('reset').onclick=$('vote').onclick=()=>{stop();forecast=null;vote='';day=1;total=false;solo=false;tab=0;$('intro').hidden=false;$('lab').hidden=true;update()};
+for(let id of ['penny','million','skip'])$(id).onclick=()=>{vote=id==='skip'?'':id==='penny'?'the penny':'$1 million';go(1,false)};
+for(let id of ['daily','total'])$(id).onclick=()=>{stop();total=id==='total';update(true)};
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{tab=i;update()});
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{show('Fullscreen unavailable','<p>Open the file in its own browser tab or use your device’s fullscreen key. Some embedded pages restrict fullscreen.</p>')}};
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/html;charset=utf-8'}));a.download='Penny_Skyscraper_V3.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+document.addEventListener('keydown',e=>{if($('modal').open||e.ctrlKey||e.altKey||e.metaKey||['SELECT','INPUT'].includes(e.target.tagName))return;
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(day+(e.key==='ArrowRight'?1:-1))}
+if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('ticks').innerHTML=[1,5,10,15,20,25,30].map(d=>'<span style="left:'+100*(d-1)/29+'%">'+d+'</span>').join('');
+update();
+</script></body></html>

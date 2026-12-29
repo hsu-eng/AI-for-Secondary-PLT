@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>The Penny Skyscraper — Exponential Scale Lab</title>
+  <style>
+    :root {
+      --bg: #070c14;
+      --surface: #0e1624;
+      --surface-2: #142033;
+      --surface-3: #1b2a42;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --copper: #e58f4c;
+      --copper-bright: #f7c08a;
+      --copper-dark: #8c4318;
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.18);
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      --radius: 12px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+    button { touch-action: manipulation; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 600px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      flex: 0 0 auto;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      background: rgba(10, 16, 28, 0.94);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #4a1f08;
+      background: radial-gradient(circle at 32% 28%, #ffe1ba 0%, #e58f4c 46%, #8f4318 100%);
+      border: 2px solid #b55d28;
+      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.28), 0 2px 10px rgba(229,143,76,0.25);
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-title span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--surface-3);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .seg-btn.active.copper { background: rgba(229, 143, 76, 0.24); color: var(--copper-bright); }
+    .seg-btn.active.cyan { background: rgba(56, 189, 248, 0.2); color: var(--cyan); }
+
+    .ctrl-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-select:hover { border-color: var(--border-strong); }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { background: var(--surface-3); border-color: var(--border-strong); }
+    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn.active { border-color: var(--copper); color: var(--copper-bright); background: rgba(229,143,76,0.14); }
+    .icon-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
+    /* Main Workspace Grid */
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(350px, 420px);
+      gap: 10px;
+      padding: 10px;
+    }
+
+    /* Visual Stage */
+    .stage-panel {
+      position: relative;
+      min-height: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #060b14;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      user-select: none;
+      touch-action: none;
+    }
+    #stageCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #stageCanvas:active { cursor: grabbing; }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 76px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(7, 12, 20, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+      box-shadow: 0 0 8px var(--copper);
+    }
+    .hud-pill.status { color: #fde68a; }
+    .hud-pill.action-pill {
+      cursor: pointer;
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .hud-pill.action-pill:hover { background: rgba(14, 28, 48, 0.88); }
+
+    .stage-hud-bottom {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hud-hint {
+      font-size: 0.68rem;
+      color: rgba(226, 232, 240, 0.65);
+      background: rgba(7, 12, 20, 0.52);
+      padding: 4px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Non-blocking Milestone Toast */
+    .milestone-toast {
+      position: absolute;
+      left: 50%;
+      top: 58px;
+      transform: translateX(-50%) translateY(-10px);
+      width: min(440px, calc(100% - 96px));
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(10, 18, 32, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 15;
+    }
+    .milestone-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .milestone-badge {
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    .milestone-copy { flex: 1; min-width: 0; }
+    .milestone-copy strong { display: block; font-size: 0.88rem; color: #fff; margin-bottom: 2px; }
+    .milestone-copy p { margin: 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.38; }
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 4px;
+    }
+    .toast-close:hover { color: #fff; }
+
+    /* Right Math Lab Panel */
+    .lab-panel {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-header {
+      flex: 0 0 auto;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20, 32, 51, 0.7), rgba(14, 22, 36, 0.3));
+    }
+    .day-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .day-big {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .day-big .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--copper-bright);
+    }
+    .day-big .num {
+      font-size: 2.05rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-big .of {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .formula-pill {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(229, 143, 76, 0.14);
+      border: 1px solid rgba(229, 143, 76, 0.32);
+      color: var(--copper-bright);
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .kpi-card {
+      background: rgba(7, 12, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .kpi-card.highlight { border-color: rgba(229, 143, 76, 0.35); }
+    .kpi-card.cyan-border { border-color: rgba(56, 189, 248, 0.35); }
+    .kpi-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-val {
+      margin-top: 3px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 0.67rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-wrap {
+      margin-top: 8px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--copper), var(--gold), var(--emerald));
+      transition: width 0.35s ease;
+    }
+
+    /* Lab Tabs */
+    .lab-tabs {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      padding: 6px 10px;
+      background: rgba(7, 12, 20, 0.45);
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lab-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .lab-tab.active {
+      background: var(--surface-3);
+      color: #fff;
+      box-shadow: inset 0 -2px 0 var(--copper);
+    }
+
+    .lab-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface-3) transparent;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Algebra Tab Cards */
+    .math-card {
+      background: rgba(7, 12, 20, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .math-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .math-eq {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .math-eq .accent { color: var(--copper-bright); }
+    .math-eq .cyan { color: var(--cyan); }
+    .math-eq .emerald { color: var(--emerald); }
+    .math-note {
+      margin-top: 5px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .chain-box {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: rgba(229, 143, 76, 0.09);
+      border: 1px dashed rgba(229, 143, 76, 0.35);
+      color: var(--copper-bright);
+      margin-top: 6px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .identity-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 7px;
+      border: 1px solid var(--border);
+    }
+    .identity-prev {
+      background: #7c4a26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.85);
+    }
+    .identity-today {
+      background: var(--copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #2b1204;
+    }
+
+    /* Graph Tab */
+    .graph-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .graph-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      border-radius: 10px;
+      background: rgba(7, 12, 20, 0.75);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #graphCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .graph-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+    .legend-swatch { width: 10px; height: 3px; border-radius: 2px; }
+    .graph-insight {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    /* Table Tab */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(7, 12, 20, 0.55);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 7px 6px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    .data-table th:first-child, .data-table td:first-child { text-align: left; padding-left: 9px; }
+    .data-table td {
+      padding: 6px 6px;
+      text-align: right;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+    }
+    .data-table tbody tr { cursor: pointer; transition: background 0.1s; }
+    .data-table tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+    .data-table tbody tr.current {
+      background: rgba(229, 143, 76, 0.20);
+      color: #fff;
+      font-weight: 800;
+    }
+    .data-table tbody tr.current td { color: #fff; }
+    .data-table td.cyan-col { color: var(--cyan); }
+    .data-table td.win-col { color: var(--emerald); font-weight: 800; }
+
+    /* Predict & Discuss Tab */
+    .challenge-card {
+      background: rgba(7, 12, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .challenge-card.solved { border-color: rgba(52, 211, 153, 0.45); }
+    .challenge-q {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 7px;
+      line-height: 1.35;
+    }
+    .challenge-row {
+      display: flex;
+      gap: 6px;
+    }
+    .challenge-row input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .challenge-fb {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.35;
+      min-height: 16px;
+    }
+    .discuss-box {
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .discuss-box h4 {
+      margin: 0 0 5px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .discuss-box p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    /* Bottom Transport Bar */
+    .transport-bar {
+      flex: 0 0 auto;
+      padding: 8px 14px 10px;
+      background: rgba(10, 16, 28, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .transport-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, filter 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-copper {
+      background: linear-gradient(135deg, #e58f4c, #c96827);
+      color: #1f0e04;
+      box-shadow: 0 4px 16px rgba(229, 143, 76, 0.28);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #241700;
+    }
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 7px; }
+
+    .slider-zone {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--copper);
+      cursor: pointer;
+    }
+
+    /* Modals (Intro & Finale) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 8, 16, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .modal-card {
+      width: min(760px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .modal-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--copper-bright);
+      margin-bottom: 8px;
+    }
+    .modal-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.6vw, 2.35rem);
+      letter-spacing: -0.03em;
+    }
+    .modal-lead {
+      margin: 0 auto 22px;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .offer-btn {
+      text-align: left;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: rgba(7, 12, 20, 0.65);
+      border: 1.5px solid var(--border);
+      transition: transform 0.16s, border-color 0.16s, background 0.16s;
+    }
+    .offer-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--copper);
+      background: rgba(20, 32, 51, 0.85);
+    }
+    .offer-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+    .tag-const { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+    .tag-lin { background: rgba(56,189,248,0.18); color: var(--cyan); }
+    .tag-exp { background: rgba(229,143,76,0.22); color: var(--copper-bright); }
+    .offer-btn strong { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+    .offer-btn span { display: block; font-size: 0.77rem; color: var(--muted); line-height: 1.38; }
+
+    .skip-link {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 6px;
+    }
+    .skip-link:hover { color: #fff; }
+
+    .summary-big {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--copper-bright);
+      margin: 6px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    .summary-stat {
+      background: rgba(7, 12, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+    }
+    .summary-stat strong { display: block; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .summary-stat span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .summary-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .app { height: auto; min-height: 100vh; overflow: visible; }
+      .workspace { grid-template-columns: 1fr; }
+      .stage-panel { height: 56vh; min-height: 380px; }
+      .lab-panel { max-height: none; }
+      .transport-bar { grid-template-columns: 1fr; gap: 8px; position: sticky; bottom: 0; }
+      .transport-btns { justify-content: center; flex-wrap: wrap; }
+    }
+    @media (max-width: 620px) {
+      .offer-grid, .summary-stats { grid-template-columns: 1fr; }
+      .brand-title span { display: none; }
+      .icon-btn .btn-lbl { display: none; }
+      .stage-panel { height: 48vh; min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">1¢</div>
+        <div class="brand-title">
+          <h1>The Penny Skyscraper</h1>
+          <span>Exponential Scale Lab · Algebra 1</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="Stack display mode">
+          <button class="seg-btn active copper" id="modeDailyBtn" title="Show today's payment P(d)">Today P(d)</button>
+          <button class="seg-btn" id="modeTotalBtn" title="Show cumulative stack T(d) = 2^d - 1">Total T(d)</button>
+        </div>
+
+        <select class="ctrl-select" id="linearSelect" aria-label="Linear comparison model" title="Compare against a linear or flat offer">
+          <option value="none">Compare: Off</option>
+          <option value="flat1m">vs. $1M Flat</option>
+          <option value="lin10k">vs. $10k / day</option>
+          <option value="lin50k">vs. $50k / day</option>
+          <option value="lin100k" selected>vs. $100k / day</option>
+        </select>
+
+        <div class="seg-group" role="group" aria-label="Measurement units">
+          <button class="seg-btn active" id="unitMetricBtn">Metric</button>
+          <button class="seg-btn" id="unitImpBtn">US / Imp</button>
+        </div>
+
+        <button class="icon-btn" id="extendBtn" title="Extend past Day 30 to Day 39 (Moon distance)">
+          <span>🌙</span><span class="btn-lbl">30d</span>
+        </button>
+
+        <button class="icon-btn" id="soundBtn" title="Toggle synthesized audio feedback (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span class="btn-lbl">Sound</span>
+        </button>
+
+        <button class="icon-btn" id="motionBtn" title="Toggle reduced motion" aria-pressed="false">
+          <span class="btn-lbl">Motion: Full</span>
+        </button>
+
+        <button class="icon-btn" id="downloadBtn" title="Download a standalone offline copy of this HTML file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-lbl">Save HTML</span>
+        </button>
+
+        <button class="icon-btn" id="fullscreenBtn" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+
+        <button class="icon-btn" id="resetBtn" title="Restart opening choice (R)" aria-label="Restart">↺</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Continuous-Zoom Canvas Visualizer -->
+      <section class="stage-panel" aria-label="Interactive penny skyscraper visualization">
+        <canvas id="stageCanvas"></canvas>
+
+        <div class="stage-hud-top">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <div class="hud-pill" id="scaleBadge"><span class="hud-dot"></span><span id="scaleText">Tabletop · 1.52 mm</span></div>
+            <button class="hud-pill action-pill" id="autoFrameBtn" style="display:none;">⌖ Auto-Frame</button>
+            <button class="hud-pill action-pill" id="fitCompareBtn" style="display:none;" title="Zoom out to fit both Exponential and Linear stacks">⇄ Fit Both</button>
+          </div>
+          <div class="hud-pill status" id="statusBadge">Day 1 · 1 penny</div>
+        </div>
+
+        <div class="milestone-toast" id="milestoneToast" role="status" aria-live="polite">
+          <div class="milestone-badge" id="toastTag">Milestone</div>
+          <div class="milestone-copy">
+            <strong id="toastTitle">Title</strong>
+            <p id="toastBody">Description</p>
+          </div>
+          <button class="toast-close" id="toastClose" aria-label="Dismiss milestone">×</button>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <div class="hud-hint">Scroll / pinch to zoom · Drag to pan · ← → step days · Space play</div>
+        </div>
+      </section>
+
+      <!-- Right: Synchronized Algebra 1 Lab Panel -->
+      <aside class="lab-panel" aria-label="Mathematical representations and exploration tools">
+        <div class="kpi-header">
+          <div class="day-banner">
+            <div class="day-big">
+              <span class="label">Day</span>
+              <span class="num" id="kpiDay">1</span>
+              <span class="of" id="kpiDayOf">/ 30</span>
+            </div>
+            <div class="formula-pill" id="kpiFormula">P(1) = 2⁰ = 1</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card highlight">
+              <div class="kpi-label"><span>Today's Payment</span><span>P(d)</span></div>
+              <div class="kpi-val" id="kpiDailyMoney">$0.01</div>
+              <div class="kpi-sub" id="kpiDailyPennies">1 penny</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Cumulative Total</span><span>T(d)</span></div>
+              <div class="kpi-val" id="kpiTotalMoney">$0.01</div>
+              <div class="kpi-sub" id="kpiTotalPennies">1 total penny</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span id="kpiHeightLbl">Today's Height</span></div>
+              <div class="kpi-val" id="kpiHeight">1.52 mm</div>
+              <div class="kpi-sub" id="kpiHeightAlt">0.06 in · 1.52 mm/coin</div>
+            </div>
+            <div class="kpi-card cyan-border" id="kpiLinearCard">
+              <div class="kpi-label"><span id="kpiLinearLbl">Linear Total</span><span style="color:var(--cyan);">L(d)</span></div>
+              <div class="kpi-val" style="color:var(--cyan);" id="kpiLinearVal">$100,000.00</div>
+              <div class="kpi-sub" id="kpiLinearDelta">Linear leads by $99,999.99</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progLabel">Progress to $1,000,000 (Cumulative)</span>
+              <span id="progPct">0.0000%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist">
+          <button class="lab-tab active" data-tab="algebra" role="tab" aria-selected="true">Algebra</button>
+          <button class="lab-tab" data-tab="graph" role="tab" aria-selected="false">Graph</button>
+          <button class="lab-tab" data-tab="table" role="tab" aria-selected="false">Table</button>
+          <button class="lab-tab" data-tab="predict" role="tab" aria-selected="false">Predict</button>
+        </div>
+
+        <div class="lab-body">
+          <!-- TAB 1: ALGEBRA -->
+          <div class="tab-pane active" id="pane-algebra">
+            <div class="math-card">
+              <h3><span>Explicit Exponential Equation</span><span>Constant Factor ×2</span></h3>
+              <div class="math-eq">P(d) = 1 · 2<sup>d − 1</sup></div>
+              <div class="math-eq" style="margin-top:4px;" id="algSub">P(1) = 2<sup>0</sup> = <span class="accent">1</span> penny</div>
+              <div class="chain-box" id="algChain">1 (0 doublings)</div>
+              <div class="math-note">Each increase of 1 day multiplies the previous day's payment by 2: <strong>P(d) = 2 · P(d − 1)</strong>.</div>
+            </div>
+
+            <div class="math-card">
+              <h3><span>Daily vs. Cumulative Identity</span><span>T(d) = 2<sup>d</sup> − 1</span></h3>
+              <div class="math-eq">T(<span id="algCumD">1</span>) = 2<sup><span id="algCumExp">1</span></sup> − 1 = <span class="emerald" id="algCumVal">1</span></div>
+              <div class="identity-bar" aria-hidden="true">
+                <div class="identity-prev" id="idPrevBar" style="width:0%">Prev</div>
+                <div class="identity-today" id="idTodayBar" style="width:100%">Today</div>
+              </div>
+              <div class="math-note" id="algIdentityNote">
+                On Day 1, today's payment is the entire total. Starting on Day 2, <strong>today's single payment is always 1¢ larger than ALL previous days combined!</strong>
+              </div>
+            </div>
+
+            <div class="math-card" id="algLinearCard">
+              <h3><span>Exponential vs. Linear Growth</span><span style="color:var(--cyan);">Compare</span></h3>
+              <div class="math-eq" id="algLinearEq"><span class="cyan">L(d) = 100,000 · d</span></div>
+              <div class="math-note" id="algLinearNote">
+                Linear growth adds a <strong>constant difference</strong> (+$100,000/day). Exponential growth multiplies by a <strong>constant ratio</strong> (×2/day). Early on, linear dominates—until doubling overtakes it.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GRAPH -->
+          <div class="tab-pane" id="pane-graph">
+            <div class="graph-controls">
+              <div class="seg-group">
+                <button class="seg-btn active" id="graphLinearY">Linear Y</button>
+                <button class="seg-btn" id="graphLogY">Log Y (Semilog)</button>
+              </div>
+              <div class="seg-group">
+                <button class="seg-btn" id="graphDailySeries">Daily</button>
+                <button class="seg-btn active" id="graphCumSeries">Cumulative</button>
+              </div>
+            </div>
+            <div class="graph-canvas-wrap">
+              <canvas id="graphCanvas"></canvas>
+            </div>
+            <div class="graph-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--copper);"></span>Exponential ($)</span>
+              <span class="legend-item" id="legendLinear"><span class="legend-swatch" style="background:var(--cyan);"></span>Linear ($)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--gold);"></span>Current Day</span>
+            </div>
+            <div class="graph-insight" id="graphInsight">
+              Click or hover any day on the graph to inspect values. Switch to <strong>Log Y (Semilog)</strong> to see exponential growth straighten into a line!
+            </div>
+          </div>
+
+          <!-- TAB 3: TABLE -->
+          <div class="tab-pane" id="pane-table">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>2<sup>d−1</sup></th>
+                    <th>Today ($)</th>
+                    <th>Total ($)</th>
+                    <th id="tblLinearHead">Linear ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: PREDICT & DISCUSS -->
+          <div class="tab-pane" id="pane-predict">
+            <div class="challenge-card" id="chNextCard">
+              <div class="challenge-q" id="chNextQ">How many pennies will be paid on Day 2?</div>
+              <div class="challenge-row">
+                <input id="chNextInput" type="text" inputmode="numeric" placeholder="Enter pennies...">
+                <button class="btn btn-copper btn-sm" id="chNextBtn">Check &amp; Step</button>
+              </div>
+              <div class="challenge-fb" id="chNextFb"></div>
+            </div>
+
+            <div class="challenge-card" id="chMillionCard">
+              <div class="challenge-q">Prediction 1: On which day does the <em>cumulative</em> penny total first exceed $1,000,000?</div>
+              <div class="challenge-row">
+                <input id="chMillionInput" type="number" min="1" max="39" placeholder="Day (1–30)">
+                <button class="btn btn-dark btn-sm" id="chMillionBtn">Check</button>
+              </div>
+              <div class="challenge-fb" id="chMillionFb"></div>
+            </div>
+
+            <div class="challenge-card" id="chLinearCard">
+              <div class="challenge-q">Prediction 2: On which day does the cumulative penny total first overtake a $100,000/day linear salary?</div>
+              <div class="challenge-row">
+                <input id="chLinearInput" type="number" min="1" max="39" placeholder="Day (1–30)">
+                <button class="btn btn-dark btn-sm" id="chLinearBtn">Check</button>
+              </div>
+              <div class="challenge-fb" id="chLinearFb"></div>
+            </div>
+
+            <div class="challenge-card" id="chSpaceCard">
+              <div class="challenge-q">Prediction 3: On which day does today's penny stack first reach the 100 km edge of space?</div>
+              <div class="challenge-row">
+                <input id="chSpaceInput" type="number" min="1" max="39" placeholder="Day (1–30)">
+                <button class="btn btn-dark btn-sm" id="chSpaceBtn">Check</button>
+              </div>
+              <div class="challenge-fb" id="chSpaceFb"></div>
+            </div>
+
+            <div class="discuss-box">
+              <h4>Classroom Discussion Prompt</h4>
+              <p id="discussPrompt">Early on, the penny stack barely grows. Ask students: if a quantity doubles every day, why does it feel so slow for the first two weeks?</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Transport Controls -->
+    <footer class="transport-bar">
+      <div class="transport-btns">
+        <button class="btn btn-dark btn-sm" id="prevBtn" title="Previous day (←)">← Prev</button>
+        <button class="btn btn-copper" id="nextBtn" title="Double to next day (→)">×2 Next Day</button>
+        <button class="btn btn-primary" id="playBtn" title="Play / Pause (Space)">▶ Play</button>
+        <select class="ctrl-select" id="speedSelect" aria-label="Playback speed" title="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+
+      <div class="slider-zone">
+        <div class="slider-labels">
+          <span>Day 1</span>
+          <span id="sliderStatus">Drag or press → to double</span>
+          <span id="sliderMaxLbl">Day 30</span>
+        </div>
+        <input id="daySlider" type="range" min="1" max="30" value="1" aria-label="Select day">
+      </div>
+
+      <select class="ctrl-select" id="jumpSelect" aria-label="Jump to landmark milestone">
+        <option value="">Jump to milestone…</option>
+        <option value="8">Day 8 · Pencil (19.5 cm)</option>
+        <option value="11">Day 11 · Student (1.56 m)</option>
+        <option value="14">Day 14 · Two-Story House (12.5 m)</option>
+        <option value="17">Day 17 · Statue of Liberty (99.6 m)</option>
+        <option value="19">Day 19 · Eiffel Tower (398 m)</option>
+        <option value="21">Day 21 · Burj Khalifa (1.59 km)</option>
+        <option value="24">Day 24 · Everest &amp; Jet (12.8 km)</option>
+        <option value="27">Day 27 · Edge of Space &amp; $1M (102 km)</option>
+        <option value="29">Day 29 · ISS Orbit &amp; Beats $100k/d (408 km)</option>
+        <option value="30">Day 30 · 30-Day Finale (816 km)</option>
+      </select>
+    </footer>
+  </div>
+
+  <!-- Opening Choice Modal -->
+  <div class="modal-backdrop" id="introModal">
+    <div class="modal-card">
+      <div class="modal-eyebrow">Algebra 1 · Exponential Functions Investigation</div>
+      <h2>Choose Your 30-Day Contract</h2>
+      <p class="modal-lead">
+        You are offered a 30-day payout. Before running the simulation, lock in your intuition—which contract yields the highest total after 30 days?
+      </p>
+      <div class="offer-grid">
+        <button class="offer-btn" data-choice="flat1m">
+          <span class="offer-tag tag-const">Constant</span>
+          <strong>$1,000,000 Today</strong>
+          <span>One immediate lump-sum payout. Zero waiting.</span>
+        </button>
+        <button class="offer-btn" data-choice="lin100k">
+          <span class="offer-tag tag-lin">Linear · +$100k/day</span>
+          <strong>$100,000 Every Day</strong>
+          <span>Adds $100,000 daily for 30 days ($3,000,000 total).</span>
+        </button>
+        <button class="offer-btn" data-choice="penny">
+          <span class="offer-tag tag-exp">Exponential · ×2/day</span>
+          <strong>The Doubling Penny</strong>
+          <span>1¢ on Day 1, 2¢ on Day 2, 4¢ on Day 3—doubling daily.</span>
+        </button>
+      </div>
+      <button class="skip-link" id="skipIntroBtn">Skip prediction and open the lab directly</button>
+    </div>
+  </div>
+
+  <!-- Day 30 Summary Modal -->
+  <div class="modal-backdrop hidden" id="summaryModal">
+    <div class="modal-card">
+      <div class="modal-eyebrow">Day 30 Investigation Result</div>
+      <h2>Exponential Growth Takes Over</h2>
+      <div class="summary-big">$10,737,418.23</div>
+      <p class="modal-lead" id="summaryOutcome">
+        Across 30 days, the doubling penny earns more than 10× the $1,000,000 lump sum and more than 3.5× a $100,000/day linear salary.
+      </p>
+      <div class="summary-stats">
+        <div class="summary-stat">
+          <strong>$5,368,709.12</strong>
+          <span>Day 30 payment alone (half the total!)</span>
+        </div>
+        <div class="summary-stat">
+          <strong>536,870,912</strong>
+          <span>Pennies paid on Day 30 (2²⁹)</span>
+        </div>
+        <div class="summary-stat">
+          <strong id="summaryHeightVal">816.0 km</strong>
+          <span>Day 30 stack (2× ISS altitude)</span>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <button class="btn btn-primary" id="closeSummaryBtn">Explore Day 30</button>
+        <button class="btn btn-copper" id="extendMoonBtn">🌙 What if we keep doubling? (Day 39 → Moon)</button>
+        <button class="btn btn-dark" id="replaySummaryBtn">↺ Replay from Day 1</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // Capture pristine document snapshot at boot for 100% clean offline HTML export
+    const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    // Polyfill CanvasRenderingContext2D.roundRect for older school Chromebooks
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        const rad = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0);
+        const rr = Math.min(rad, Math.abs(w) / 2, Math.abs(h) / 2);
+        this.moveTo(x + rr, y);
+        this.arcTo(x + w, y, x + w, y + h, rr);
+        this.arcTo(x + w, y + h, x, y + h, rr);
+        this.arcTo(x, y + h, x, y, rr);
+        this.arcTo(x, y, x + w, y, rr);
+        this.closePath();
+        return this;
+      };
+    }
+
+    /* =========================================================================
+       1. MATHEMATICAL ENGINE (Exact IEEE-754 Integer Safe up to Day 39)
+       ========================================================================= */
+    const PENNY_THICKNESS_M = 0.00152; // 1.52 mm U.S. cent thickness
+    const M_TO_FT = 3.280839895;
+    const M_TO_IN = 39.37007874;
+    const M_TO_MI = 0.000621371192;
+
+    const penniesOn = (d) => Math.pow(2, d - 1);
+    const totalPennies = (d) => Math.pow(2, d) - 1;
+    const dailyDollars = (d) => penniesOn(d) / 100;
+    const totalDollars = (d) => totalPennies(d) / 100;
+    const heightFromPennies = (p) => p * PENNY_THICKNESS_M;
+
+    const LINEAR_MODELS = {
+      none:    { label: 'Off',         daily: () => 0,      total: () => 0,          eq: 'Comparison disabled' },
+      flat1m:  { label: '$1M Flat',    daily: (d) => d===1 ? 1000000 : 0, total: () => 1000000, eq: 'C(d) = $1,000,000 (constant)' },
+      lin10k:  { label: '$10k / day',  daily: () => 10000,  total: (d) => 10000 * d, eq: 'L(d) = 10,000 · d' },
+      lin50k:  { label: '$50k / day',  daily: () => 50000,  total: (d) => 50000 * d, eq: 'L(d) = 50,000 · d' },
+      lin100k: { label: '$100k / day', daily: () => 100000, total: (d) => 100000 * d, eq: 'L(d) = 100,000 · d' }
+    };
+
+    const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+    const fmtMoney = (n) => {
+      if (n >= 1e9) return '$' + (n / 1e9).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'B';
+      return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const fmtMoneyShort = (n) => {
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'k';
+      return '$' + n.toFixed(2);
+    };
+    const sup = (n) => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c] || c).join('');
+
+    function fmtHeight(m, units = 'metric', compact = false) {
+      if (units === 'imperial') {
+        const miles = m * M_TO_MI;
+        const feet = m * M_TO_FT;
+        const inches = m * M_TO_IN;
+        if (miles >= 100) return `${miles.toLocaleString('en-US', { maximumFractionDigits: compact ? 0 : 1 })} mi`;
+        if (miles >= 1) return `${miles.toLocaleString('en-US', { maximumFractionDigits: compact ? 1 : 2 })} mi`;
+        if (feet >= 10) return `${feet.toLocaleString('en-US', { maximumFractionDigits: compact ? 0 : 1 })} ft`;
+        if (feet >= 1) return `${feet.toLocaleString('en-US', { maximumFractionDigits: 2 })} ft`;
+        return `${inches.toLocaleString('en-US', { maximumFractionDigits: inches < 1 ? 2 : 1 })} in`;
+      }
+      if (m >= 1e5) return `${(m / 1000).toLocaleString('en-US', { maximumFractionDigits: compact ? 0 : 1 })} km`;
+      if (m >= 1000) return `${(m / 1000).toLocaleString('en-US', { maximumFractionDigits: compact ? 1 : 2 })} km`;
+      if (m >= 1) return `${m.toLocaleString('en-US', { maximumFractionDigits: m >= 100 ? 0 : 2 })} m`;
+      if (m >= 0.01) return `${(m * 100).toLocaleString('en-US', { maximumFractionDigits: 1 })} cm`;
+      return `${(m * 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })} mm`;
+    }
+
+    function repeatedMultString(d) {
+      const k = d - 1;
+      if (k === 0) return '1  (zero doublings: 2⁰ = 1)';
+      if (k <= 7) return '1 × ' + Array(k).fill('2').join(' × ') + ` = ${fmtInt(penniesOn(d))}`;
+      return `1 × 2 × 2 × 2 × ··· × 2  (${k} factors of 2) = ${fmtInt(penniesOn(d))}`;
+    }
+
+    /* =========================================================================
+       2. REAL-WORLD LANDMARKS & MILESTONES
+       ========================================================================= */
+    const LANDMARKS = [
+      { id: 'penny',   name: 'Single Penny',       h: 0.00152,   type: 'penny',    xSlot: 0.25 },
+      { id: 'battery', name: 'AAA Battery',        h: 0.0445,    type: 'battery',  xSlot: 0.16 },
+      { id: 'pencil',  name: 'Standard Pencil',    h: 0.19,      type: 'pencil',   xSlot: 0.30 },
+      { id: 'desk',    name: 'Classroom Desk',     h: 0.75,      type: 'desk',     xSlot: 0.18 },
+      { id: 'student', name: 'HS Student',         h: 1.70,      type: 'student',  xSlot: 0.31 },
+      { id: 'hoop',    name: 'Basketball Hoop',    h: 3.05,      type: 'hoop',     xSlot: 0.17 },
+      { id: 'house',   name: 'Two-Story House',    h: 8.5,       type: 'house',    xSlot: 0.23 },
+      { id: 'liberty', name: 'Statue of Liberty',  h: 93,        type: 'liberty',  xSlot: 0.19 },
+      { id: 'eiffel',  name: 'Eiffel Tower',       h: 330,       type: 'eiffel',   xSlot: 0.31 },
+      { id: 'burj',    name: 'Burj Khalifa',       h: 828,       type: 'burj',     xSlot: 0.21 },
+      { id: 'everest', name: 'Mt. Everest',        h: 8849,      type: 'everest',  xSlot: 0.24 },
+      { id: 'jet',     name: 'Jet Cruise Alt.',    h: 11500,     type: 'jet',      xSlot: 0.32, floating: true },
+      { id: 'balloon', name: 'Weather Balloon',    h: 35000,     type: 'balloon',  xSlot: 0.19, floating: true },
+      { id: 'karman',  name: 'Kármán Line (Space)',h: 100000,    type: 'line',     xSlot: 0.25, floating: true },
+      { id: 'iss',     name: 'ISS Orbit',          h: 408000,    type: 'iss',      xSlot: 0.24, floating: true },
+      { id: 'hubble',  name: 'Hubble Telescope',   h: 540000,    type: 'hubble',   xSlot: 0.34, floating: true },
+      { id: 'gps',     name: 'GPS Satellite Orbit',h: 20200000,  type: 'sat',      xSlot: 0.22, floating: true },
+      { id: 'moon',    name: 'Moon Distance',      h: 384400000, type: 'moon',     xSlot: 0.26, floating: true }
+    ];
+
+    const MILESTONES = {
+      8:  { tag: 'Day 8',  title: 'Taller than a Pencil', body: '128 pennies reach 19.5 cm—yet total earnings are still only $2.55.' },
+      11: { tag: 'Day 11', title: 'Approaching Human Height', body: '1,024 pennies stack to 1.56 m. Notice 2¹⁰ = 1,024, a key power of 2.' },
+      14: { tag: 'Day 14', title: 'Above a Two-Story House', body: '8,192 pennies reach 12.5 m. Doubling is starting to accelerate visibly.' },
+      17: { tag: 'Day 17', title: 'Past the Statue of Liberty', body: '65,536 pennies climb to 99.6 m, surpassing Lady Liberty (93 m).' },
+      19: { tag: 'Day 19', title: 'Past the Eiffel Tower', body: '262,144 pennies reach 398 m—taller than the Eiffel Tower (330 m).' },
+      21: { tag: 'Day 21', title: 'Nearly 2× the Burj Khalifa', body: 'Over 1 million pennies in a single day! Height: 1.59 km.' },
+      24: { tag: 'Day 24', title: 'Above Everest & Jet Cruise', body: 'At 12.8 km, the stack towers above Mount Everest and cruising airliners.' },
+      27: { tag: 'Day 27', title: 'Edge of Space & $1,000,000!', body: 'Today\'s stack crosses the 100 km Kármán Line AND cumulative earnings pass $1.34M!' },
+      29: { tag: 'Day 29', title: 'ISS Orbit & Beats $100k/day!', body: '408 km matches the Space Station, and cumulative earnings ($5.37M) overtake $100k/day ($2.9M).' },
+      30: { tag: 'Day 30', title: '816 km — 30-Day Finale', body: 'Day 30 pays $5.37M alone—bringing the 30-day cumulative total to $10,737,418.23.' },
+      39: { tag: 'Day 39', title: 'Past the Moon!', body: 'Just 9 extra doublings push today\'s stack to 417,814 km—past the Moon (384,400 km)!' }
+    };
+
+    const DISCUSSION_PROMPTS = [
+      { maxDay: 7,  text: 'Early on, the penny stack barely grows. Ask students: if a quantity doubles every day, why does it feel so slow during the first week?' },
+      { maxDay: 13, text: 'Compare Today P(d) and Total T(d). Why is today\'s single payment always 1¢ more than all previous days combined?' },
+      { maxDay: 20, text: 'Switch to the Graph tab and toggle Linear Y vs. Log Y. Why does an exponential curve look straight on a logarithmic vertical axis?' },
+      { maxDay: 26, text: 'With $100k/day Linear Compare turned on, linear is still ahead. Ask students to estimate which exact day the copper spire will overtake it.' },
+      { maxDay: 30, text: 'Half of all the money earned in 30 days arrives on Day 30 alone! How does that connect to the formula T(d) = 2ᵈ − 1?' },
+      { maxDay: 39, text: 'Going from the ISS (Day 29) to the Moon (Day 39) took only 10 doublings (×1,024). What does that reveal about exponential scaling?' }
+    ];
+
+    /* =========================================================================
+       3. WEB AUDIO SYNTHESIZER (Zero External Assets)
+       ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playStep(day, isMilestone = false) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Pentatonic scale ascending with day
+        const pentatonic = [220, 246.94, 293.66, 329.63, 392.00, 440, 493.88, 587.33, 659.25, 783.99, 880];
+        const freq = pentatonic[(day - 1) % pentatonic.length] * (day > 20 ? 1.5 : 1.0);
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = day <= 12 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * (day <= 12 ? 1.04 : 1.01), now + 0.14);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isMilestone ? 0.42 : 0.18));
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + (isMilestone ? 0.44 : 0.2));
+
+        // Metallic overtone clink at low days
+        if (day <= 14) {
+          const clink = this.ctx.createOscillator();
+          const cGain = this.ctx.createGain();
+          clink.type = 'sine';
+          clink.frequency.setValueAtTime(2400 + (day * 90), now);
+          cGain.gain.setValueAtTime(0.035, now);
+          cGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          clink.connect(cGain);
+          cGain.connect(this.ctx.destination);
+          clink.start(now);
+          clink.stop(now + 0.07);
+        }
+
+        // Milestone harmonic fifth
+        if (isMilestone) {
+          const fifth = this.ctx.createOscillator();
+          const fGain = this.ctx.createGain();
+          fifth.type = 'sine';
+          fifth.frequency.setValueAtTime(freq * 1.5, now + 0.04);
+          fGain.gain.setValueAtTime(0.001, now + 0.04);
+          fGain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+          fGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+          fifth.connect(fGain);
+          fGain.connect(this.ctx.destination);
+          fifth.start(now + 0.04);
+          fifth.stop(now + 0.55);
+        }
+      }
+    }
+
+    /* =========================================================================
+       4. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      day: 1,
+      maxDay: 30,
+      stackMode: 'daily',       // 'daily' | 'total'
+      linearMode: 'lin100k',    // 'none' | 'flat1m' | 'lin10k' | 'lin50k' | 'lin100k'
+      units: 'metric',          // 'metric' | 'imperial'
+      activeTab: 'algebra',     // 'algebra' | 'graph' | 'table' | 'predict'
+      graphScale: 'linear',     // 'linear' | 'log'
+      graphSeries: 'cum',       // 'daily' | 'cum'
+      playing: false,
+      speed: 1,
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      chosenContract: null,
+      fitCompare: false,
+      manualCamera: false,
+      hoverGraphDay: null
+    };
+
+    const sound = new SoundEngine();
+
+    // Animation & Camera State
+    const anim = {
+      currentStackH: PENNY_THICKNESS_M,
+      targetStackH: PENNY_THICKNESS_M,
+      currentPrevH: 0,
+      targetPrevH: 0,
+      currentLinH: 0,
+      targetLinH: 0,
+      logViewH: Math.log10(0.06),     // Viewport height in log10(meters)
+      targetLogViewH: Math.log10(0.06),
+      panYFrac: 0,                    // Manual vertical pan offset
+      pulse: 0,                       // 0..1 doubling wave animation
+      burstAlpha: 0,                  // Floating ×2 burst
+      fallingCoins: [],               // Active coin drop particles
+      stars: Array.from({ length: 120 }, (_, i) => ({
+        x: ((i * 73.13) % 100) / 100,
+        y: ((i * 41.77) % 85) / 100,
+        r: 0.6 + ((i * 19) % 10) * 0.14,
+        phase: i * 1.7
+      })),
+      clouds: Array.from({ length: 7 }, (_, i) => ({
+        x: (i * 0.18 + 0.05) % 1.1,
+        y: 0.12 + (i % 4) * 0.14,
+        scale: 0.55 + (i % 3) * 0.35,
+        speed: 0.004 + (i % 3) * 0.0025
+      })),
+      lastTime: performance.now()
+    };
+
+    /* =========================================================================
+       5. DOM REFERENCES
+       ========================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const dom = {
+      stageCanvas: $('stageCanvas'),
+      graphCanvas: $('graphCanvas'),
+      scaleText: $('scaleText'),
+      statusBadge: $('statusBadge'),
+      autoFrameBtn: $('autoFrameBtn'),
+      fitCompareBtn: $('fitCompareBtn'),
+      milestoneToast: $('milestoneToast'),
+      toastTag: $('toastTag'),
+      toastTitle: $('toastTitle'),
+      toastBody: $('toastBody'),
+      kpiDay: $('kpiDay'),
+      kpiDayOf: $('kpiDayOf'),
+      kpiFormula: $('kpiFormula'),
+      kpiDailyMoney: $('kpiDailyMoney'),
+      kpiDailyPennies: $('kpiDailyPennies'),
+      kpiTotalMoney: $('kpiTotalMoney'),
+      kpiTotalPennies: $('kpiTotalPennies'),
+      kpiHeightLbl: $('kpiHeightLbl'),
+      kpiHeight: $('kpiHeight'),
+      kpiHeightAlt: $('kpiHeightAlt'),
+      kpiLinearCard: $('kpiLinearCard'),
+      kpiLinearLbl: $('kpiLinearLbl'),
+      kpiLinearVal: $('kpiLinearVal'),
+      kpiLinearDelta: $('kpiLinearDelta'),
+      progLabel: $('progLabel'),
+      progPct: $('progPct'),
+      progFill: $('progFill'),
+      algSub: $('algSub'),
+      algChain: $('algChain'),
+      algCumD: $('algCumD'),
+      algCumExp: $('algCumExp'),
+      algCumVal: $('algCumVal'),
+      idPrevBar: $('idPrevBar'),
+      idTodayBar: $('idTodayBar'),
+      algIdentityNote: $('algIdentityNote'),
+      algLinearCard: $('algLinearCard'),
+      algLinearEq: $('algLinearEq'),
+      algLinearNote: $('algLinearNote'),
+      legendLinear: $('legendLinear'),
+      graphInsight: $('graphInsight'),
+      tblLinearHead: $('tblLinearHead'),
+      tableBody: $('tableBody'),
+      chNextQ: $('chNextQ'),
+      chNextInput: $('chNextInput'),
+      chNextFb: $('chNextFb'),
+      discussPrompt: $('discussPrompt'),
+      prevBtn: $('prevBtn'),
+      nextBtn: $('nextBtn'),
+      playBtn: $('playBtn'),
+      speedSelect: $('speedSelect'),
+      daySlider: $('daySlider'),
+      sliderStatus: $('sliderStatus'),
+      sliderMaxLbl: $('sliderMaxLbl'),
+      jumpSelect: $('jumpSelect'),
+      modeDailyBtn: $('modeDailyBtn'),
+      modeTotalBtn: $('modeTotalBtn'),
+      linearSelect: $('linearSelect'),
+      unitMetricBtn: $('unitMetricBtn'),
+      unitImpBtn: $('unitImpBtn'),
+      extendBtn: $('extendBtn'),
+      soundBtn: $('soundBtn'),
+      motionBtn: $('motionBtn'),
+      downloadBtn: $('downloadBtn'),
+      fullscreenBtn: $('fullscreenBtn'),
+      resetBtn: $('resetBtn'),
+      introModal: $('introModal'),
+      summaryModal: $('summaryModal'),
+      summaryOutcome: $('summaryOutcome'),
+      summaryHeightVal: $('summaryHeightVal')
+    };
+
+    const stageCtx = dom.stageCanvas.getContext('2d');
+    const graphCtx = dom.graphCanvas.getContext('2d');
+    let stageW = 800, stageH = 600, dpr = 1;
+    let playTimer = null;
+    let toastTimer = null;
+
+    /* =========================================================================
+       6. CAMERA & SCALE TARGETING
+       ========================================================================= */
+    function getActiveHeights() {
+      const pDaily = penniesOn(state.day);
+      const pTotal = totalPennies(state.day);
+      const dailyH = heightFromPennies(pDaily);
+      const totalH = heightFromPennies(pTotal);
+      const prevH = heightFromPennies(pTotal - pDaily);
+
+      const expH = state.stackMode === 'total' ? totalH : dailyH;
+      const linModel = LINEAR_MODELS[state.linearMode];
+      const linDollars = state.stackMode === 'total' ? linModel.total(state.day) : linModel.daily(state.day);
+      const linH = heightFromPennies(linDollars * 100); // Equivalent height in pennies
+      return { expH, dailyH, totalH, prevH, linH, linDollars };
+    }
+
+    function computeTargetViewH() {
+      const { expH, linH } = getActiveHeights();
+      let focusH = expH;
+      if (state.fitCompare && state.linearMode !== 'none' && linH > 0) {
+        focusH = Math.max(expH, linH);
+      }
+      // Keep comfortable headroom (stack fills ~55–68% of vertical stage)
+      let desired = Math.max(0.055, focusH * 1.65);
+      // On Day 1-3 keep tabletop nicely framed so penny & battery are crisp
+      if (state.day <= 3 && !state.fitCompare) desired = Math.max(0.055, focusH * 14);
+      return desired;
+    }
+
+    function syncAnimationTargets(triggerDoubling = false) {
+      const { expH, prevH, linH } = getActiveHeights();
+      anim.targetStackH = expH;
+      anim.targetPrevH = state.stackMode === 'total' ? prevH : 0;
+      anim.targetLinH = state.linearMode === 'none' ? 0 : linH;
+
+      if (!state.manualCamera) {
+        anim.targetLogViewH = Math.log10(computeTargetViewH());
+        anim.panYFrac = 0;
+      }
+
+      if (triggerDoubling && !state.reducedMotion) {
+        anim.pulse = 1.0;
+        anim.burstAlpha = 1.0;
+        // Spawn falling copper coins at close range
+        if (state.day <= 11) {
+          const count = Math.min(24, Math.max(1, penniesOn(state.day - 1)));
+          for (let i = 0; i < count; i++) {
+            anim.fallingCoins.push({
+              xOff: (Math.random() - 0.5) * 18,
+              yFrac: -0.08 - Math.random() * 0.35 - i * 0.018,
+              vy: 0.4 + Math.random() * 0.5,
+              rot: (Math.random() - 0.5) * 0.25,
+              settled: false
+            });
+          }
+        }
+      } else if (state.reducedMotion) {
+        anim.currentStackH = anim.targetStackH;
+        anim.currentPrevH = anim.targetPrevH;
+        anim.currentLinH = anim.targetLinH;
+        anim.logViewH = anim.targetLogViewH;
+        anim.pulse = 0;
+        anim.burstAlpha = 0;
+        anim.fallingCoins = [];
+      }
+    }
+
+    /* =========================================================================
+       7. CANVAS 2D PROCEDURAL RENDERER (Atmospheric + LOD Penny Stack + Landmarks)
+       ========================================================================= */
+    function lerp(a, b, t) { return a + (b - a) * Math.max(0, Math.min(1, t)); }
+    function lerpColor(c1, c2, t) {
+      const k = Math.max(0, Math.min(1, t));
+      const r = Math.round(lerp(c1[0], c2[0], k));
+      const g = Math.round(lerp(c1[1], c2[1], k));
+      const b = Math.round(lerp(c1[2], c2[2], k));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function getAltitudeBand(viewH) {
+      if (viewH < 0.45) return 'Tabletop Studio';
+      if (viewH < 6) return 'Classroom Scale';
+      if (viewH < 220) return 'Neighborhood & Monuments';
+      if (viewH < 4000) return 'City Skyline';
+      if (viewH < 30000) return 'Troposphere & Mountains';
+      if (viewH < 180000) return 'Stratosphere & Edge of Space';
+      if (viewH < 5000000) return 'Low Earth Orbit';
+      return 'Cislunar Deep Space';
+    }
+
+    function drawAtmosphere(ctx, w, h, viewH, groundY, timeSec) {
+      const logH = Math.log10(Math.max(0.01, viewH));
+      // Smooth color stops across altitude regimes
+      // logH: -1.3 (5cm) -> 0.5 (3m) -> 2.3 (200m) -> 4.2 (15km) -> 5.5 (300km) -> 8.5 (Moon)
+      let topC, midC, botC;
+      if (logH < 0.7) {
+        // Warm architectural studio backdrop
+        const t = (logH + 1.3) / 2.0;
+        topC = [lerp(18, 20, t), lerp(28, 42, t), lerp(44, 68, t)];
+        midC = [lerp(28, 34, t), lerp(42, 68, t), lerp(64, 102, t)];
+        botC = [lerp(36, 46, t), lerp(52, 82, t), lerp(76, 118, t)];
+      } else if (logH < 3.6) {
+        // Crisp twilight-to-day architectural sky
+        const t = (logH - 0.7) / 2.9;
+        topC = [lerp(20, 12, t), lerp(42, 48, t), lerp(68, 96, t)];
+        midC = [lerp(34, 38, t), lerp(68, 104, t), lerp(102, 152, t)];
+        botC = [lerp(46, 95, t), lerp(82, 148, t), lerp(118, 188, t)];
+      } else if (logH < 5.2) {
+        // Stratosphere darkening toward space
+        const t = (logH - 3.6) / 1.6;
+        topC = [lerp(12, 3, t), lerp(48, 6, t), lerp(96, 18, t)];
+        midC = [lerp(38, 10, t), lerp(104, 24, t), lerp(152, 56, t)];
+        botC = [lerp(95, 36, t), lerp(148, 98, t), lerp(188, 158, t)];
+      } else {
+        // Orbital / Deep space
+        const t = Math.min(1, (logH - 5.2) / 1.8);
+        topC = [lerp(3, 2, t), lerp(6, 4, t), lerp(18, 10, t)];
+        midC = [lerp(10, 4, t), lerp(24, 9, t), lerp(56, 22, t)];
+        botC = [lerp(36, 12, t), lerp(98, 40, t), lerp(158, 86, t)];
+      }
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, lerpColor(topC, topC, 0));
+      grad.addColorStop(0.58, lerpColor(midC, midC, 0));
+      grad.addColorStop(1, lerpColor(botC, botC, 0));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle architectural blueprint grid at tabletop/room scale
+      if (logH < 1.2) {
+        const gridAlpha = Math.max(0, 1 - (logH - 0.1) / 1.1) * 0.08;
+        if (gridAlpha > 0.005) {
+          ctx.strokeStyle = `rgba(148, 184, 220, ${gridAlpha})`;
+          ctx.lineWidth = 1;
+          const step = 36;
+          ctx.beginPath();
+          for (let x = 0; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, groundY); }
+          for (let y = groundY; y > 0; y -= step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+          ctx.stroke();
+        }
+      }
+
+      // Starfield (fades in smoothly above 15 km / logH > 4.1)
+      const starAlpha = Math.max(0, Math.min(1, (logH - 3.9) / 1.3));
+      if (starAlpha > 0.01) {
+        for (const s of anim.stars) {
+          const twinkle = state.reducedMotion ? 0.8 : (0.55 + 0.45 * Math.sin(timeSec * 1.8 + s.phase));
+          ctx.fillStyle = `rgba(235, 245, 255, ${starAlpha * twinkle * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * groundY, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Drifting Clouds (visible between 20m and 40km)
+      const cloudIn = Math.max(0, Math.min(1, (logH - 1.3) / 0.8));
+      const cloudOut = Math.max(0, Math.min(1, (4.7 - logH) / 0.8));
+      const cloudAlpha = cloudIn * cloudOut * 0.24;
+      if (cloudAlpha > 0.01) {
+        ctx.fillStyle = `rgba(226, 240, 255, ${cloudAlpha})`;
+        for (const c of anim.clouds) {
+          const cx = ((c.x + (state.reducedMotion ? 0 : timeSec * c.speed)) % 1.25 - 0.12) * w;
+          const cy = c.y * groundY;
+          const cw = 90 * c.scale;
+          const ch = 20 * c.scale;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, cw, ch, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx - cw * 0.42, cy + 4, cw * 0.55, ch * 0.72, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx + cw * 0.38, cy + 3, cw * 0.6, ch * 0.78, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Ground / Tabletop / Curved Earth Limb
+      if (logH >= 4.9) {
+        // Curved Earth limb with atmospheric glow
+        const curveT = Math.min(1, (logH - 4.9) / 1.2);
+        const radius = w * lerp(3.4, 1.45, curveT);
+        const cx = w * 0.5;
+        const cy = groundY + radius;
+
+        // Blue Rayleigh atmosphere halo
+        const halo = ctx.createRadialGradient(cx, cy, radius - 4, cx, cy, radius + 34);
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+        halo.addColorStop(0.5, 'rgba(56, 189, 248, 0.16)');
+        halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 34, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.fill();
+
+        // Earth body
+        const earthGrad = ctx.createLinearGradient(0, groundY, 0, h);
+        earthGrad.addColorStop(0, '#1e5b8c');
+        earthGrad.addColorStop(0.4, '#103457');
+        earthGrad.addColorStop(1, '#07182c');
+        ctx.fillStyle = earthGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Studio surface / architectural horizon ground plane
+        const gGrad = ctx.createLinearGradient(0, groundY, 0, h);
+        if (logH < 0.7) {
+          gGrad.addColorStop(0, '#1d293b');
+          gGrad.addColorStop(0.18, '#131c2b');
+          gGrad.addColorStop(1, '#0b111c');
+        } else {
+          gGrad.addColorStop(0, '#1e3346');
+          gGrad.addColorStop(0.3, '#132230');
+          gGrad.addColorStop(1, '#0a121c');
+        }
+        ctx.fillStyle = gGrad;
+        ctx.fillRect(0, groundY, w, h - groundY);
+
+        // Crisp horizon highlight line
+        ctx.strokeStyle = 'rgba(148, 184, 220, 0.30)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(w, groundY);
+        ctx.stroke();
+      }
+    }
+
+    function drawLandmarkShape(ctx, lm, x, groundY, pxH, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const topY = groundY - pxH;
+
+      if (lm.type === 'line') {
+        // Kármán Line atmospheric boundary
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(16, topY);
+        ctx.lineTo(stageW - 76, topY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.92)';
+        ctx.font = '700 11px ' + getComputedStyle(document.body).fontFamily;
+        ctx.fillText(`Kármán Line · ${fmtHeight(lm.h, state.units, true)} (Edge of Space)`, 20, topY - 6);
+        ctx.restore();
+        return;
+      }
+
+      if (lm.floating) {
+        // Floating orbital/aerial landmark centered at its altitude (topY)
+        const s = Math.max(14, Math.min(44, pxH * 0.22));
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(stageW * 0.56, topY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (lm.type === 'jet') {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(x - s * 0.9, topY);
+          ctx.lineTo(x + s * 0.85, topY - s * 0.1);
+          ctx.lineTo(x + s * 0.95, topY + s * 0.08);
+          ctx.lineTo(x - s * 0.7, topY + s * 0.12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(x - s * 0.1, topY);
+          ctx.lineTo(x - s * 0.35, topY - s * 0.45);
+          ctx.lineTo(x + s * 0.15, topY);
+          ctx.fill();
+        } else if (lm.type === 'balloon') {
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(x, topY - s * 0.25, s * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, topY + s * 0.17);
+          ctx.lineTo(x, topY + s * 0.55);
+          ctx.stroke();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(x - 3, topY + s * 0.55, 6, 5);
+        } else if (lm.type === 'iss') {
+          // Solar arrays + central truss
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(x - s * 1.15, topY - s * 0.35, s * 0.75, s * 0.26);
+          ctx.fillRect(x - s * 1.15, topY + s * 0.09, s * 0.75, s * 0.26);
+          ctx.fillRect(x + s * 0.40, topY - s * 0.35, s * 0.75, s * 0.26);
+          ctx.fillRect(x + s * 0.40, topY + s * 0.09, s * 0.75, s * 0.26);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(x - s * 0.45, topY - 2, s * 0.9, 4);
+          ctx.fillRect(x - 3, topY - s * 0.32, 6, s * 0.64);
+        } else if (lm.type === 'hubble' || lm.type === 'sat') {
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(x - s * 0.22, topY - s * 0.35, s * 0.44, s * 0.7);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(x - s * 0.9, topY - s * 0.12, s * 0.62, s * 0.24);
+          ctx.fillRect(x + s * 0.28, topY - s * 0.12, s * 0.62, s * 0.24);
+        } else if (lm.type === 'moon') {
+          const r = Math.max(18, Math.min(36, s));
+          const mGrad = ctx.createRadialGradient(x - r * 0.3, topY - r * 0.3, r * 0.1, x, topY, r);
+          mGrad.addColorStop(0, '#f8fafc');
+          mGrad.addColorStop(0.65, '#cbd5e1');
+          mGrad.addColorStop(1, '#64748b');
+          ctx.fillStyle = mGrad;
+          ctx.beginPath();
+          ctx.arc(x, topY, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(71, 85, 105, 0.28)';
+          ctx.beginPath(); ctx.arc(x - r*0.25, topY - r*0.15, r*0.2, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + r*0.28, topY + r*0.22, r*0.14, 0, Math.PI*2); ctx.fill();
+        }
+        drawLandmarkLabel(ctx, lm.name, fmtHeight(lm.h, state.units, true), x, topY + s * 0.85 + 10);
+        ctx.restore();
+        return;
+      }
+
+      // Grounded Landmarks (exact pixel height = pxH from groundY to topY)
+      // Contact shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(x, groundY + 2, Math.max(10, Math.min(48, pxH * 0.26)), 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      switch (lm.type) {
+        case 'penny': {
+          const pw = Math.max(22, pxH * 12.5);
+          ctx.fillStyle = '#b45a25';
+          ctx.fillRect(x - pw / 2, topY, pw, pxH);
+          ctx.fillStyle = '#e58f4c';
+          ctx.beginPath();
+          ctx.ellipse(x, topY, pw / 2, Math.max(2.5, pxH * 0.35), 0, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 'battery': {
+          const bw = Math.max(8, pxH * 0.24);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(x - bw / 2, topY + pxH * 0.06, bw, pxH * 0.94);
+          ctx.fillStyle = '#d97706';
+          ctx.fillRect(x - bw / 2, topY + pxH * 0.06, bw, pxH * 0.28);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(x - bw * 0.25, topY, bw * 0.5, pxH * 0.06);
+          break;
+        }
+        case 'pencil': {
+          const pw = Math.max(5, Math.min(18, pxH * 0.045));
+          ctx.fillStyle = '#eab308';
+          ctx.fillRect(x - pw / 2, topY + pxH * 0.14, pw, pxH * 0.78);
+          ctx.fillStyle = '#f43f5e';
+          ctx.fillRect(x - pw / 2, groundY - pxH * 0.08, pw, pxH * 0.08);
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath();
+          ctx.moveTo(x - pw / 2, topY + pxH * 0.14);
+          ctx.lineTo(x, topY);
+          ctx.lineTo(x + pw / 2, topY + pxH * 0.14);
+          ctx.fill();
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.moveTo(x - pw * 0.18, topY + pxH * 0.05);
+          ctx.lineTo(x, topY);
+          ctx.lineTo(x + pw * 0.18, topY + pxH * 0.05);
+          ctx.fill();
+          break;
+        }
+        case 'desk': {
+          const dw = pxH * 1.1;
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(x - dw * 0.44, topY + pxH * 0.1, Math.max(2, dw * 0.06), pxH * 0.9);
+          ctx.fillRect(x + dw * 0.38, topY + pxH * 0.1, Math.max(2, dw * 0.06), pxH * 0.9);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(x - dw * 0.5, topY, dw, Math.max(3, pxH * 0.11));
+          break;
+        }
+        case 'student': {
+          const r = pxH * 0.085;
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath(); ctx.arc(x, topY + r, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#64748b';
+          ctx.beginPath();
+          ctx.roundRect(x - r * 1.25, topY + r * 2.1, r * 2.5, pxH * 0.40, 4);
+          ctx.fill();
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(x - r * 1.0, topY + pxH * 0.54, r * 0.85, pxH * 0.46);
+          ctx.fillRect(x + r * 0.15, topY + pxH * 0.54, r * 0.85, pxH * 0.46);
+          break;
+        }
+        case 'hoop': {
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(x - 2.5, topY + pxH * 0.06, 5, pxH * 0.94);
+          const bw = Math.max(16, pxH * 0.24);
+          const bh = Math.max(10, pxH * 0.16);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 2;
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.15)';
+          ctx.fillRect(x - bw * 0.2, topY, bw, bh);
+          ctx.strokeRect(x - bw * 0.2, topY, bw, bh);
+          ctx.strokeStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(x + bw * 0.2, topY + bh * 0.78);
+          ctx.lineTo(x + bw * 0.85, topY + bh * 0.78);
+          ctx.stroke();
+          break;
+        }
+        case 'house': {
+          const hw = pxH * 1.15;
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(x - hw * 0.42, topY + pxH * 0.36, hw * 0.84, pxH * 0.64);
+          ctx.fillStyle = '#64748b';
+          ctx.beginPath();
+          ctx.moveTo(x - hw * 0.5, topY + pxH * 0.38);
+          ctx.lineTo(x, topY);
+          ctx.lineTo(x + hw * 0.5, topY + pxH * 0.38);
+          ctx.closePath();
+          ctx.fill();
+          // Warm glowing windows
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.65)';
+          const ww = hw * 0.14, wh = pxH * 0.14;
+          ctx.fillRect(x - hw * 0.28, topY + pxH * 0.48, ww, wh);
+          ctx.fillRect(x + hw * 0.14, topY + pxH * 0.48, ww, wh);
+          ctx.fillRect(x - hw * 0.28, topY + pxH * 0.72, ww, wh);
+          ctx.fillRect(x + hw * 0.14, topY + pxH * 0.72, ww, wh);
+          break;
+        }
+        case 'liberty': {
+          const lw = Math.max(12, pxH * 0.28);
+          // Pedestal
+          ctx.fillStyle = '#64748b';
+          ctx.beginPath();
+          ctx.moveTo(x - lw * 0.52, groundY);
+          ctx.lineTo(x - lw * 0.36, topY + pxH * 0.50);
+          ctx.lineTo(x + lw * 0.36, topY + pxH * 0.50);
+          ctx.lineTo(x + lw * 0.52, groundY);
+          ctx.closePath();
+          ctx.fill();
+          // Copper patina statue
+          ctx.fillStyle = '#5eead4';
+          ctx.beginPath();
+          ctx.moveTo(x - lw * 0.24, topY + pxH * 0.50);
+          ctx.lineTo(x - lw * 0.14, topY + pxH * 0.18);
+          ctx.lineTo(x + lw * 0.14, topY + pxH * 0.18);
+          ctx.lineTo(x + lw * 0.24, topY + pxH * 0.50);
+          ctx.closePath();
+          ctx.fill();
+          // Torch arm
+          ctx.strokeStyle = '#5eead4';
+          ctx.lineWidth = Math.max(2, lw * 0.11);
+          ctx.beginPath();
+          ctx.moveTo(x + lw * 0.08, topY + pxH * 0.24);
+          ctx.lineTo(x + lw * 0.18, topY + pxH * 0.04);
+          ctx.stroke();
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(x + lw * 0.18, topY + pxH * 0.02, Math.max(2, lw * 0.08), 0, Math.PI * 2); ctx.fill();
+          break;
+        }
+        case 'eiffel': {
+          const ew = Math.max(16, pxH * 0.38);
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = Math.max(1.5, ew * 0.055);
+          ctx.beginPath();
+          ctx.moveTo(x - ew * 0.48, groundY);
+          ctx.quadraticCurveTo(x - ew * 0.1, topY + pxH * 0.55, x, topY);
+          ctx.quadraticCurveTo(x + ew * 0.1, topY + pxH * 0.55, x + ew * 0.48, groundY);
+          ctx.stroke();
+          // Decks
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(x - ew * 0.28, topY + pxH * 0.65, ew * 0.56, Math.max(2, pxH * 0.025));
+          ctx.fillRect(x - ew * 0.15, topY + pxH * 0.42, ew * 0.30, Math.max(2, pxH * 0.022));
+          break;
+        }
+        case 'burj': {
+          const bw = Math.max(10, pxH * 0.17);
+          ctx.fillStyle = '#cbd5e1';
+          const tiers = [
+            [1.0, 0.24], [0.76, 0.42], [0.56, 0.60], [0.36, 0.76], [0.18, 0.88], [0.04, 1.0]
+          ];
+          for (let i = 0; i < tiers.length; i++) {
+            const [wf, hf] = tiers[i];
+            const prevH = i === 0 ? 0 : tiers[i - 1][1];
+            ctx.fillRect(x - (bw * wf) / 2, groundY - pxH * hf, Math.max(1.5, bw * wf), pxH * (hf - prevH) + 1);
+          }
+          break;
+        }
+        case 'everest': {
+          const mw = Math.max(60, pxH * 2.1);
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.moveTo(x - mw * 0.55, groundY);
+          ctx.lineTo(x - mw * 0.15, topY + pxH * 0.26);
+          ctx.lineTo(x, topY);
+          ctx.lineTo(x + mw * 0.18, topY + pxH * 0.22);
+          ctx.lineTo(x + mw * 0.55, groundY);
+          ctx.closePath();
+          ctx.fill();
+          // Snow cap
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(x, topY);
+          ctx.lineTo(x - mw * 0.12, topY + pxH * 0.24);
+          ctx.lineTo(x - mw * 0.02, topY + pxH * 0.18);
+          ctx.lineTo(x + mw * 0.06, topY + pxH * 0.26);
+          ctx.lineTo(x + mw * 0.15, topY + pxH * 0.20);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+      }
+
+      // Subtle height leader tick + label
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, topY);
+      ctx.lineTo(x + 14, topY);
+      ctx.stroke();
+
+      drawLandmarkLabel(ctx, lm.name, fmtHeight(lm.h, state.units, true), x, groundY + 16);
+      ctx.restore();
+    }
+
+    function drawLandmarkLabel(ctx, name, heightStr, x, y) {
+      ctx.font = '700 10.5px ' + getComputedStyle(document.body).fontFamily;
+      const text = `${name} · ${heightStr}`;
+      const tw = ctx.measureText(text).width;
+      const rx = Math.max(8, Math.min(stageW - 90 - tw, x - tw / 2));
+      ctx.fillStyle = 'rgba(7, 12, 20, 0.72)';
+      ctx.beginPath();
+      ctx.roundRect(rx - 6, y - 10, tw + 12, 16, 5);
+      ctx.fill();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(text, rx, y + 1.5);
+    }
+
+    function drawLinearColumn(ctx, cx, groundY, pxPerM, linH) {
+      if (state.linearMode === 'none' || linH <= 0) return;
+      const rawPxH = linH * pxPerM;
+      const colW = Math.max(26, Math.min(54, stageW * 0.065));
+      const clampedPxH = Math.min(groundY - 32, Math.max(3, rawPxH));
+      const topY = groundY - clampedPxH;
+      const offscreen = rawPxH > groundY - 32;
+
+      // Ground glow
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.beginPath();
+      ctx.ellipse(cx, groundY + 2, colW * 0.85, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Translucent cyan architectural prism
+      const grad = ctx.createLinearGradient(cx - colW / 2, 0, cx + colW / 2, 0);
+      grad.addColorStop(0, 'rgba(14, 116, 144, 0.75)');
+      grad.addColorStop(0.35, 'rgba(56, 189, 248, 0.88)');
+      grad.addColorStop(0.75, 'rgba(125, 211, 252, 0.55)');
+      grad.addColorStop(1, 'rgba(14, 116, 144, 0.75)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cx - colW / 2, topY, colW, clampedPxH);
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - colW / 2, topY, colW, clampedPxH);
+
+      // Top cap or Off-screen beacon
+      const linModel = LINEAR_MODELS[state.linearMode];
+      const linMoney = state.stackMode === 'total' ? linModel.total(state.day) : linModel.daily(state.day);
+      const badgeText = offscreen
+        ? `↑ ${fmtHeight(linH, state.units, true)} (${fmtMoneyShort(linMoney)})`
+        : `${fmtHeight(linH, state.units, true)}`;
+
+      ctx.font = '800 11px ' + getComputedStyle(document.body).fontFamily;
+      const tw = ctx.measureText(badgeText).width;
+      const bx = cx - tw / 2 - 7;
+      const by = Math.max(54, topY - 26);
+      ctx.fillStyle = 'rgba(7, 24, 42, 0.88)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw + 14, 20, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillText(badgeText, bx + 7, by + 13.5);
+
+      // Base label
+      drawLandmarkLabel(ctx, linModel.label, fmtMoneyShort(linMoney), cx, groundY + 16);
+    }
+
+    function drawPennyStack(ctx, cx, groundY, pxPerM, expH, prevH, timeSec) {
+      const pxH = Math.max(3, expH * pxPerM);
+      const prevPxH = Math.max(0, prevH * pxPerM);
+      const clampedPxH = Math.min(groundY + 120, pxH);
+      const topY = groundY - clampedPxH;
+      const stackW = Math.max(38, Math.min(72, stageW * 0.088));
+      const rx = stackW / 2;
+      const ry = Math.max(4, Math.min(11, stackW * 0.16));
+
+      // Contact shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+      ctx.beginPath();
+      ctx.ellipse(cx, groundY + 3, rx * 1.25, ry * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Determine LOD: Individual 3D Coins vs Brushed Architectural Column
+      const coinPx = PENNY_THICKNESS_M * pxPerM;
+      const totalVisibleCoins = Math.round(expH / PENNY_THICKNESS_M);
+
+      if (coinPx >= 2.2 && totalVisibleCoins <= 160) {
+        // LOD 1: Individual 3D Copper Coins with realistic metallic bevels & micro-jitter
+        const prevCoins = state.stackMode === 'total' ? Math.round(prevH / PENNY_THICKNESS_M) : 0;
+        const coinThickness = Math.max(2.4, coinPx);
+
+        for (let i = 0; i < totalVisibleCoins; i++) {
+          const cy = groundY - (i + 1) * coinThickness;
+          if (cy < -30) break;
+          const isPrev = i < prevCoins;
+          // Deterministic micro-jitter so stack looks tactile and authentic
+          const jitter = Math.sin(i * 12.9898) * 1.4;
+          const x = cx + jitter;
+
+          // Cylindrical side rim
+          const sideGrad = ctx.createLinearGradient(x - rx, 0, x + rx, 0);
+          if (isPrev) {
+            sideGrad.addColorStop(0, '#4a230d');
+            sideGrad.addColorStop(0.32, '#96562c');
+            sideGrad.addColorStop(0.55, '#b8703e');
+            sideGrad.addColorStop(1, '#3d1c09');
+          } else {
+            sideGrad.addColorStop(0, '#783412');
+            sideGrad.addColorStop(0.28, '#f0a663');
+            sideGrad.addColorStop(0.48, '#ffdcb3');
+            sideGrad.addColorStop(0.75, '#c46427');
+            sideGrad.addColorStop(1, '#61280c');
+          }
+          ctx.fillStyle = sideGrad;
+          ctx.fillRect(x - rx, cy, stackW, coinThickness + 0.6);
+
+          // Bottom edge arc
+          ctx.beginPath();
+          ctx.ellipse(x, cy + coinThickness, rx, ry * 0.55, 0, 0, Math.PI);
+          ctx.fill();
+
+          // Top face (only fully drawn on top coin or thinly on others for rim gleam)
+          if (i === totalVisibleCoins - 1) {
+            const topGrad = ctx.createRadialGradient(x - rx * 0.25, cy - ry * 0.2, 2, x, cy, rx * 1.1);
+            topGrad.addColorStop(0, '#ffe8c9');
+            topGrad.addColorStop(0.45, '#e8954f');
+            topGrad.addColorStop(1, '#8c4016');
+            ctx.fillStyle = topGrad;
+            ctx.beginPath();
+            ctx.ellipse(x, cy, rx, ry * 0.65, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 232, 200, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Subtle inner coin ridge
+            ctx.strokeStyle = 'rgba(110, 44, 12, 0.45)';
+            ctx.beginPath();
+            ctx.ellipse(x, cy, rx * 0.78, ry * 0.48, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = isPrev ? 'rgba(60, 24, 8, 0.55)' : 'rgba(105, 42, 12, 0.45)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x - rx, cy);
+            ctx.lineTo(x + rx, cy);
+            ctx.stroke();
+          }
+        }
+      } else {
+        // LOD 2 & 3: Brushed Copper Architectural Spire / Orbital Beam
+        const splitY = state.stackMode === 'total' ? groundY - Math.min(clampedPxH, prevPxH) : groundY;
+
+        // Helper to draw cylindrical segment
+        const drawCylinder = (yTop, yBot, isPatinated) => {
+          const segH = yBot - yTop;
+          if (segH <= 0.5) return;
+          const grad = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+          if (isPatinated) {
+            grad.addColorStop(0, '#45200c');
+            grad.addColorStop(0.28, '#8c512a');
+            grad.addColorStop(0.46, '#b06d3e');
+            grad.addColorStop(0.75, '#6b3716');
+            grad.addColorStop(1, '#361707');
+          } else {
+            grad.addColorStop(0, '#783412');
+            grad.addColorStop(0.25, '#e8954f');
+            grad.addColorStop(0.44, '#ffe1ba');
+            grad.addColorStop(0.70, '#c46225');
+            grad.addColorStop(1, '#5e260b');
+          }
+          ctx.fillStyle = grad;
+          ctx.fillRect(cx - rx, yTop, stackW, segH);
+
+          // Micro horizontal coin striations
+          ctx.fillStyle = isPatinated ? 'rgba(20, 8, 2, 0.22)' : 'rgba(70, 26, 6, 0.16)';
+          const step = 3.5;
+          for (let y = yBot - step; y > yTop; y -= step) {
+            ctx.fillRect(cx - rx, y, stackW, 1);
+          }
+        };
+
+        if (state.stackMode === 'total' && prevPxH > 1) {
+          drawCylinder(splitY, groundY, true);
+          drawCylinder(topY, splitY, false);
+          // Crisp divider line between Previous Days & Today
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - rx - 4, splitY);
+          ctx.lineTo(cx + rx + 4, splitY);
+          ctx.stroke();
+
+          // Visual Proof Callout on right of stack (when tall enough)
+          if (clampedPxH > 68) {
+            ctx.font = '700 10px ' + getComputedStyle(document.body).fontFamily;
+            ctx.fillStyle = 'rgba(255, 224, 178, 0.92)';
+            ctx.fillText('Today P(d)', cx + rx + 8, (topY + splitY) / 2 + 3);
+            ctx.fillStyle = 'rgba(180, 150, 125, 0.85)';
+            ctx.fillText('All Prev Days', cx + rx + 8, (splitY + groundY) / 2 + 3);
+          }
+        } else {
+          drawCylinder(topY, groundY, false);
+        }
+
+        // Orbital atmospheric glow when towering into space
+        if (expH >= 50000) {
+          const glow = ctx.createLinearGradient(cx - rx * 2.2, 0, cx + rx * 2.2, 0);
+          glow.addColorStop(0, 'rgba(229, 143, 76, 0)');
+          glow.addColorStop(0.5, 'rgba(251, 191, 36, 0.22)');
+          glow.addColorStop(1, 'rgba(229, 143, 76, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(cx - rx * 2.2, Math.max(0, topY), stackW * 2.2, groundY - Math.max(0, topY));
+        }
+
+        // Top metallic cap ellipse
+        if (topY > -20) {
+          const topGrad = ctx.createRadialGradient(cx - rx * 0.2, topY - 2, 2, cx, topY, rx);
+          topGrad.addColorStop(0, '#fff0d6');
+          topGrad.addColorStop(0.5, '#e8954f');
+          topGrad.addColorStop(1, '#8c4016');
+          ctx.fillStyle = topGrad;
+          ctx.beginPath();
+          ctx.ellipse(cx, topY, rx, ry * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Doubling light-pulse traveling up the stack
+      if (anim.pulse > 0.01) {
+        const pulseY = groundY - (1 - anim.pulse) * clampedPxH;
+        const pGrad = ctx.createLinearGradient(0, pulseY - 24, 0, pulseY + 24);
+        pGrad.addColorStop(0, 'rgba(255, 238, 180, 0)');
+        pGrad.addColorStop(0.5, `rgba(255, 238, 180, ${anim.pulse * 0.72})`);
+        pGrad.addColorStop(1, 'rgba(255, 238, 180, 0)');
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(cx - rx - 3, Math.max(topY, pulseY - 24), stackW + 6, 48);
+      }
+
+      // Falling coins animation (low days)
+      for (const coin of anim.fallingCoins) {
+        const cy = coin.yFrac * groundY;
+        const x = cx + coin.xOff;
+        ctx.save();
+        ctx.translate(x, cy);
+        ctx.rotate(coin.rot);
+        ctx.fillStyle = '#f5b97a';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * 0.92, ry * 0.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#8c4016';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Top height pill badge
+      const pillText = fmtHeight(expH, state.units);
+      ctx.font = '800 12px ' + getComputedStyle(document.body).fontFamily;
+      const tw = ctx.measureText(pillText).width;
+      const bx = cx - tw / 2 - 9;
+      const by = Math.max(54, Math.min(groundY - 28, topY - 30));
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw + 18, 22, 7);
+      ctx.fill();
+      ctx.fillStyle = '#241304';
+      ctx.fillText(pillText, bx + 9, by + 15);
+
+      // Base label
+      const stackLbl = state.stackMode === 'total' ? 'Cumulative Stack T(d)' : "Today's Stack P(d)";
+      const moneyLbl = fmtMoneyShort(state.stackMode === 'total' ? totalDollars(state.day) : dailyDollars(state.day));
+      drawLandmarkLabel(ctx, stackLbl, moneyLbl, cx, groundY + 16);
+
+      // Floating "×2" Burst
+      if (anim.burstAlpha > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = anim.burstAlpha;
+        const scale = 1 + (1 - anim.burstAlpha) * 0.45;
+        ctx.translate(cx, Math.max(100, topY - 46 - (1 - anim.burstAlpha) * 28));
+        ctx.scale(scale, scale);
+        ctx.font = '900 34px ' + getComputedStyle(document.body).fontFamily;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.shadowColor = 'rgba(229, 143, 76, 0.85)';
+        ctx.shadowBlur = 16;
+        ctx.fillText('×2', 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function drawElevationRuler(ctx, w, h, groundY, pxPerM, viewH) {
+      const rulerX = w - 14;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(rulerX, 46);
+      ctx.lineTo(rulerX, groundY);
+      ctx.stroke();
+
+      // Compute clean tick interval in current unit system
+      const unitScale = state.units === 'imperial'
+        ? (viewH * M_TO_MI >= 1 ? M_TO_MI : (viewH * M_TO_FT >= 1 ? M_TO_FT : M_TO_IN))
+        : (viewH >= 1000 ? 0.001 : (viewH >= 1 ? 1 : (viewH >= 0.01 ? 100 : 1000)));
+      const unitName = state.units === 'imperial'
+        ? (viewH * M_TO_MI >= 1 ? 'mi' : (viewH * M_TO_FT >= 1 ? 'ft' : 'in'))
+        : (viewH >= 1000 ? 'km' : (viewH >= 1 ? 'm' : (viewH >= 0.01 ? 'cm' : 'mm')));
+
+      const maxUnitVal = viewH * unitScale;
+      const rawStep = maxUnitVal / 5;
+      const pow10 = Math.pow(10, Math.floor(Math.log10(Math.max(1e-9, rawStep))));
+      const norm = rawStep / pow10;
+      const niceStep = (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * pow10;
+
+      ctx.font = '700 10px ' + getComputedStyle(document.body).fontFamily;
+      ctx.textAlign = 'right';
+      for (let v = niceStep; v <= maxUnitVal * 1.15; v += niceStep) {
+        const meters = v / unitScale;
+        const y = groundY - meters * pxPerM;
+        if (y < 48 || y > groundY - 8) continue;
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(rulerX - 7, y);
+        ctx.lineTo(rulerX, y);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.82)';
+        const lbl = v >= 1000 ? `${Math.round(v).toLocaleString('en-US')} ${unitName}` : `${+v.toFixed(2)} ${unitName}`;
+        ctx.fillText(lbl, rulerX - 11, y + 3.5);
+      }
+      ctx.restore();
+    }
+
+    function renderStage(now) {
+      const dt = Math.min(0.05, (now - anim.lastTime) / 1000);
+      anim.lastTime = now;
+      const timeSec = now / 1000;
+
+      // Critically-damped smooth interpolation
+      const k = state.reducedMotion ? 1 : (1 - Math.exp(-8.5 * dt));
+      anim.currentStackH = lerp(anim.currentStackH, anim.targetStackH, k);
+      anim.currentPrevH = lerp(anim.currentPrevH, anim.targetPrevH, k);
+      anim.currentLinH = lerp(anim.currentLinH, anim.targetLinH, k);
+      anim.logViewH = lerp(anim.logViewH, anim.targetLogViewH, state.reducedMotion ? 1 : (1 - Math.exp(-6.5 * dt)));
+
+      if (anim.pulse > 0) anim.pulse = Math.max(0, anim.pulse - dt * 1.8);
+      if (anim.burstAlpha > 0) anim.burstAlpha = Math.max(0, anim.burstAlpha - dt * 1.35);
+
+      const viewH = Math.pow(10, anim.logViewH);
+      const groundY = stageH * (0.86 + anim.panYFrac);
+      const usableH = Math.max(120, stageH * 0.72);
+      const pxPerM = usableH / viewH;
+
+      // Update falling coins physics
+      if (anim.fallingCoins.length > 0) {
+        const stackTopFrac = Math.max(0.05, (groundY - anim.currentStackH * pxPerM) / Math.max(1, groundY));
+        for (const c of anim.fallingCoins) {
+          c.vy += dt * 3.8;
+          c.yFrac += c.vy * dt;
+          if (c.yFrac >= stackTopFrac) c.settled = true;
+        }
+        anim.fallingCoins = anim.fallingCoins.filter(c => !c.settled);
+      }
+
+      // 1. Sky, Atmosphere, Stars, Clouds, Earth/Ground
+      drawAtmosphere(stageCtx, stageW, stageH, viewH, groundY, timeSec);
+
+      // 2. Real-World Reference Landmarks (smooth continuous visibility fade)
+      for (const lm of LANDMARKS) {
+        const pxH = lm.h * pxPerM;
+        const ratio = pxH / usableH;
+        // Visible when between 2.5% and 125% of usable viewport height
+        if (ratio < 0.022 || ratio > 1.30) continue;
+        const fadeIn = Math.min(1, (ratio - 0.022) / 0.055);
+        const fadeOut = Math.min(1, (1.30 - ratio) / 0.25);
+        const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut));
+        if (alpha > 0.02) {
+          const x = stageW * lm.xSlot;
+          drawLandmarkShape(stageCtx, lm, x, groundY, pxH, alpha);
+        }
+      }
+
+      // 3. Linear Comparison Column (if enabled)
+      const stackCenterX = state.linearMode === 'none' ? stageW * 0.63 : stageW * 0.56;
+      if (state.linearMode !== 'none') {
+        drawLinearColumn(stageCtx, stageW * 0.76, groundY, pxPerM, anim.currentLinH);
+      }
+
+      // 4. Exponential Penny Stack (LOD + Daily/Cumulative split)
+      drawPennyStack(stageCtx, stackCenterX, groundY, pxPerM, anim.currentStackH, anim.currentPrevH, timeSec);
+
+      // 5. Right-Edge Elevation Ruler
+      drawElevationRuler(stageCtx, stageW, stageH, groundY, pxPerM, viewH);
+
+      // Update Scale HUD text smoothly
+      dom.scaleText.textContent = `${getAltitudeBand(viewH)} · View ${fmtHeight(viewH, state.units, true)}`;
+
+      requestAnimationFrame(renderStage);
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE GRAPH CANVAS (Linear Y vs Semilog Y + Crossover)
+       ========================================================================= */
+    function renderGraph() {
+      const wrap = dom.graphCanvas.parentElement;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (w <= 0 || h <= 0) return;
+
+      dom.graphCanvas.width = Math.round(w * dpr);
+      dom.graphCanvas.height = Math.round(h * dpr);
+      graphCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      graphCtx.clearRect(0, 0, w, h);
+
+      const padL = 52, padR = 14, padT = 16, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxD = state.maxDay;
+      const isLog = state.graphScale === 'log';
+      const isCum = state.graphSeries === 'cum';
+      const linModel = LINEAR_MODELS[state.linearMode];
+
+      const expVal = (d) => isCum ? totalDollars(d) : dailyDollars(d);
+      const linVal = (d) => isCum ? linModel.total(d) : linModel.daily(d);
+
+      // Determine Y-range across full domain (1..maxD) so students see true curve shape
+      const maxExp = expVal(maxD);
+      const maxLin = state.linearMode === 'none' ? 0 : Math.max(linVal(1), linVal(maxD));
+      const yMax = Math.max(maxExp, maxLin, 1);
+      const logMin = -2; // $0.01
+      const logMax = Math.log10(yMax * 1.15);
+
+      const xOf = (d) => padL + ((d - 1) / (maxD - 1)) * plotW;
+      const yOf = (val) => {
+        if (isLog) {
+          const lv = Math.log10(Math.max(0.01, val));
+          return padT + plotH * (1 - (lv - logMin) / (logMax - logMin));
+        }
+        return padT + plotH * (1 - Math.max(0, val) / (yMax * 1.06));
+      };
+
+      // Grid lines & Y-axis labels
+      graphCtx.font = '600 9.5px ' + getComputedStyle(document.body).fontFamily;
+      graphCtx.textAlign = 'right';
+      graphCtx.lineWidth = 1;
+
+      if (isLog) {
+        const minP = -2, maxP = Math.floor(logMax);
+        for (let p = minP; p <= maxP; p += 2) {
+          const val = Math.pow(10, p);
+          const y = yOf(val);
+          if (y < padT - 4 || y > padT + plotH + 4) continue;
+          graphCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          graphCtx.beginPath(); graphCtx.moveTo(padL, y); graphCtx.lineTo(w - padR, y); graphCtx.stroke();
+          graphCtx.fillStyle = '#94a3b8';
+          graphCtx.fillText(fmtMoneyShort(val), padL - 6, y + 3);
+        }
+      } else {
+        for (let i = 0; i <= 4; i++) {
+          const val = (yMax * i) / 4;
+          const y = yOf(val);
+          graphCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          graphCtx.beginPath(); graphCtx.moveTo(padL, y); graphCtx.lineTo(w - padR, y); graphCtx.stroke();
+          graphCtx.fillStyle = '#94a3b8';
+          graphCtx.fillText(fmtMoneyShort(val), padL - 6, y + 3);
+        }
+      }
+
+      // Axes
+      graphCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      graphCtx.beginPath();
+      graphCtx.moveTo(padL, padT);
+      graphCtx.lineTo(padL, padT + plotH);
+      graphCtx.lineTo(w - padR, padT + plotH);
+      graphCtx.stroke();
+
+      // X-axis ticks
+      graphCtx.textAlign = 'center';
+      graphCtx.fillStyle = '#94a3b8';
+      const xTicks = maxD === 30 ? [1, 5, 10, 15, 20, 25, 30] : [1, 10, 20, 30, 39];
+      for (const d of xTicks) {
+        const x = xOf(d);
+        graphCtx.fillText(`d=${d}`, x, h - 8);
+      }
+
+      // Draw Linear Comparison Curve
+      if (state.linearMode !== 'none') {
+        graphCtx.strokeStyle = '#38bdf8';
+        graphCtx.lineWidth = 2;
+        graphCtx.beginPath();
+        for (let d = 1; d <= maxD; d++) {
+          const v = linVal(d);
+          const x = xOf(d), y = yOf(v);
+          if (d === 1) graphCtx.moveTo(x, y); else graphCtx.lineTo(x, y);
+        }
+        graphCtx.stroke();
+      }
+
+      // Draw Exponential Curve (full faint guide + active bright up to state.day)
+      graphCtx.strokeStyle = 'rgba(229, 143, 76, 0.28)';
+      graphCtx.lineWidth = 1.5;
+      graphCtx.setLineDash([3, 3]);
+      graphCtx.beginPath();
+      for (let d = 1; d <= maxD; d++) {
+        const x = xOf(d), y = yOf(expVal(d));
+        if (d === 1) graphCtx.moveTo(x, y); else graphCtx.lineTo(x, y);
+      }
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      graphCtx.strokeStyle = '#e58f4c';
+      graphCtx.lineWidth = 2.8;
+      graphCtx.beginPath();
+      for (let d = 1; d <= state.day; d++) {
+        const x = xOf(d), y = yOf(expVal(d));
+        if (d === 1) graphCtx.moveTo(x, y); else graphCtx.lineTo(x, y);
+      }
+      graphCtx.stroke();
+
+      // Current Day vertical guide & marker dot
+      const focusD = state.hoverGraphDay || state.day;
+      const fx = xOf(focusD);
+      const fy = yOf(expVal(focusD));
+
+      graphCtx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+      graphCtx.lineWidth = 1;
+      graphCtx.beginPath();
+      graphCtx.moveTo(fx, padT);
+      graphCtx.lineTo(fx, padT + plotH);
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = '#fbbf24';
+      graphCtx.beginPath();
+      graphCtx.arc(fx, fy, 4.5, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.strokeStyle = '#070c14';
+      graphCtx.lineWidth = 1.5;
+      graphCtx.stroke();
+
+      if (state.linearMode !== 'none') {
+        const ly = yOf(linVal(focusD));
+        graphCtx.fillStyle = '#38bdf8';
+        graphCtx.beginPath();
+        graphCtx.arc(fx, ly, 3.8, 0, Math.PI * 2);
+        graphCtx.fill();
+      }
+
+      // Hover readout pill
+      if (state.hoverGraphDay) {
+        const hd = state.hoverGraphDay;
+        const expStr = fmtMoneyShort(expVal(hd));
+        const linStr = state.linearMode !== 'none' ? ` · Lin: ${fmtMoneyShort(linVal(hd))}` : '';
+        const label = `Day ${hd}: Exp ${expStr}${linStr}`;
+        graphCtx.font = '700 10px ' + getComputedStyle(document.body).fontFamily;
+        const tw = graphCtx.measureText(label).width;
+        const bx = Math.max(padL + 4, Math.min(w - padR - tw - 12, fx - tw / 2 - 6));
+        graphCtx.fillStyle = 'rgba(14, 22, 36, 0.92)';
+        graphCtx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+        graphCtx.beginPath();
+        graphCtx.roundRect(bx, padT + 2, tw + 12, 18, 5);
+        graphCtx.fill();
+        graphCtx.stroke();
+        graphCtx.fillStyle = '#f8fafc';
+        graphCtx.textAlign = 'left';
+        graphCtx.fillText(label, bx + 6, padT + 14);
+      }
+
+      dom.graphInsight.innerHTML = isLog
+        ? '<strong>Logarithmic (Semilog) Scale:</strong> Notice how exponential growth (copper) becomes a <em>straight line</em> with constant slope, while linear growth (cyan) curves downward!'
+        : '<strong>Linear Vertical Scale:</strong> Exponential growth looks flat for weeks before shooting vertically upward—classic "hockey-stick" behavior.';
+    }
+
+    /* =========================================================================
+       9. UI SYNCHRONIZATION
+       ========================================================================= */
+    function renderTable() {
+      const linModel = LINEAR_MODELS[state.linearMode];
+      const showLin = state.linearMode !== 'none';
+      dom.tblLinearHead.style.display = showLin ? '' : 'none';
+
+      let html = '';
+      for (let d = 1; d <= state.maxDay; d++) {
+        const p = penniesOn(d);
+        const dm = dailyDollars(d);
+        const tm = totalDollars(d);
+        const lm = linModel.total(d);
+        const expWins = showLin && tm > lm;
+        html += `<tr data-day="${d}" class="${d === state.day ? 'current' : ''}">
+          <td>${d}</td>
+          <td>2<sup>${d - 1}</sup></td>
+          <td>${fmtMoneyShort(dm)}</td>
+          <td class="${expWins ? 'win-col' : ''}">${fmtMoneyShort(tm)}</td>
+          ${showLin ? `<td class="cyan-col">${fmtMoneyShort(lm)}</td>` : ''}
+        </tr>`;
+      }
+      dom.tableBody.innerHTML = html;
+
+      // Auto-scroll current row into view gently if Table tab is open
+      if (state.activeTab === 'table') {
+        const cur = dom.tableBody.querySelector('tr.current');
+        if (cur) cur.scrollIntoView({ block: 'nearest', behavior: state.reducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    function updateUI(triggerDoubling = false, showMilestone = false) {
+      const d = state.day;
+      const pDaily = penniesOn(d);
+      const pTotal = totalPennies(d);
+      const dMoney = dailyDollars(d);
+      const tMoney = totalDollars(d);
+      const { expH, linDollars } = getActiveHeights();
+      const linModel = LINEAR_MODELS[state.linearMode];
+
+      // KPI Header
+      dom.kpiDay.textContent = d;
+      dom.kpiDayOf.textContent = `/ ${state.maxDay}`;
+      dom.kpiFormula.textContent = `P(${d}) = 2${sup(d - 1)} = ${pDaily >= 1e9 ? (pDaily/1e9).toFixed(2)+'B' : fmtInt(pDaily)}`;
+      dom.kpiDailyMoney.textContent = fmtMoney(dMoney);
+      dom.kpiDailyPennies.textContent = `${fmtInt(pDaily)} ${pDaily === 1 ? 'penny' : 'pennies'}`;
+      dom.kpiTotalMoney.textContent = fmtMoney(tMoney);
+      dom.kpiTotalPennies.textContent = `${fmtInt(pTotal)} total pennies`;
+
+      dom.kpiHeightLbl.textContent = state.stackMode === 'total' ? 'Cumulative Height' : "Today's Height";
+      dom.kpiHeight.textContent = fmtHeight(expH, state.units);
+      dom.kpiHeightAlt.textContent = `${fmtHeight(expH, state.units === 'metric' ? 'imperial' : 'metric')} · 1.52 mm/coin`;
+
+      // Linear comparison card
+      if (state.linearMode === 'none') {
+        dom.kpiLinearCard.style.opacity = '0.45';
+        dom.kpiLinearLbl.textContent = 'Linear Compare';
+        dom.kpiLinearVal.textContent = 'Off';
+        dom.kpiLinearDelta.textContent = 'Select a model in top bar';
+        dom.fitCompareBtn.style.display = 'none';
+      } else {
+        dom.kpiLinearCard.style.opacity = '1';
+        const linCum = linModel.total(d);
+        dom.kpiLinearLbl.textContent = linModel.label;
+        dom.kpiLinearVal.textContent = fmtMoney(linCum);
+        const diff = tMoney - linCum;
+        if (diff >= 0) {
+          dom.kpiLinearDelta.textContent = `Penny leads by +${fmtMoneyShort(diff)}`;
+          dom.kpiLinearDelta.style.color = '#34d399';
+        } else {
+          dom.kpiLinearDelta.textContent = `Linear leads by ${fmtMoneyShort(-diff)}`;
+          dom.kpiLinearDelta.style.color = '#94a3b8';
+        }
+        dom.fitCompareBtn.style.display = 'inline-flex';
+        dom.fitCompareBtn.textContent = state.fitCompare ? '⌖ Focus Penny' : '⇄ Fit Both';
+      }
+
+      // Progress bar toward $1M (or linear target if active)
+      const targetVal = state.linearMode === 'none' ? 1000000 : Math.max(1000000, linModel.total(d));
+      const pct = Math.min(100, (tMoney / targetVal) * 100);
+      dom.progLabel.textContent = state.linearMode === 'none'
+        ? 'Cumulative progress toward $1,000,000'
+        : `Cumulative Penny vs. ${linModel.label} (${fmtMoneyShort(targetVal)})`;
+      dom.progPct.textContent = pct >= 100 ? '100%+ Surpassed!' : `${pct < 0.01 && pct > 0 ? pct.toFixed(4) : pct.toFixed(2)}%`;
+      dom.progFill.style.width = `${pct}%`;
+
+      // Stage Status Badge
+      if (d === 1) dom.statusBadge.textContent = 'Day 1 · 1 penny (1.52 mm)';
+      else if (d < 10) dom.statusBadge.textContent = `Day ${d} · Early doubling looks modest`;
+      else if (d < 18) dom.statusBadge.textContent = `Day ${d} · Architectural scale`;
+      else if (d < 27) dom.statusBadge.textContent = `Day ${d} · Exponential takeoff`;
+      else if (d <= 30) dom.statusBadge.textContent = `Day ${d} · Orbital scale · ${fmtMoneyShort(tMoney)} total`;
+      else dom.statusBadge.textContent = `Day ${d} · Deep space · ${fmtHeight(expH, state.units, true)}`;
+
+      // Algebra Tab
+      dom.algSub.innerHTML = `P(${d}) = 2<sup>${d - 1}</sup> = <span class="accent">${fmtInt(pDaily)}</span> ${pDaily === 1 ? 'penny' : 'pennies'} (${fmtMoney(dMoney)})`;
+      dom.algChain.textContent = repeatedMultString(d);
+      dom.algCumD.textContent = d;
+      dom.algCumExp.textContent = d;
+      dom.algCumVal.textContent = `${fmtInt(pTotal)} (${fmtMoney(tMoney)})`;
+
+      const prevPct = pTotal > 1 ? ((pTotal - pDaily) / pTotal) * 100 : 0;
+      dom.idPrevBar.style.width = `${prevPct}%`;
+      dom.idPrevBar.textContent = prevPct > 18 ? `Prev: ${fmtMoneyShort(tMoney - dMoney)}` : '';
+      dom.idTodayBar.style.width = `${100 - prevPct}%`;
+      dom.idTodayBar.textContent = `Today: ${fmtMoneyShort(dMoney)}`;
+      dom.algIdentityNote.innerHTML = d === 1
+        ? 'On Day 1, today\'s payment is the entire total. Advance to Day 2 to see the <strong>+1¢ identity</strong>.'
+        : `All previous ${d - 1} days combined total <strong>${fmtMoney(tMoney - dMoney)}</strong>. Today alone pays <strong>${fmtMoney(dMoney)}</strong>—exactly <strong>1¢ more</strong>!`;
+
+      dom.algLinearCard.style.display = state.linearMode === 'none' ? 'none' : 'block';
+      dom.algLinearEq.innerHTML = `<span class="cyan">${linModel.eq}</span>`;
+      dom.legendLinear.style.display = state.linearMode === 'none' ? 'none' : 'inline-flex';
+
+      // Predict & Discuss Tab
+      dom.chNextQ.textContent = d < state.maxDay
+        ? `Quick Check: How many pennies will be paid on Day ${d + 1}?`
+        : `You have reached Day ${state.maxDay}!`;
+      dom.chNextInput.disabled = d >= state.maxDay;
+      const prompt = DISCUSSION_PROMPTS.find(p => d <= p.maxDay) || DISCUSSION_PROMPTS[DISCUSSION_PROMPTS.length - 1];
+      dom.discussPrompt.textContent = prompt.text;
+
+      // Transport controls
+      dom.daySlider.max = state.maxDay;
+      dom.daySlider.value = d;
+      dom.sliderMaxLbl.textContent = `Day ${state.maxDay}`;
+      dom.prevBtn.disabled = d <= 1 || state.playing;
+      dom.nextBtn.disabled = d >= state.maxDay || state.playing;
+      dom.jumpSelect.value = '';
+
+      // Sync animation & secondary views
+      syncAnimationTargets(triggerDoubling);
+      renderTable();
+      if (state.activeTab === 'graph') renderGraph();
+
+      // Milestones
+      if (showMilestone && MILESTONES[d]) {
+        showToast(MILESTONES[d]);
+        sound.playStep(d, true);
+      } else if (triggerDoubling) {
+        sound.playStep(d, false);
+      }
+    }
+
+    function showToast(m) {
+      clearTimeout(toastTimer);
+      dom.toastTag.textContent = m.tag;
+      dom.toastTitle.textContent = m.title;
+      dom.toastBody.textContent = m.body;
+      dom.milestoneToast.classList.add('show');
+      toastTimer = setTimeout(() => dom.milestoneToast.classList.remove('show'), state.playing ? 1900 : 4500);
+    }
+
+    function setDay(newDay, opts = {}) {
+      const old = state.day;
+      state.day = Math.max(1, Math.min(state.maxDay, Number(newDay) || 1));
+      updateUI(Boolean(opts.animate && state.day === old + 1), Boolean(opts.milestone));
+    }
+
+    /* =========================================================================
+       10. PLAYBACK ENGINE
+       ========================================================================= */
+    function stopPlay() {
+      state.playing = false;
+      clearTimeout(playTimer);
+      playTimer = null;
+      dom.playBtn.textContent = '▶ Play';
+      dom.daySlider.disabled = false;
+      dom.sliderStatus.textContent = 'Drag or press → to double';
+      updateUI(false, false);
+    }
+
+    function playTick() {
+      if (!state.playing) return;
+      if (state.day >= state.maxDay) {
+        stopPlay();
+        if (state.maxDay === 30) openSummary();
+        return;
+      }
+      const next = state.day + 1;
+      const isM = Boolean(MILESTONES[next]);
+      setDay(next, { animate: true, milestone: isM });
+      const baseDelay = isM ? 1550 : (next < 10 ? 540 : 460);
+      playTimer = setTimeout(playTick, baseDelay / state.speed);
+    }
+
+    function togglePlay() {
+      if (state.playing) { stopPlay(); return; }
+      dom.introModal.classList.add('hidden');
+      dom.summaryModal.classList.add('hidden');
+      if (state.day >= state.maxDay) state.day = 1;
+      state.playing = true;
+      state.manualCamera = false;
+      dom.autoFrameBtn.style.display = 'none';
+      dom.playBtn.textContent = '❚❚ Pause';
+      dom.daySlider.disabled = true;
+      dom.sliderStatus.textContent = 'Playing exponential journey…';
+      updateUI(false, false);
+      playTimer = setTimeout(playTick, 450 / state.speed);
+    }
+
+    function openSummary() {
+      dom.summaryHeightVal.textContent = fmtHeight(heightFromPennies(penniesOn(30)), state.units);
+      if (state.chosenContract === 'penny') {
+        dom.summaryOutcome.textContent = 'Your prediction was right! The doubling penny reaches $10,737,418.23—over 10× the $1M flat offer and 3.5× the $100k/day linear salary.';
+      } else if (state.chosenContract === 'lin100k') {
+        dom.summaryOutcome.textContent = 'The $100,000/day linear salary led for 28 straight days ($2.8M)—but exponential doubling overtook it on Day 29 and finished at $10.74M vs. $3.00M!';
+      } else if (state.chosenContract === 'flat1m') {
+        dom.summaryOutcome.textContent = 'The $1,000,000 flat offer seemed huge early on, but the doubling penny passed it on Day 27 and finished over 10× higher ($10.74M)!';
+      } else {
+        dom.summaryOutcome.textContent = 'Across 30 days, the doubling penny earns more than 10× a $1M lump sum and more than 3.5× a $100k/day linear salary.';
+      }
+      dom.summaryModal.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       11. EVENT LISTENERS & INTERACTION (Mouse, Touch, Keyboard)
+       ========================================================================= */
+    function resizeCanvases() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const rect = dom.stageCanvas.parentElement.getBoundingClientRect();
+      stageW = Math.max(200, rect.width);
+      stageH = Math.max(200, rect.height);
+      dom.stageCanvas.width = Math.round(stageW * dpr);
+      dom.stageCanvas.height = Math.round(stageH * dpr);
+      stageCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (state.activeTab === 'graph') renderGraph();
+    }
+    window.addEventListener('resize', resizeCanvases);
+
+    // Stage Manual Zoom & Pan (Mouse Wheel + Pointer Drag + Touch Pinch)
+    dom.stageCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.manualCamera = true;
+      dom.autoFrameBtn.style.display = 'inline-flex';
+      const delta = Math.sign(e.deltaY) * 0.14;
+      anim.targetLogViewH = Math.max(-2.2, Math.min(9.2, anim.targetLogViewH + delta));
+    }, { passive: false });
+
+    let pointers = new Map();
+    let lastDragY = 0;
+    let lastPinchDist = 0;
+
+    dom.stageCanvas.addEventListener('pointerdown', (e) => {
+      dom.stageCanvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      lastDragY = e.clientY;
+      if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+    });
+    dom.stageCanvas.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        const dy = e.clientY - lastDragY;
+        lastDragY = e.clientY;
+        if (Math.abs(dy) > 0.5) {
+          state.manualCamera = true;
+          dom.autoFrameBtn.style.display = 'inline-flex';
+          anim.panYFrac = Math.max(-0.25, Math.min(0.25, anim.panYFrac + dy / stageH));
+        }
+      } else if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist > 0) {
+          const factor = lastPinchDist / dist;
+          state.manualCamera = true;
+          dom.autoFrameBtn.style.display = 'inline-flex';
+          anim.targetLogViewH = Math.max(-2.2, Math.min(9.2, anim.targetLogViewH + Math.log10(factor)));
+        }
+        lastPinchDist = dist;
+      }
+    });
+    const endPtr = (e) => { pointers.delete(e.pointerId); lastPinchDist = 0; };
+    dom.stageCanvas.addEventListener('pointerup', endPtr);
+    dom.stageCanvas.addEventListener('pointercancel', endPtr);
+
+    dom.autoFrameBtn.addEventListener('click', () => {
+      state.manualCamera = false;
+      dom.autoFrameBtn.style.display = 'none';
+      syncAnimationTargets(false);
+    });
+    dom.fitCompareBtn.addEventListener('click', () => {
+      state.fitCompare = !state.fitCompare;
+      state.manualCamera = false;
+      dom.autoFrameBtn.style.display = 'none';
+      updateUI(false, false);
+    });
+
+    // Transport Controls
+    dom.prevBtn.addEventListener('click', () => setDay(state.day - 1));
+    dom.nextBtn.addEventListener('click', () => setDay(state.day + 1, { animate: true, milestone: true }));
+    dom.playBtn.addEventListener('click', togglePlay);
+    dom.speedSelect.addEventListener('change', (e) => { state.speed = Number(e.target.value) || 1; });
+    dom.daySlider.addEventListener('input', (e) => { if (!state.playing) setDay(Number(e.target.value)); });
+    dom.jumpSelect.addEventListener('change', (e) => {
+      if (e.target.value) {
+        if (state.playing) stopPlay();
+        setDay(Number(e.target.value), { milestone: true });
+      }
+    });
+    $('toastClose').addEventListener('click', () => dom.milestoneToast.classList.remove('show'));
+
+    // Topbar Mode Toggles
+    dom.modeDailyBtn.addEventListener('click', () => {
+      state.stackMode = 'daily';
+      dom.modeDailyBtn.classList.add('active', 'copper');
+      dom.modeTotalBtn.classList.remove('active', 'copper');
+      updateUI(false, false);
+    });
+    dom.modeTotalBtn.addEventListener('click', () => {
+      state.stackMode = 'total';
+      dom.modeTotalBtn.classList.add('active', 'copper');
+      dom.modeDailyBtn.classList.remove('active', 'copper');
+      updateUI(false, false);
+    });
+    dom.linearSelect.addEventListener('change', (e) => {
+      state.linearMode = e.target.value;
+      if (state.linearMode === 'none') state.fitCompare = false;
+      updateUI(false, false);
+    });
+    dom.unitMetricBtn.addEventListener('click', () => {
+      state.units = 'metric';
+      dom.unitMetricBtn.classList.add('active');
+      dom.unitImpBtn.classList.remove('active');
+      updateUI(false, false);
+    });
+    dom.unitImpBtn.addEventListener('click', () => {
+      state.units = 'imperial';
+      dom.unitImpBtn.classList.add('active');
+      dom.unitMetricBtn.classList.remove('active');
+      updateUI(false, false);
+    });
+
+    function toggleExtendMoon(forceExtend = null) {
+      const extend = forceExtend !== null ? forceExtend : (state.maxDay === 30);
+      state.maxDay = extend ? 39 : 30;
+      if (state.day > state.maxDay) state.day = state.maxDay;
+      dom.extendBtn.classList.toggle('active', extend);
+      dom.extendBtn.querySelector('.btn-lbl').textContent = extend ? '39d Moon' : '30d';
+      // Update jump menu option for Day 39
+      const existing = dom.jumpSelect.querySelector('option[value="39"]');
+      if (extend && !existing) {
+        const opt = document.createElement('option');
+        opt.value = '39';
+        opt.textContent = 'Day 39 · Past the Moon (417,814 km)';
+        dom.jumpSelect.appendChild(opt);
+      } else if (!extend && existing) {
+        existing.remove();
+      }
+      updateUI(false, false);
+    }
+    dom.extendBtn.addEventListener('click', () => toggleExtendMoon());
+
+    // Sound Toggle
+    dom.soundBtn.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      dom.soundBtn.classList.toggle('active', sound.enabled);
+      dom.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+      dom.soundBtn.querySelector('svg').innerHTML = sound.enabled
+        ? '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+        : '<path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+      if (sound.enabled) sound.playStep(state.day, false);
+    });
+
+    // Motion Toggle
+    function syncMotionBtn() {
+      dom.motionBtn.querySelector('.btn-lbl').textContent = state.reducedMotion ? 'Motion: Low' : 'Motion: Full';
+      dom.motionBtn.classList.toggle('active', state.reducedMotion);
+      dom.motionBtn.setAttribute('aria-pressed', String(state.reducedMotion));
+    }
+    syncMotionBtn();
+    dom.motionBtn.addEventListener('click', () => {
+      state.reducedMotion = !state.reducedMotion;
+      syncMotionBtn();
+      syncAnimationTargets(false);
+    });
+
+    // Fullscreen
+    dom.fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    // Self-Contained HTML Download (reusable offline copy)
+    dom.downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([PRISTINE_HTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Penny_Skyscraper_Exponential_Lab.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    // Lab Tabs
+    document.querySelectorAll('.lab-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.lab-tab').forEach(t => {
+          const active = t === btn;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.tab-pane').forEach(p => {
+          p.classList.toggle('active', p.id === `pane-${state.activeTab}`);
+        });
+        if (state.activeTab === 'graph') renderGraph();
+        if (state.activeTab === 'table') renderTable();
+      });
+    });
+
+    // Graph Controls & Interaction
+    $('graphLinearY').addEventListener('click', () => {
+      state.graphScale = 'linear';
+      $('graphLinearY').classList.add('active');
+      $('graphLogY').classList.remove('active');
+      renderGraph();
+    });
+    $('graphLogY').addEventListener('click', () => {
+      state.graphScale = 'log';
+      $('graphLogY').classList.add('active');
+      $('graphLinearY').classList.remove('active');
+      renderGraph();
+    });
+    $('graphDailySeries').addEventListener('click', () => {
+      state.graphSeries = 'daily';
+      $('graphDailySeries').classList.add('active');
+      $('graphCumSeries').classList.remove('active');
+      renderGraph();
+    });
+    $('graphCumSeries').addEventListener('click', () => {
+      state.graphSeries = 'cum';
+      $('graphCumSeries').classList.add('active');
+      $('graphDailySeries').classList.remove('active');
+      renderGraph();
+    });
+
+    function graphDayFromClientX(clientX) {
+      const rect = dom.graphCanvas.getBoundingClientRect();
+      const padL = 52, padR = 14;
+      const frac = Math.max(0, Math.min(1, (clientX - rect.left - padL) / (rect.width - padL - padR)));
+      return Math.round(1 + frac * (state.maxDay - 1));
+    }
+    dom.graphCanvas.addEventListener('pointermove', (e) => {
+      state.hoverGraphDay = graphDayFromClientX(e.clientX);
+      renderGraph();
+    });
+    dom.graphCanvas.addEventListener('pointerleave', () => {
+      state.hoverGraphDay = null;
+      renderGraph();
+    });
+    dom.graphCanvas.addEventListener('click', (e) => {
+      if (state.playing) stopPlay();
+      setDay(graphDayFromClientX(e.clientX));
+    });
+
+    // Table Row Click
+    dom.tableBody.addEventListener('click', (e) => {
+      const tr = e.target.closest('tr[data-day]');
+      if (!tr) return;
+      if (state.playing) stopPlay();
+      setDay(Number(tr.dataset.day));
+    });
+
+    // Prediction Challenges
+    $('chNextBtn').addEventListener('click', () => {
+      if (state.day >= state.maxDay) return;
+      const raw = dom.chNextInput.value.replace(/[$,\s]/g, '');
+      const guess = Number(raw);
+      const actual = penniesOn(state.day + 1);
+      if (!raw || !Number.isFinite(guess)) {
+        dom.chNextFb.textContent = 'Enter a whole number first.';
+        dom.chNextFb.style.color = '#fbbf24';
+        return;
+      }
+      if (guess === actual) {
+        dom.chNextFb.textContent = `Exact! ${fmtInt(penniesOn(state.day))} × 2 = ${fmtInt(actual)} pennies.`;
+        dom.chNextFb.style.color = '#34d399';
+      } else {
+        dom.chNextFb.textContent = `Day ${state.day + 1} pays ${fmtInt(actual)} pennies (${fmtInt(penniesOn(state.day))} × 2).`;
+        dom.chNextFb.style.color = '#fb7185';
+      }
+      dom.chNextInput.value = '';
+      setTimeout(() => setDay(state.day + 1, { animate: true, milestone: true }), 450);
+    });
+    dom.chNextInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('chNextBtn').click(); });
+
+    function wireDayChallenge(btnId, inputId, fbId, cardId, targetDay, explain) {
+      $(btnId).addEventListener('click', () => {
+        const val = Number($(inputId).value);
+        const fb = $(fbId);
+        if (!val || val < 1 || val > 39) {
+          fb.textContent = 'Enter a day between 1 and 30.';
+          fb.style.color = '#fbbf24';
+          return;
+        }
+        if (val === targetDay) {
+          fb.textContent = `Spot on! Day ${targetDay}: ${explain}`;
+          fb.style.color = '#34d399';
+          $(cardId).classList.add('solved');
+        } else if (Math.abs(val - targetDay) <= 2) {
+          fb.textContent = `Very close! It happens on Day ${targetDay} (${explain}).`;
+          fb.style.color = '#fbbf24';
+        } else {
+          fb.textContent = `Try ${val < targetDay ? 'later' : 'earlier'}—exponential growth takes time to build, then surges suddenly!`;
+          fb.style.color = '#fb7185';
+        }
+      });
+    }
+    wireDayChallenge('chMillionBtn', 'chMillionInput', 'chMillionFb', 'chMillionCard', 27, 'Cumulative total hits $1,342,177.27');
+    wireDayChallenge('chLinearBtn',  'chLinearInput',  'chLinearFb',  'chLinearCard',  29, 'Cumulative total hits $5.37M vs. $2.90M linear');
+    wireDayChallenge('chSpaceBtn',   'chSpaceInput',   'chSpaceFb',   'chSpaceCard',   27, "Today's stack reaches 102.0 km (past 100 km)");
+
+    // Modals
+    document.querySelectorAll('.offer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chosenContract = btn.dataset.choice;
+        if (state.chosenContract === 'flat1m') {
+          state.linearMode = 'flat1m';
+          dom.linearSelect.value = 'flat1m';
+        } else if (state.chosenContract === 'lin100k') {
+          state.linearMode = 'lin100k';
+          dom.linearSelect.value = 'lin100k';
+        }
+        dom.introModal.classList.add('hidden');
+        setDay(1);
+      });
+    });
+    $('skipIntroBtn').addEventListener('click', () => {
+      dom.introModal.classList.add('hidden');
+      setDay(1);
+    });
+    dom.resetBtn.addEventListener('click', () => {
+      stopPlay();
+      state.chosenContract = null;
+      state.manualCamera = false;
+      state.fitCompare = false;
+      dom.autoFrameBtn.style.display = 'none';
+      dom.summaryModal.classList.add('hidden');
+      dom.introModal.classList.remove('hidden');
+      setDay(1);
+    });
+    $('closeSummaryBtn').addEventListener('click', () => dom.summaryModal.classList.add('hidden'));
+    $('replaySummaryBtn').addEventListener('click', () => {
+      dom.summaryModal.classList.add('hidden');
+      state.day = 1;
+      togglePlay();
+    });
+    $('extendMoonBtn').addEventListener('click', () => {
+      dom.summaryModal.classList.add('hidden');
+      toggleExtendMoon(true);
+      setDay(31, { animate: true, milestone: false });
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (!dom.introModal.classList.contains('hidden') || !dom.summaryModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          dom.introModal.classList.add('hidden');
+          dom.summaryModal.classList.add('hidden');
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight' && !state.playing) setDay(state.day + 1, { animate: true, milestone: true });
+      else if (e.key === 'ArrowLeft' && !state.playing) setDay(state.day - 1);
+      else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+      else if (e.key === 'f' || e.key === 'F') dom.fullscreenBtn.click();
+      else if (e.key === 'm' || e.key === 'M') dom.soundBtn.click();
+      else if (e.key === 'c' || e.key === 'C') (state.stackMode === 'daily' ? dom.modeTotalBtn : dom.modeDailyBtn).click();
+      else if (e.key === 'u' || e.key === 'U') (state.units === 'metric' ? dom.unitImpBtn : dom.unitMetricBtn).click();
+      else if (e.key === 'r' || e.key === 'R') dom.resetBtn.click();
+      else if (e.key === 'Escape') dom.milestoneToast.classList.remove('show');
+    });
+
+    // Boot
+    resizeCanvases();
+    updateUI(false, false);
+    requestAnimationFrame(renderStage);
+  })();
+  </script>
+</body>
+</html>

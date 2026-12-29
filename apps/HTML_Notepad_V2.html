@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML Notepad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:14px system-ui,sans-serif;color:#202e42;background:#f5f7fa}
+header,footer,section,h1,button,label{display:flex;align-items:center;gap:10px}
+header,section,footer{padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid #dce2ea}
+header{background:white}
+h1{font-size:18px;letter-spacing:-.5px;margin:0 auto 0 0}
+b{background:#224ac0;color:white;border-radius:9px;padding:9px 6px;font:bold 16px monospace}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid #d6deea;border-radius:7px;padding:9px 14px;font-weight:550;gap:7px}
+button:hover{background:#edf2fc}
+#save{background:#224ac0;border-color:transparent;color:white}
+#save:hover{background:#15399e}
+svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+section,footer{font-size:13px;color:#506077}
+#filename{background:white;border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px;color:#16263c;width:min(42vw,300px);font:14px monospace}
+label:last-child{margin-left:auto;gap:5px;cursor:pointer}
+input[type=checkbox]{accent-color:#224ac0}
+textarea{flex:1;min-height:0;width:100%;resize:none;border:none;outline:none;padding:20px;color:#17283f;font:16px/1.6 Consolas,monospace;tab-size:4;caret-color:#224ac0}
+textarea::placeholder{color:#77869a}
+footer{border-top:1px solid #dce2ea;gap:16px;padding-block:9px}
+output{margin-right:auto}
+@media(max-width:540px){h1{width:100%}header,section,footer{padding:9px;gap:6px}button{padding:8px}#save{margin-left:auto}footer{font-size:11px}}
+
+main,aside{display:flex;min-height:0;min-width:0;flex:1}
+aside{flex-direction:column;background:white;border-left:1px solid #cbd5e1}
+[hidden],main.full textarea{display:none}
+textarea{min-width:0;box-sizing:border-box;flex:1 1 50%}
+aside{flex:1 1 50%}
+nav{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#eef3ff;border-bottom:1px solid #d6deea}
+nav button{font-size:13px;padding:6px 9px}
+#state{font-size:13px;font-weight:600;margin-right:auto;color:#234599}
+#preview[aria-expanded=true]{background:#e6edff;color:#193cae;border-color:#acbef5}
+iframe{border:0;width:100%;min-height:0;flex:1;background:white}
+@media(max-width:680px){
+h1{width:100%}main{flex-direction:column}aside{border:0;border-top:1px solid #cbd5e1}
+header button{font-size:13px;padding:8px;gap:4px}header button svg{display:none}
+}
+</style>
+<header>
+<h1><b aria-hidden="true">&lt;/&gt;</b> HTML Notepad</h1>
+<button id="fresh"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+<button id="openFile"><svg viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h8v3M3 19l3-8h16l-3 8Z"/></svg>Open</button>
+<input type="file" id="picker" accept=".html,.htm,.txt,text/plain,text/html" hidden>
+<button id="preview" aria-controls="pane" aria-expanded="false" title="Run HTML and JavaScript (Ctrl+Enter)"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+<button id="save" title="Download a copy (Ctrl+S)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save HTML</button>
+</header>
+<section>
+<label>File name <input id="filename" value="index.html" spellcheck="false" autocomplete="off"></label>
+<label><input type="checkbox" id="wrap" checked>Word wrap</label>
+</section>
+<main>
+<textarea id="code" autofocus aria-label="Code editor" placeholder="Type or paste your code here…" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+<aside id="pane" hidden>
+<nav aria-label="Preview controls">
+<span id="state" role="status">Preview</span>
+<button id="run" title="Run the latest code (Ctrl+Enter)">↻ Refresh</button>
+<button id="expand">Expand</button>
+<button id="closePane" aria-label="Close preview" title="Close preview">✕</button>
+</nav>
+</aside>
+</main>
+<footer><output id="status">Ready</output><span id="count">0 characters</span><span>UTF-8</span></footer>
+<script>
+const el=id=>document.getElementById(id), editor=el('code'), filename=el('filename'), picker=el('picker'), message=el('status');
+let dirty=false;
+function update(label,changed){
+ dirty=changed;
+ message.textContent=label;
+ const n=editor.value.length;
+ el('count').textContent=n.toLocaleString()+(n===1?' character':' characters');
+}
+const pane=el('pane'), main=pane.parentElement;
+function expand(full){
+ main.classList.toggle('full',full);
+ el('expand').textContent=full?'Split view':'Expand';
+}
+function closePreview(){
+ pane.querySelector('iframe')?.remove();
+ pane.hidden=true;
+ expand(false);
+ el('preview').setAttribute('aria-expanded','false');
+ editor.focus();
+}
+function runPreview(){
+ const frame=document.createElement('iframe');
+ frame.title='HTML preview';
+ frame.setAttribute('sandbox','allow-scripts');
+ frame.referrerPolicy='no-referrer';
+ frame.srcdoc=editor.value;
+ pane.querySelector('iframe')?.remove();
+ pane.hidden=false;
+ pane.append(frame);
+ el('state').textContent='Preview';
+ el('preview').setAttribute('aria-expanded','true');
+}
+el('preview').onclick=()=>pane.hidden?runPreview():closePreview();
+el('run').onclick=runPreview;
+el('expand').onclick=()=>expand(!main.classList.contains('full'));
+el('closePane').onclick=closePreview;
+editor.oninput=()=>{
+ update('Unsaved changes',true);
+ if(!pane.hidden)el('state').textContent='Code changed';
+};
+filename.oninput=()=>update('Name changed',dirty);
+el('wrap').onchange=e=>editor.wrap=e.target.checked?'soft':'off';
+function replaceText(name,text){
+ if(dirty&&!confirm('Discard your unsaved changes?'))return;
+ closePreview();
+ filename.value=name;
+ editor.value=text;
+ editor.setSelectionRange(0,0);
+ editor.scrollTop=editor.scrollLeft=0;
+ update('Ready',false);
+ editor.focus();
+}
+el('fresh').onclick=()=>replaceText('index.html','');
+el('openFile').onclick=()=>picker.click();
+picker.onchange=async()=>{
+ const file=picker.files[0];
+ if(!file)return;
+ picker.value='';
+ try{replaceText(file.name,await file.text())}
+ catch{message.textContent='Could not read the file.'}
+};
+function download(){
+ let base=filename.value.trim().replace(/[\\/:*?"<>|]/g,'_').replace(/(\.(html?|txt))+$/i,'').replace(/[. ]+$/,'');
+ filename.value=(base||'index')+'.html';
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([editor.value],{type:'text/html;charset=utf-8'}));
+ link.download=filename.value;
+ link.href=url;
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ update('Download requested',false);
+}
+el('save').onclick=download;
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+ e.preventDefault();
+ if(!e.repeat)runPreview();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
+ e.preventDefault();
+ if(!e.repeat)download();
+ }
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</html>
