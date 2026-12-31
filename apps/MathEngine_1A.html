@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="frame-src 'self' blob: data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MathEngine · Algebra 1A V7.5</title>
+<title>MathEngine · Algebra 1A V7.7</title>
 <meta name="description" content="Build Algebra 1A practice sets, reviews and quizzes with matching answer keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316324a'/%3E%3Ctext x='7' y='24' fill='white' font-size='22' font-family='Georgia'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <style>
@@ -645,7 +645,7 @@ body.gamesMode>:is(.top,.layout,#drawer,#act46,#fig40){display:none!important}
 <body>
 <nav id="workTabs" aria-label="MathEngine workspaces"><button id="home42">Home</button><button id="generator41" aria-pressed="true">Worksheet</button><button id="openAct" aria-pressed="false">Activities</button><button id="openGames" aria-pressed="false">Games</button><button id="openFS" aria-pressed="false">Figures</button><button id="openWork">My work</button><button id="openHelp">Help</button></nav>
 <header class="top" role="banner">
-  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V7.5</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V7.7</span></div>
   <button class="tbtn libtoggle" id="libToggle" aria-expanded="true" aria-controls="library">Library</button>
   <div class="seg" role="group" aria-label="Worksheet type" id="modeSeg">
     <button data-mode="practice">Practice</button><button data-mode="review">Review</button><button data-mode="quiz">Quiz</button>
@@ -3875,7 +3875,7 @@ extra('U1L2','sub_fraction','Evaluate a fraction with signed inputs',R=>{
 extra('U1L4','phrase_order','Write and evaluate a comparison',R=>{
  const n=R.int(4,14),a=R.int(2,5),b=R.int(2,n-1),outside=R.chance(.5)
  const rule=outside?lin25(a,-b):a+'(x − '+b+')'
- return ['Write an expression for '+(outside?b+' less than '+a+' times a number':a+' times the difference of a number and '+b)+'. Evaluate it for '+m('x = '+n)+'.',m(rule+' = '+num(outside?a*n-b:a*(n-b))),[outside?'Multiply before subtracting.':'Use parentheses so that the entire difference is multiplied.',m(rule.replace('x',String(n)))]]
+ return ['Write an expression for '+(outside?b+' less than '+a+' times a number':a+' times the difference of a number and '+b)+'. Evaluate it for '+m('x = '+n)+'.',m(rule+' = '+num(outside?a*n-b:a*(n-b))),[outside?'Multiply before subtracting.':'Use parentheses so that the entire difference is multiplied.',m(rule.replace('x',outside?'('+n+')':String(n)))]]
 },3,true)
 // A13
 extra('U1L7','distribute_minus','Subtract a group of terms',R=>{
@@ -8936,8 +8936,8 @@ function drawGuide() {
   if (!guideBox.open) guideBox.showModal();
 }
 const showGuide = id => { guideAt = GUIDE.some(g => g.id === id) ? id : guideAt; const s = $('#start42'); if (s && s.open) s.close(); drawGuide(); };
-const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V7.5 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
-const testerText = () => `MathEngine V7.5 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
+const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V7.7 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
+const testerText = () => `MathEngine V7.7 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
 guideBox.addEventListener('click', async e => {
   const b = e.target.closest('[data-g]'); if (!b) return; const w = b.dataset.g, v = b.dataset.v;
   if (w === 'close') guideBox.close(); else if (w === 'at') { guideAt = v; drawGuide(); const n = guideBox.querySelector('[aria-current]'); if (n) n.focus(); }
@@ -9137,7 +9137,9 @@ const PARTS67 = (() => {
       return key && [yesNo('Correct?', /^[^.]*? says/.test(s) ? 'Is the student correct?' : 'Is it correct?', m[1] === 'Yes'), why(key, { op }, `Why is the ${op} ${key === 'ratPlusIrr' ? 'irrational' : 'rational'}?`)];
     },
     root_pair: (p, a) => { const m = a.match(/^(Rational|Irrational)\. (?:The value is (\S+?)\.?|(.+))$/); return m && [typed('Simplify', 'Simplify it.', m[2] || m[3]), either('Type', 'Is it rational or irrational?', 'Rational', 'Irrational', m[1] === 'Rational')]; },
+    phrase_order: (p, a, s) => { const m = a.match(/^(.+) = (−?\d+)$/), t = s.match(/^Write an expression for (.+?)\. Evaluate it for (x = \d+)\.$/); return m && t && { stem: t[1][0].toUpperCase() + t[1].slice(1), parts: [typed('Expression', 'Write an expression. Use x for the number.', m[1]), typed('Value', `What does it equal when ${t[2]}?`, m[2])] }; },
     /* ----- equations ----- */
+    word_eq: (p, a) => { const m = a.match(/^(.+=.+); n = (\S+)$/), small = / What is the smallest integer\?$/, it = small.test(p.stem) ? 'smallest integer' : 'number'; return m && { stem: p.stem.replace(small, '').replace(/ The number is equal to$/, ''), parts: [typed('Equation', `Write an equation. Use n for the ${it}.`, m[1]), typed('Solution', `What is the ${it}?`, m[2])] }; },
     model_eq: (p, a) => { const m = a.match(/^(.+=.+), h = (\d+) hours\.$/); return m && { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [typed('Equation', 'Write an equation. Use h for the number of hours.', m[1]), typed('Hours', 'How many hours was it rented?', m[2])] }; },
     err_dist: (p, a, s) => { const m = a.match(/^Line 2\. Multiply both terms by (\d+)\. (.+), so x = (\d+)\.$/), q = s.match(/1\. (.+?) 2\. (.+?) 3\. (.+?) Identify/); if (!m || !q) return; const n = q[1].match(/^\d+\(x \+ (\d+)\) = (\d+)$/); return n && { stem: 'A student solved an equation and made a mistake.', parts: [lineOf(q.slice(1), 1), why('distribute', { a: m[1], b: n[1], k: n[2] }, 'What went wrong?'), typed('Fix it', 'Write line 2 correctly.', m[2], { form: 'same' }), typed('Solve', 'What is the solution?', 'x = ' + m[3])] }; },
     verify_eq: (p, a, s) => {
@@ -10113,15 +10115,19 @@ const walled = html => '<!DOCTYPE html>' + WALL + String(html).replace(/^\s*<!do
 
 /* ===== Makes questions with MathEngine's generators and stores them the way games read them ===== */
 const ENGINE = host.engine, SKILLS = ENGINE.types.filter(t => !['figure40', 'teacher_item'].includes(t.id));
+// Skills with many right answers and one stored key. Typed, a right answer would be marked wrong, so games ask them as multiple choice.
+const MANY = new Set(['like_terms', 'feasible_counts']);
 // One generated problem as a stored question. how: 'mc' or 'open'
 function storeProblem(T, p, how) {
+  if (how !== 'mc' && MANY.has(T.id)) return { why: 'It has more than one right answer, so a game can only ask it as multiple choice.' };
   const mc = how === 'mc', order = mc ? ENGINE.rng(p.seed ^ 77).shuffle(p.choices.slice()) : [], prompt = !mc && p.openPrompt ? p.openPrompt.trim() : p.prompt, answer = mc ? p.answer : p.openAnswer || p.longAnswer || p.answer;
   const parts = mc ? null : PARTS67.partsFor(T.id, p, answer);
   const q = { name: T.name, directions: T.directions || '', promptHtml: prompt, stemHtml: p.stem, responseHtml: mc ? '' : p.response || '', format: mc ? 'choice' : 'written', choicesHtml: order, correctIndex: order.indexOf(p.answer), answerText: typed46(answer), stepsHtml: p.steps || [],
     ...(parts ? { partStemHtml: parts.stem ?? p.stem, partPromptHtml: parts.prompt ?? (T.id.startsWith('seq_') || !parts.parts[0].ask ? prompt : ''), parts: parts.parts } : {}) };
   return fromMathEngine({ questions: [q] }).list[0];
 }
-const sameAs = it => [it.q, ...(it.c || []).slice().sort(), it.ask, it.p ? JSON.stringify(it.p.map(d => [d.c, d.key, d.y, d.g])) : ''].join('|');
+// Two questions are the same only when everything the student sees is the same, and that includes what each part asks: the slope and the y-intercept of one line can both be 2.
+const sameAs = it => JSON.stringify([it.q, (it.c || []).slice().sort(), it.ask, (it.p || []).map(d => [d.k, d.l, d.ask, d.c, d.x, d.heads, d.key, d.y, d.g])]);
 // A new question for a row of the plan, different from everything in "seen". Returns { seed, item } or { why }
 function makeQuestion(row, config, seen) {
   const T = ENGINE.byId[row.type]; let why = 'No new question came up. Ask for fewer, or change the options.', bad = 0;
@@ -10478,7 +10484,7 @@ function openGames() {
   closeMenus(); toggleDrawer(false); pop.hidden = true; $('#toast').hidden = true; select46(false); select41(false); document.body.classList.add('gamesMode');
   $('#generator41').setAttribute('aria-pressed', 'false'); $('#openGames').setAttribute('aria-pressed', 'true');
   if (studio70) studio70.show(); else studio70 = gameStudio({
-    root: gamesRoot, engine: E, version: 'MathEngine V7.5', sheet: () => JSON.parse(JSON.stringify(payload())), save: (name, text) => saveFile(name, new Blob([text], { type: 'text/html' })),
+    root: gamesRoot, engine: E, version: 'MathEngine V7.7', sheet: () => JSON.parse(JSON.stringify(payload())), save: (name, text) => saveFile(name, new Blob([text], { type: 'text/html' })),
     async load() {
       let work = null, games = {}; try { work = JSON.parse(localStorage.getItem(GAME_WORK)); } catch { /* start empty */ }
       try { for (const g of await gameDo('games', 'readonly', s => s.getAll())) games[g.id] = { config: g.config, html: g.html }; } catch { /* games can still be imported for this visit */ }
