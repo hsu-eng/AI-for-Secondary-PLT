@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'self' blob: data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MathEngine · Algebra 1A V6.9</title>
+<title>MathEngine · Algebra 1A V7.5</title>
 <meta name="description" content="Build Algebra 1A practice sets, reviews and quizzes with matching answer keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316324a'/%3E%3Ctext x='7' y='24' fill='white' font-size='22' font-family='Georgia'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <style>
@@ -594,11 +595,57 @@ body.activityMode>:is(.top,.layout,#drawer){display:none!important}
 #thick61 i{border-radius:50%;background:currentColor;width:var(--tip61);height:var(--tip61)}
 #thick61 span{display:grid;place-items:center;width:14px}
 
+</style><style>#games .m{white-space:nowrap}#games .long .m,#games .q .m{white-space:normal;display:inline-block;max-width:100%}#games .answer{flex-wrap:nowrap}#games .answer .field{min-width:0}#games .m i,#games .eq i,#games .choices i,#games .note i,#games .q i{font-style:italic}#games .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin:0 .1em}#games .fr>.fn{border-bottom:2px solid currentColor;padding:0 .2em}#games .fr>.fd{padding:0 .2em}#games .rad .radi{border-top:2px solid currentColor;padding:0 .1em}#games .ol{text-decoration:overline}#games .sys{display:inline-flex;flex-direction:column;text-align:left;vertical-align:middle}#games .xyt{border-collapse:collapse;margin:6px auto}#games .xyt th,#games .xyt td{border:1.5px solid #1a1426;padding:2px 9px;text-align:center;font-weight:500}#games .xyt th{background:#e6dfc8}#games sup,#games sub{font-size:.7em;line-height:0}
+/* Game Studio. Everything sits inside #games, so it never touches the page around it. */
+#games{--ink:#16324a;--soft:#4a6377;--line:#cfdbe3;--bg:#eef2f5;--panel:#fff;--go:#0b7a75;--go2:#095f5b;--tint:#e3f2f1;--warn:#fff0d6;--bad:#a63c12;--ui:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--math:"Cambria","Times New Roman",Times,serif}
+#games *{box-sizing:border-box}#games{margin:0;overflow:auto;flex:1;min-height:0}#games{font:16px/1.45 var(--ui);color:var(--ink);background:var(--bg)}
+#games button,#games input,#games select,#games textarea{font:inherit;color:inherit}#games button{cursor:pointer}#games :focus-visible{outline:3px solid #d98a00;outline-offset:2px}#games [hidden]{display:none!important}#games h1,#games h2,#games h3,#games p{margin:0}#games header{background:var(--ink);color:#fff;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#games header h1{font-size:21px;margin-right:auto}#games header .btn{background:#24465f;border-color:#3b6480;color:#fff}#games .shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;max-width:1320px;margin:auto;padding:20px}
+#games nav{display:grid;gap:8px;align-content:start;position:sticky;top:14px;align-self:start}
+#games nav button{text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:9px 12px;min-height:56px}
+#games nav button b{display:block}#games nav button span{color:var(--soft);font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#games nav button:hover{background:#e0e9ee}#games nav [aria-current]{background:var(--panel);border-color:var(--go)}#games .main h2{font-size:26px;line-height:1.2}#games .main>p,#games .lead{color:var(--soft);max-width:68ch;margin:5px 0 14px}#games .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+#games .panel+.panel{margin-top:14px}#games .btn{min-height:44px;padding:8px 15px;border:1px solid #9fb3c0;border-radius:9px;background:#fff;color:var(--ink);font-weight:650}
+#games .btn:hover:enabled{border-color:var(--go)}#games .btn.go{background:var(--go);border-color:var(--go);color:#fff}#games .btn.go:hover:enabled{background:var(--go2)}#games .btn:disabled{opacity:.5;cursor:default}#games .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#games .end{margin-top:16px}#games .drop{border:2px dashed #8fa8b7;border-radius:12px;padding:26px;text-align:center;background:#f8fafb}
+#games .drop.over{border-color:var(--go);background:var(--tint)}#games .drop p{color:var(--soft);margin:4px auto 12px;max-width:58ch}#games .game{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-top:10px;flex-wrap:wrap}
+#games .game>div{flex:1 1 300px}#games .game.on{border-color:var(--go);background:var(--tint)}#games .game small,#games .small{font-size:14px;color:var(--soft)}#games .note{background:var(--warn);border-radius:9px;padding:10px 13px;margin:12px 0}
+#games .note.good{background:#dcf1e2}#games .split{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}
+#games .field{min-height:44px;width:100%;border:1px solid #8fa5b3;border-radius:8px;padding:8px 11px;background:#fff}
+#games select.field{width:auto;max-width:100%;min-width:0}#games .lib{position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 28px)}
+#games #gs-skills{overflow:auto;min-height:180px;margin:0 -8px}#games #gs-skills button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;border:0;background:none;padding:8px;border-radius:7px}
+#games #gs-skills button:hover{background:var(--tint)}#games #gs-skills button i{font-style:normal;font-weight:700;color:var(--go)}#games .skill{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}
+#games .skill h3{font-size:17px;flex:1 1 200px}#games .opts{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}#games .opts label{min-width:0;max-width:100%;font-size:14px;color:var(--soft);display:grid;gap:3px}
+#games .opts select{color:var(--ink);font-size:15px}#games .count{display:flex;align-items:center}#games .count button{width:44px;height:44px;border:1px solid #9fb3c0;background:#fff;font-size:22px;line-height:1}
+#games .count button:first-child{border-radius:9px 0 0 9px}#games .count button:last-child{border-radius:0 9px 9px 0}#games .count output{min-width:46px;height:44px;display:grid;place-items:center;border:solid #9fb3c0;border-width:1px 0;font-weight:700}
+#games .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-top:1px solid var(--line);padding:12px 0;margin-top:10px;font-size:17px}
+#games .q+.q{margin-top:0}#games .q>div{overflow-x:auto}#games .q p{margin:0 0 4px}#games .q .ans{color:#0a6b2d;font-weight:700}#games .q .row{gap:4px 18px;font-family:var(--math);font-size:18px}#games .q svg{max-width:100%;height:auto}#games .pt{margin-top:7px}#games .pt span{display:inline-block;margin:2px 10px 2px 0}#games .key .plane{width:230px;display:block}#games .work{border:1px dashed #8fa5b3;padding:6px 10px;border-radius:8px;margin:6px 0}
+#games .q .m,#games .q .xyt{font-family:var(--math)}#games .set{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:12px 0;border-top:1px solid var(--line)}
+#games .set:first-child{border:0;padding-top:0}#games .tick{display:flex;gap:10px;align-items:center;min-height:44px}#games .tick input{flex:none;width:22px;height:22px;accent-color:var(--go)}#games .sum{border-collapse:collapse;width:100%}#games .sum th,#games .sum td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+#games .sum td:last-child,#games .sum th:last-child{text-align:right}#games dialog{border:0;border-radius:12px;padding:0;width:min(1360px,98vw);height:96vh;max-width:none;max-height:none;background:var(--ink);color:#fff}
+#games dialog[open]{display:flex;flex-direction:column}#games dialog::backdrop{background:#0b1a26cc}#games dialog .row{padding:8px 14px}#games dialog b{flex:1}#games dialog iframe{flex:1;border:0;width:100%;background:#fff}@media(max-width:900px){#games .split{grid-template-columns:minmax(0,1fr)}#games .lib{position:static;max-height:none}#games #gs-skills{max-height:260px}}
+@media(max-width:760px){#games .shell{grid-template-columns:minmax(0,1fr);padding:12px}#games nav{grid-template-columns:repeat(5,1fr);position:static;gap:4px}#games nav button{padding:6px;min-height:48px;font-size:14px;text-align:center}
+#games nav button span{display:none}#games header{padding:10px 12px}#games dialog{width:100vw;height:100vh;border-radius:0}#games .q{grid-template-columns:minmax(0,1fr)}}
+
+#games .fromsheet{margin-bottom:14px;background:var(--tint);padding:12px 14px}#games .fromsheet small{color:var(--soft);font-size:14px}#games .fromsheet details{margin-top:10px}#games .fromsheet summary{cursor:pointer;font-weight:650}#games .fromsheet ul{margin:6px 0 0;padding-left:20px;max-height:180px;overflow:auto}
+@media(max-width:560px){#games header{display:grid;grid-template-columns:1fr 1fr;gap:6px}#games header h1{grid-column:1/-1}#games header .btn{padding:6px 8px;font-size:14px}}
+#games .vers{margin-bottom:14px;padding:10px 14px}#games .vers small{color:var(--soft);font-size:14px;flex:1 1 220px}#games .vers+.split{margin-top:0}#games .seg{display:inline-flex;background:none;padding:0;border:0}#games .seg button{min-width:44px;height:44px;padding:0 10px;border:1px solid #9fb3c0;border-left-width:0;background:#fff;color:var(--ink);font-weight:650;border-radius:0}#games .seg button:first-child{border-left-width:1px;border-radius:9px 0 0 9px}#games .seg button:last-child{border-radius:0 9px 9px 0}#games .seg [aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}#games .seg button:disabled{opacity:.45;cursor:default}#games .showing{margin-bottom:10px}
+#games .tick input[type=radio]{align-self:flex-start;margin-top:10px}#games .tick small{color:var(--soft);font-size:14px}#games .tick span{padding:6px 0}#games .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}#games .codes input{text-transform:uppercase;font-weight:700;letter-spacing:.06em;width:100%}#games .sum th:not(:first-child),#games .sum td:not(:first-child){text-align:right}
+#games nav button[data-page=report]{margin-top:10px}#games h3.big{font-size:22px;margin:22px 0 10px}#games .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}#games .stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;color:var(--soft)}#games .stats b{display:block;font-size:26px;line-height:1.15;color:var(--ink)}#games .wide{overflow-x:auto}#games .rep th,#games .rep td,#games .sum.rep th:not(:first-child),#games .sum.rep td:not(:first-child){text-align:left;vertical-align:top}#games .rep small{color:var(--soft)}#games .rep .tick{min-height:0}#games .rep .tick span{padding:0}
+#games .bar{display:block;width:120px;height:8px;border-radius:4px;background:#dfe7ec;margin-top:4px;overflow:hidden}#games .bar i{display:block;height:100%;background:var(--go)}#games .next{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tint)}#games .short{width:auto;min-width:70px}#games #gs-codes{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:15px;resize:vertical}#games .note ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:760px){#games nav button[data-page=report]{margin-top:0}#games nav button{padding:4px 2px;font-size:13px}}
+#games .rep td:last-child{white-space:nowrap}#games .rep td[data-wrap]{white-space:normal}@media(max-width:760px){#games .bar{width:70px}#games .rep td[data-wrap]{min-width:120px}}
+#games .asks{border:2px solid var(--go);background:var(--tint)}#games .asks .tick{display:flex;margin-top:8px}#games #gs-one{margin-left:34px}
+body:not(.gamesMode) #games{display:none}
+body.gamesMode>:is(.top,.layout,#drawer,#act46,#fig40){display:none!important}
+#games{min-width:0;text-align:left}
+#aleft .astart{display:grid;gap:6px;margin:0 0 14px}#aleft .astart button{padding:9px 8px;border:1px solid #9fc4bd;border-radius:8px;background:#fff;color:#07695f;font:600 13.5px system-ui;text-align:center}#aleft .astart button:hover{background:#eef9f6}#aleft .astart .go{background:#0b7a75;border-color:#0b7a75;color:#fff}#aleft .astart .go:hover{background:#095f5b}
+.asrc{margin:0 0 12px;padding:9px 11px;border-radius:8px;background:#e9f5f2;font-size:13px}.asrc b{display:block}.asrc .alink{margin:5px 0 0}
+@media(max-width:480px){#workTabs{overflow-x:auto}#workTabs button{flex:1 0 auto}}
 </style></head>
 <body>
-<nav id="workTabs" aria-label="MathEngine workspaces"><button id="home42">Home</button><button id="generator41" aria-pressed="true">Worksheet</button><button id="openAct" aria-pressed="false">Activities</button><button id="openFS" aria-pressed="false">Figures</button><button id="openWork">My work</button><button id="openHelp">Help</button></nav>
+<nav id="workTabs" aria-label="MathEngine workspaces"><button id="home42">Home</button><button id="generator41" aria-pressed="true">Worksheet</button><button id="openAct" aria-pressed="false">Activities</button><button id="openGames" aria-pressed="false">Games</button><button id="openFS" aria-pressed="false">Figures</button><button id="openWork">My work</button><button id="openHelp">Help</button></nav>
 <header class="top" role="banner">
-  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V6.9</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V7.5</span></div>
   <button class="tbtn libtoggle" id="libToggle" aria-expanded="true" aria-controls="library">Library</button>
   <div class="seg" role="group" aria-label="Worksheet type" id="modeSeg">
     <button data-mode="practice">Practice</button><button data-mode="review">Review</button><button data-mode="quiz">Quiz</button>
@@ -658,6 +705,12 @@ body.activityMode>:is(.top,.layout,#drawer){display:none!important}
   <div id="setupFields"></div>
 </aside>
 
+<section id="games" aria-label="Games">
+<header><h1>Games</h1><button class="btn" data-do="fresh">New game</button><button class="btn" data-do="sheet">Import from worksheet</button><button class="btn" data-do="done">Open a finished game</button><button class="btn" data-do="keep">Save to My work</button></header>
+<div class="shell"><nav id="gs-steps" aria-label="Steps"></nav><div class="main" id="gs-main" role="region" aria-label="Game step" tabindex="-1"></div></div>
+<input type="file" id="gs-gamefile" accept=".html,.htm" hidden><input type="file" id="gs-qfile" accept=".json,.csv,.tsv,.txt,.html" hidden><input type="file" id="gs-repfile" accept=".html,.htm" hidden>
+<dialog id="gs-try" aria-label="Try the game"><div class="row"><b>Trying it out. Nothing here is saved.</b><button class="btn" id="gs-closetry">Close</button></div></dialog>
+</section>
 <div id="pop" class="pop" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="printRoot"></div>
@@ -6037,7 +6090,7 @@ $('#regenAll').onclick = () => {
 };
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 document.addEventListener('keydown', e => {
-  if(document.body.classList.contains('figureMode'))return
+  if(document.body.classList.contains('figureMode')||document.body.classList.contains('gamesMode'))return
   if(document.body.classList.contains('activityMode')){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){e.preventDefault();print46('student')}return}
   if (e.key === 'Escape') { pop.hidden = true; closeMenus(); toggleDrawer(false); }
   const inText = e.target.isContentEditable || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
@@ -6082,7 +6135,7 @@ $('#openFile').addEventListener('change', async () => {
     const data = JSON.parse(await f.text());
     if (data && data.schema === 'mathengine-activity-1') { openActivity(data); toast('Activity opened'); return; }
     if (data && data.schema === 'mathengine-library-1') { const t = await restoreBackup(data); showWork('work', t); return; }
-    if (document.body.classList.contains('activityMode')) $('#generator41').click();
+    if (/activityMode|gamesMode/.test(document.body.className)) $('#generator41').click();
     const r = importPayload(data);
     commit(() => { state = r.state; });
     const notes = [];
@@ -6832,6 +6885,7 @@ const pair40=(a,b)=>'<div class="fpair">'+a+b+'</div>'
 const flag40=(k,l)=>'<label class="fcheck"><input type="checkbox" data-fkey="'+k+'" '+(scene40[k]?'checked':'')+'>'+l+'</label>'
 const inCourse41=k=>!['dot','box','scatter'].includes(k)
 function select41(fig){
+ leaveGames()
  document.body.classList.toggle('figureMode',fig)
  $('#generator41').setAttribute('aria-pressed',String(!fig))
  $('#openFS').setAttribute('aria-pressed',String(fig))
@@ -8516,9 +8570,9 @@ function draw46(viewOnly=false) {
   const sel = (k, l, list, v) => `<label>${l}<select data-ak="${k}">${list.map(([x, t]) => `<option value="${esc(String(x))}"${x === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
   const groups = [...new Set(ACT_ORDER.map(id => ACT[id].group))], n = typeof d.count === 'function' ? null : d.count, ok = allowed46(d).filter(id => !A46.skills.includes(id));
   const left = act46.querySelector('#aleft'), top = left ? left.scrollTop : 0;
-  $('#aleft').innerHTML = `<h4>Activity</h4><div class="atypes">${groups.map(g => `<small>${g}</small>${ACT_ORDER.filter(id => ACT[id].group === g).map(id => `<button data-atype="${id}" aria-pressed="${id === A46.type}" title="${esc(ACT[id].blurb)}">${ACT[id].name}</button>`).join('')}`).join('')}</div>`;
+  $('#aleft').innerHTML = `<div class="astart"><button class="go" data-aact="sheet"${d.noSheet ? ' disabled title="This activity writes its own questions. Choose another type to use your worksheet."' : ''}>Import from worksheet</button><button data-aact="fresh">New activity</button></div><h4>Activity</h4><div class="atypes">${groups.map(g => `<small>${g}</small>${ACT_ORDER.filter(id => ACT[id].group === g).map(id => `<button data-atype="${id}" aria-pressed="${id === A46.type}" title="${esc(ACT[id].blurb)}">${ACT[id].name}</button>`).join('')}`).join('')}</div>`;
   $('#aright').innerHTML = `<p class="ablurb">${esc(d.blurb)}</p><label>Title<input data-ak="title" maxlength="80" value="${esc(A46.title)}"></label>
-    ${d.noSheet ? '' : sel('source', 'Questions from', [['skills', 'Skills I choose'], ['sheet', 'My open worksheet']], A46.source)}
+    ${A46.source === 'sheet' ? `<div class="asrc"><b>Questions from your worksheet</b>${esc(state.title || 'Worksheet')}, form ${state.version}<br><button class="alink" data-aact="skills">Choose skills instead</button></div>` : ''}
     ${['asn62','gap62','lie62','sketch62'].includes(A46.type)?(A46.type==='sketch62'?'':sel('level','Difficulty',[[1,'Introductory'],[2,'Standard'],[3,'Challenge']],A46.level)):A46.source === 'sheet' ? '' : `<div class="achips">${A46.skills.map(id => `<span>${esc(label46(id))}${A46.skills.length > 1 ? `<button data-adrop="${id}" aria-label="Remove ${esc(E.byId[id].name)}">×</button>` : ''}</span>`).join('')}</div><label>Add a skill<select data-ak="add"><option value="">Choose…</option>${ok.map(id => `<option value="${id}">${esc(label46(id))}</option>`).join('')}</select></label>${A46.skills.length === 1 && ok.length ? '<button class="alink" data-aact="swap">Change this skill</button>' : ''}${sel('level', 'Difficulty', [[1, 'Introductory'], [2, 'Standard'], [3, 'Advanced']], A46.level)}`}
     ${n ? sel('count', d.countLabel || 'Questions', Array.from({ length: Math.floor((n.max - n.min) / (n.step || 1)) + 1 }, (_, i) => n.min + i * (n.step || 1)).map(v => [v, String(v)]), A46.count) : ''}
     ${(d.opts || []).filter(x => !x.when || x.when(o)).map(x => (x.text ? `<label>${x.label}<input data-ao="${x.key}" maxlength="${x.text}" value="${esc(String(o[x.key]))}"></label>` : `<label>${x.label}<select data-ao="${x.key}">${x.choices.map(([v, l]) => `<option value="${esc(String(v))}"${v === o[x.key] ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`)).join('')}${out46 ? online46() : ''}`;
@@ -8533,6 +8587,7 @@ function draw46(viewOnly=false) {
 }
 function size46() { const box = $('#apages'); if (!box || !act46.offsetWidth) return; const k = Math.min(1, (box.clientWidth - 40) / 768); box.style.setProperty('--ak', k); }
 function select46(on) {
+  leaveGames();
   document.body.classList.toggle('activityMode', on); if (on) select41(false);
   $('#openAct').setAttribute('aria-pressed', String(on)); $('#generator41').setAttribute('aria-pressed', String(!on && !document.body.classList.contains('figureMode')));
   if (!on) return; closeMenus(); toggleDrawer(false); pop.hidden = true;
@@ -8542,18 +8597,35 @@ function select46(on) {
   }
   draw46();
 }
+/* Use as many worksheet questions as the activity can hold: tries the largest size first */
+function sizeToSheet(a) {
+  const d = ACT[a.type], sizes = [], many = o => { try { return countOf46(d, o); } catch { return 0; } }; delete a.rows; // a riddle the teacher has not typed yet has no size
+  if (typeof d.count !== 'function') for (let n = d.count.max; n >= d.count.min; n -= d.count.step || 1) sizes.push([n, { count: n }]);
+  else for (const o of (d.opts || []).filter(o => o.choices)) for (const [v] of o.choices) { const opts = { ...a.opts, [o.key]: v }, n = many(opts); if (n && n !== many(a.opts)) sizes.push([n, { opts }]); }
+  if (typeof d.count === 'function') sizes.push([many(a.opts), {}]);
+  sizes.sort((p, q) => q[0] - p[0]); for (const [n, x] of sizes) { try { build46({ ...a, ...x }); Object.assign(a, x); return n; } catch { /* try a smaller size */ } }
+  Object.assign(a, sizes[sizes.length - 1][1]); return 0; // the message then names the smallest size
+}
+function importSheet() {
+  const have = state.sections.reduce((n, s) => n + s.items.length, 0); if (!have) return toast('The worksheet has no questions yet.');
+  undo46.push(JSON.stringify(save46(A46))); A46.source = 'sheet'; const n = sizeToSheet(A46); view46 = 'student'; draw46();
+  if (n) { const on = new Set([...resolveAll(state.version).values()].map(p => p.stem)), used = Math.min(have, A46.rows.filter(r => on.has(r.stem)).length); toast(used === have ? `Imported all ${have} worksheet questions.` : `Imported ${used} of your ${have} worksheet questions. The rest don’t fit this activity.`); }
+}
 $('#openAct').onclick = () => select46(true);
 for (const id of ['generator41', 'openFS']) $('#' + id).addEventListener('click', () => { document.body.classList.remove('activityMode'); $('#openAct').setAttribute('aria-pressed', 'false'); });
 window.addEventListener('resize', size46);
 act46.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
-  if (D.atype) { if (D.atype !== A46.type) { undo46.push(JSON.stringify(save46(A46))); A46 = newActivity(D.atype, A46); view46 = 'student'; draw46(); act46.querySelector(`[data-atype="${D.atype}"]`).focus(); } }
+  if (D.atype) { if (D.atype !== A46.type) { undo46.push(JSON.stringify(save46(A46))); A46 = newActivity(D.atype, A46); if (A46.source === 'sheet') sizeToSheet(A46); view46 = 'student'; draw46(); act46.querySelector(`[data-atype="${D.atype}"]`).focus(); } }
   else if (D.aview) { view46 = D.aview; draw46(true); }
   else if (D.adrop) change46(a => { a.skills = a.skills.filter(x => x !== D.adrop); });
   else if (D.aprint) print46(D.aprint);
   else if (['try', 'play', 'cards', 'csv'].includes(D.aact)) onlineAct(D.aact);
   else if (D.aact === 'keep') keepActivity().then(e => toast(`Saved “${e.name}” to My work`), e => toast(e.message));
   else if (D.aact === 'new') change46(a => { a.seed = E.randomSeed(); });
+  else if (D.aact === 'sheet') importSheet();
+  else if (D.aact === 'skills') change46(a => { a.source = 'skills'; });
+  else if (D.aact === 'fresh') { undo46.push(JSON.stringify(save46(A46))); A46 = newActivity(A46.type); view46 = 'student'; draw46(); $('#aleft').scrollTop = 0; toast('New activity. Pick a type on the left and skills on the right.'); }
   else if (D.aact === 'undo') { A46 = readActivity(JSON.parse(undo46.pop())); draw46(); }
   else if (D.aact === 'swap') { const s = act46.querySelector('[data-ak=add]'); s.dataset.swap = '1'; s.focus(); try { s.showPicker(); } catch { /* focus is enough */ } }
   else if (D.aact === 'open') $('#openFile').click();
@@ -8563,7 +8635,6 @@ act46.addEventListener('change', e => {
   const t = e.target, k = t.dataset.ak, ok = t.dataset.ao, d = ACT[A46.type];
   if (k === 'title') change46(a => { a.title = t.value.trim(); }, false);
   else if (k === 'add' && t.value) { const v = t.value, swap = t.dataset.swap; change46(a => { a.skills = swap ? [v] : [...a.skills, v]; }); }
-  else if (k === 'source') change46(a => { a.source = t.value; });
   else if (k === 'level' || k === 'count') change46(a => { a[k] = +t.value; });
   else if (ok) { const o = d.opts.find(x => x.key === ok), c = o.choices && o.choices.find(x => String(x[0]) === t.value); const v = o.text ? t.value : c[0], was = countOf46(d, A46.opts), now = countOf46(d, { ...A46.opts, [ok]: v }); change46(a => { a.opts[ok] = v; }, was !== now || !!d.fresh); }
 });
@@ -8731,17 +8802,26 @@ const workBox = document.createElement('dialog'); workBox.id = 'workBox'; workBo
 let workDB = null, workTab = 'work', workNote = '', workGone = null, workFind = '';
 const openDB = () => workDB || (workDB = new Promise((ok, no) => { const r = indexedDB.open('mathengine', 1); r.onupgradeneeded = () => r.result.createObjectStore('work', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => { workDB = null; no(Error('This browser is not letting the page keep work. Save files instead.')); }; }));
 const workDo = async (mode, fn) => { const db = await openDB(); return new Promise((ok, no) => { const t = db.transaction('work', mode), q = fn(t.objectStore('work')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(Error('There is no room left in this browser. Back up, then delete some entries.')); }); };
-const workAll = async () => (await workDo('readonly', s => s.getAll())).sort((a, b) => b.at - a.at);
-const describe = (kind, d) => (kind === 'activity' ? `${ACT[d.type] ? ACT[d.type].name : 'Activity'} · ${(d.rows || []).length} questions` : `${{ quiz: 'Quiz', review: 'Review' }[d.state.mode] || 'Practice'} · ${d.state.sections.reduce((n, s) => n + (s.items || []).length, 0)} questions`);
-async function keepWork(kind, data, name) { const e = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + E.randomSeed(), kind, name: String(name || 'Untitled').slice(0, 120), at: Date.now(), info: describe(kind, data), data }; await workDo('readwrite', s => s.put(e)); return e; }
+/* games and game set-ups: a second database. Raising the version of the first one would lock out V6.9 */
+let gameDB = null; const openGameDB = () => gameDB || (gameDB = new Promise((ok, no) => { const r = indexedDB.open('mathengine-games', 1); r.onupgradeneeded = () => { r.result.createObjectStore('games', { keyPath: 'id' }); r.result.createObjectStore('work', { keyPath: 'id' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => { gameDB = null; no(Error('This browser is not letting the page save.')); }; }));
+const gameDo = async (store, mode, fn) => { const db = await openGameDB(); return new Promise((ok, no) => { const t = db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(Error('There is no room left in this browser. Remove something and try again.')); }); };
+/* what went out to students, so finish codes can be read later. Kept apart from My work: the newest 60 */
+let sentDB = null; const openSentDB = () => sentDB || (sentDB = new Promise((ok, no) => { const r = indexedDB.open('mathengine-sent', 1); r.onupgradeneeded = () => r.result.createObjectStore('sent', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => { sentDB = null; no(Error('This browser is not letting the page save.')); }; }));
+const sentDo = async (mode, fn) => { const db = await openSentDB(); return new Promise((ok, no) => { const t = db.transaction('sent', mode), q = fn(t.objectStore('sent')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(Error('There is no room left in this browser.')); }); };
+const sentAll = async () => (await sentDo('readonly', s => s.getAll())).sort((a, b) => b.at - a.at);
+async function keepSent(d) { const { title, made, plan, engine, app, generator, standard, ...same } = d.assignment, id = String(E.hashSeed(d.game, JSON.stringify(same))); await sentDo('readwrite', s => s.put({ id, at: Date.now(), game: d.game, name: d.name, assignment: d.assignment })); for (const e of (await sentAll()).slice(60)) await sentDo('readwrite', s => s.delete(e.id)); }
+const workAll = async () => [...await workDo('readonly', s => s.getAll()), ...await gameDo('work', 'readonly', s => s.getAll())].sort((a, b) => b.at - a.at);
+const workGet = async id => await workDo('readonly', s => s.get(id)) || gameDo('work', 'readonly', s => s.get(id)), workPut = e => e.kind === 'game' ? gameDo('work', 'readwrite', s => s.put(e)) : workDo('readwrite', s => s.put(e));
+const describe = (kind, d) => (kind === 'game' ? `Game${d.name ? ' · ' + d.name : ''} · ${d.assignment.bank.length} questions` : kind === 'activity' ? `${ACT[d.type] ? ACT[d.type].name : 'Activity'} · ${(d.rows || []).length} questions` : `${{ quiz: 'Quiz', review: 'Review' }[d.state.mode] || 'Practice'} · ${d.state.sections.reduce((n, s) => n + (s.items || []).length, 0)} questions`);
+async function keepWork(kind, data, name) { const e = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + E.randomSeed(), kind, name: String(name || 'Untitled').slice(0, 120), at: Date.now(), info: describe(kind, data), data }; await workPut(e); return e; }
 const keepSheet = () => keepWork('worksheet', JSON.parse(JSON.stringify(payload())), state.title);
 const keepActivity = () => { if (!A46 || !out46) throw Error('Make an activity first.'); return keepWork('activity', JSON.parse(JSON.stringify(save46(A46))), A46.title || ACT[A46.type].name); };
 function readBackup(x) { // a backup is never trusted: keep only entries that open
   if (!x || x.schema !== 'mathengine-library-1' || !Array.isArray(x.items)) throw Error('That is not a My work backup.'); const good = []; let bad = 0;
-  for (const i of x.items.slice(0, 1000)) { try { if (i.kind === 'activity') readActivity(i.data); else if (i.kind === 'worksheet') importPayload(i.data); else throw 0; good.push({ id: str(i.id, 60, '') || String(Math.random()), kind: i.kind, name: str(i.name, 120, 'Untitled'), at: Number.isFinite(i.at) ? i.at : Date.now(), info: describe(i.kind, i.data), data: i.data }); } catch { bad++; } }
+  for (const i of x.items.slice(0, 1000)) { try { if (i.kind === 'activity') readActivity(i.data); else if (i.kind === 'game') readGameSetup(i.data); else if (i.kind === 'worksheet') importPayload(i.data); else throw 0; good.push({ id: str(i.id, 60, '') || String(Math.random()), kind: i.kind, name: str(i.name, 120, 'Untitled'), at: Number.isFinite(i.at) ? i.at : Date.now(), info: describe(i.kind, i.data), data: i.data }); } catch { bad++; } }
   return { good, bad };
 }
-async function restoreBackup(x) { const { good, bad } = readBackup(x), have = new Set((await workAll()).map(e => e.id)), add = good.filter(e => !have.has(e.id)); await workDo('readwrite', s => { add.forEach(e => s.put(e)); }); return `Restored ${add.length}.${good.length - add.length ? ` ${good.length - add.length} already here.` : ''}${bad ? ` ${bad} could not be read.` : ''}`; }
+async function restoreBackup(x) { const { good, bad } = readBackup(x), have = new Set((await workAll()).map(e => e.id)), add = good.filter(e => !have.has(e.id)); for (const e of add) await workPut(e); return `Restored ${add.length}.${good.length - add.length ? ` ${good.length - add.length} already here.` : ''}${bad ? ` ${bad} could not be read.` : ''}`; }
 async function showWork(tab = workTab, note = '') {
   workTab = tab; workNote = note; const top = `<div class="sttop"><strong>${tab === 'work' ? 'My work' : 'Lesson pack'}</strong><button data-w="close" aria-label="Close">Close ×</button></div><nav><button data-w="tab" data-v="work" aria-pressed="${tab === 'work'}">My work</button><button data-w="tab" data-v="pack" aria-pressed="${tab === 'pack'}">Lesson packs</button></nav>`;
   let body = ''; if (tab === 'pack') body = packUI(); else {
@@ -8758,10 +8838,10 @@ workBox.addEventListener('click', async ev => {
   try {
     if (w === 'close') workBox.close(); else if (w === 'tab') showWork(b.dataset.v);
     else if (w === 'keepSheet') { const e = await keepSheet(); showWork('work', `Saved “${e.name}”.`); } else if (w === 'keepAct') { const e = await keepActivity(); showWork('work', `Saved “${e.name}”.`); }
-    else if (w === 'open') { const e = await workDo('readonly', s => s.get(id)); if (!e) return showWork(); if (e.kind === 'activity') { openActivity(e.data); workBox.close(); toast('Activity opened'); } else { const r = importPayload(e.data); $('#generator41').click(); commit(() => { state = r.state; }); workBox.close(); toast('Worksheet opened', true); } }
-    else if (w === 'rename') { const li = b.closest('li'), old = li.querySelector('b'), i = document.createElement('input'); i.value = old.textContent; i.maxLength = 120; i.setAttribute('aria-label', 'New name'); old.replaceWith(i); i.focus(); i.select(); let done = false; const go = async save => { if (done) return; done = true; const e = await workDo('readonly', s => s.get(id)); if (save && e && i.value.trim()) { e.name = i.value.trim(); if (e.kind === 'activity') e.data.title = e.name.slice(0, 80); else e.data.state.title = e.name; await workDo('readwrite', s => s.put(e)); } showWork('work'); }; i.onkeydown = k => { if (k.key === 'Enter') go(true); if (k.key === 'Escape') { k.preventDefault(); go(false); } }; i.onblur = () => go(true); }
-    else if (w === 'del') { workGone = await workDo('readonly', s => s.get(id)); await workDo('readwrite', s => s.delete(id)); showWork('work', `Deleted “${workGone.name}”.`); }
-    else if (w === 'undel') { const e = workGone; workGone = null; await workDo('readwrite', s => s.put(e)); showWork('work', `“${e.name}” is back.`); }
+    else if (w === 'open') { const e = await workGet(id); if (!e) return showWork(); if (e.kind === 'game') { await openGameSetup(e.data); workBox.close(); toast('Game opened'); } else if (e.kind === 'activity') { openActivity(e.data); workBox.close(); toast('Activity opened'); } else { const r = importPayload(e.data); $('#generator41').click(); commit(() => { state = r.state; }); workBox.close(); toast('Worksheet opened', true); } }
+    else if (w === 'rename') { const li = b.closest('li'), old = li.querySelector('b'), i = document.createElement('input'); i.value = old.textContent; i.maxLength = 120; i.setAttribute('aria-label', 'New name'); old.replaceWith(i); i.focus(); i.select(); let done = false; const go = async save => { if (done) return; done = true; const e = await workGet(id); if (save && e && i.value.trim()) { e.name = i.value.trim(); if (e.kind === 'game') e.data.assignment.title = e.name.slice(0, 60); else if (e.kind === 'activity') e.data.title = e.name.slice(0, 80); else e.data.state.title = e.name; await workPut(e); } showWork('work'); }; i.onkeydown = k => { if (k.key === 'Enter') go(true); if (k.key === 'Escape') { k.preventDefault(); go(false); } }; i.onblur = () => go(true); }
+    else if (w === 'del') { workGone = await workGet(id); await (workGone.kind === 'game' ? gameDo('work', 'readwrite', s => s.delete(id)) : workDo('readwrite', s => s.delete(id))); showWork('work', `Deleted “${workGone.name}”.`); }
+    else if (w === 'undel') { const e = workGone; workGone = null; await workPut(e); showWork('work', `“${e.name}” is back.`); }
     else if (w === 'backup') { const items = await workAll(); if (await saveFile('MathEngine_my_work.json', new Blob([JSON.stringify({ schema: 'mathengine-library-1', savedAt: new Date().toISOString(), items })], { type: 'application/json' }))) workTell(`Backed up ${items.length}.`); }
     else if (w === 'restore') $('#openFile').click(); else await packAct(w, b.dataset.v);
   } catch (e) { workTell(e.message || 'That did not work.'); }
@@ -8831,12 +8911,14 @@ const GUIDE = [
   {id:'review63',name:'Review and reteach',steps:['Open the form your class used. In the worksheet sidebar choose {Reteach}. Mark missed question numbers, choose one to three practice questions per item and select a level of support.','Keep warm-ups on to add one question for each suggested prerequisite. Studio figures and teacher-written questions repeat as written.','Choose {Build review}. Check the preview. The review starts on form A. {Student + key ZIP} keeps your worksheet open. {Open review} replaces it until you undo.','Time estimates are rough planning aids. Allow additional time for reading, discussion and accommodations.']},
   {id:'bank64',name:'Game export',steps:['In the worksheet sidebar choose {Game export}. Filter questions and use {Preview} to see what will be included. Check the skipped list.','Choose {Practice player HTML} for an offline self-check activity. Students can retry missed questions. Written work is self-assessed.','Choose {Question bank JSON} to replace the player’s questions. Open the player and click {Open question bank}. The developer ZIP also contains integration notes and math styles.','These files include solutions. Use student print copies for secure assessments. A different game needs support for mathengine.play.v1 to read this file.']},
   {id:'lesson65',name:'Try a Unit 4 lesson',steps:['Under {Pick by lesson}, find domain and range and create a short practice set. Choose interval notation for continuous graphs.','Present a graph and mark its horizontal extent in blue. Switch to red for the vertical extent. Ask whether each extreme is reached.','Try {Reconstruct the graph} in pairs. Have each pair trade work and check endpoint inclusion.','Use the missed numbers in {Reteach} to make the next warm-up. Save the review separately to keep your original worksheet.']},
-  { id: 'act', name: 'Activities', body: ['Mazes, circuits, matching, puzzles, warm-ups and more. Preview the student copy and key before printing.'], steps: ['Open {Activities} and choose a type on the left.', 'On the right, add skills or use your open worksheet.', 'Press {↻ New version} for new questions and a new layout.', 'If a skill does not fit, a message tells you what to change.', 'Press {Print both} for the student pages and the key.'], go: ['Open activities', 'openAct'] },
+  { id: 'act', name: 'Activities', body: ['Mazes, circuits, matching, puzzles, warm-ups and more. Preview the student copy and key before printing.'], steps: ['Open {Activities} and choose a type on the left.', 'Press {Import from worksheet} to use the questions on your open worksheet, or {New activity} to start without it and add skills on the right.', 'Press {↻ New version} for new questions and a new layout.', 'If a skill does not fit, a message tells you what to change.', 'Press {Print both} for the student pages and the key.'], go: ['Open activities', 'openAct'] },
+  { id: 'games70', name: 'Games', steps: ['Open {Games}. The first time, press {Import a game} and choose the game’s web page, such as Seals of the Deep. MathEngine remembers it.', 'Press {Import from worksheet} to use the same questions as your open worksheet, or pick skills. The worksheet does not change.', 'If you change the worksheet later, press {Import from worksheet} again. Questions you added in Games stay.', 'For more than one version, press 2 to 5 next to {Versions}. Each version has the same skills with different questions. Under Settings, pick {Random}, {In order} or {By code}.', 'Choose the settings, play it with {Try the game}, then press {Save student file}. Post that one file for students.', 'Use {Save to My work} to keep a game you are still making. {Open a finished game} opens a student file so you can change it. It always uses your newest copy of the game.', 'If a file you add under Questions holds several versions, you choose: keep them, combine them, or use only one.', 'Answers are inside the student file, so use a game for practice, not for a graded test.'], go: ['Open games', 'openGames'] },
+  { id: 'report70', name: 'Class report', steps: ['Students get a finish code when they clear a game. Collect the codes in a form, a chat or a shared sheet.', 'In {Games}, open {Class report}. Paste one code per line, with the name first if you like, and press {Read codes}.', 'The weakest skills come first, with the students who may need help. All versions of a game are counted together.', 'Tick the skills to work on. Press {Make a review worksheet} or {Make a practice game} for new questions on them.', 'MathEngine remembers student files you saved in this browser. For one made on another computer, press {Open the student file} first.', 'Names are not saved, and the game never sees them. Use {Copy for Google Sheets} to keep the results.'], go: ['Open games', 'openGames'] },
   { id: 'pack', name: 'Lesson packs', steps: ['On {Home}, choose {Lesson pack}. Pick a lesson and a difficulty.', 'Check the parts you want. Press {Make the pack}.', 'Print the student pages and the keys, or press {Save everything (.zip)}. The ZIP also has Word files and a digital game.', 'Some lessons leave out a part because no skill fits. The pack tells you which.'], go: ['Make a lesson pack', 'pack'] },
   { id: 'online', name: 'Digital games and Blooket', steps: ['Make an activity. Under Online, press {Try the digital game}.', '{Save game file} saves one file. Post it in Google Classroom. Students download it and open it in Chrome.', 'Student work stays on the student’s own computer. You do not get scores. Ask for a screenshot of the last screen.', '{Copy cards for Quizlet or Blooket} copies the questions. Paste them into the site’s import box.', 'Answers are inside the game file, so do not use a game as a test.'], go: ['Open activities', 'openAct'] },
   { id: 'save', name: 'Saving and sharing', steps: ['Your open worksheet saves by itself in this browser.', 'Use {Save to My work} to keep more than one. Open {My work} to find them.', 'Clearing browsing data erases My work. Press {Back up everything to a file} now and then.', 'To share a worksheet, open {File ▾} and choose {Save as file…}. Another teacher opens it with {Open saved file…}.', 'Files from older versions still open. Their questions do not change.'], go: ['Open My work', 'work'] },
   { id: 'print', name: 'Printing and Word', steps: ['In Chrome, use Letter paper, scale Default and headers and footers off.', 'Keys are red. They also read clearly in black and white.', 'Color by number and mystery pictures need color only on the key.', 'Under {Print ▾}, the Word choices make a file you can edit. For an activity, use {Word: student pages} on the right. Drawings such as graphs and Tarsia triangles become pictures.', 'If a page looks crowded, use {Page preview and spacing…} or fewer questions.'], go: ['Open the worksheet', 'generator41'] },
-  { id: 'private', name: 'Privacy', steps: ['MathEngine is one file. It works without internet, an account or an install.', 'Use browser printing for offline PDFs. Some optional PDF tools need an internet connection.', 'Do not type student names or grades into a title or a note.', 'Look over every page before students see it. If an answer looks wrong, write down the question and tell the person who gave you this file.'] },
+  { id: 'private', name: 'Privacy', steps: ['MathEngine is one file. It works without internet, an account or an install.', 'Use browser printing for offline PDFs. Some optional PDF tools need an internet connection.', 'Do not type student names or grades into a title or a note. Names pasted into the class report are not saved.', 'Look over every page before students see it. If an answer looks wrong, write down the question and tell the person who gave you this file.'] },
   { id: 'test', name: 'Testing for a colleague', test: true, body: ['Did someone ask you to try MathEngine? Check off what you try and write what happened. Then copy your notes and send them back.'] }
 ];
 const TRY = ['Made a worksheet and printed it with the key', 'Changed or replaced one question', 'Made an activity my class could use', 'Made a lesson pack', 'Opened a digital game on a student Chromebook', 'Saved something and opened it again', 'Solved five questions and compared them with the key'];
@@ -8854,8 +8936,8 @@ function drawGuide() {
   if (!guideBox.open) guideBox.showModal();
 }
 const showGuide = id => { guideAt = GUIDE.some(g => g.id === id) ? id : guideAt; const s = $('#start42'); if (s && s.open) s.close(); drawGuide(); };
-const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V6.9 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
-const testerText = () => `MathEngine V6.9 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
+const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V7.5 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
+const testerText = () => `MathEngine V7.5 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
 guideBox.addEventListener('click', async e => {
   const b = e.target.closest('[data-g]'); if (!b) return; const w = b.dataset.g, v = b.dataset.v;
   if (w === 'close') guideBox.close(); else if (w === 'at') { guideAt = v; drawGuide(); const n = guideBox.querySelector('[aria-current]'); if (n) n.focus(); }
@@ -8907,15 +8989,11 @@ studioTabs.Reteach=()=>{
 function stale63(){review63=null;if($('#out63'))$('#out63').innerHTML=''}
 studio.addEventListener('change',e=>{if(e.target.closest('.rlist63')||['base63','help63','repeat63'].includes(e.target.id))stale63()})
 for(const k of ['all63','none63'])act[k]=()=>{studio.querySelectorAll('[data-r63]').forEach(v=>v.checked=k==='all63');stale63()}
-act.preview63=()=>{
- stale63()
- const src=data63(),sel=Array.from(studio.querySelectorAll('[data-r63]:checked'),v=>src[+v.dataset.r63-1])
- if(!sel.length)throw Error('Mark at least one question first.')
- const count=+$('#repeat63').value,prereqs=$('#base63').checked?[...new Set(sel.map(r=>r.pre).filter(Boolean))]:[]
- if(prereqs.length+sel.reduce((n,r)=>n+(r.staticQ?1:count),0)>MAX_ITEMS)throw Error('Choose fewer questions or fewer repeats.')
- const doc=blankState(),taken=new Set(src.map(r=>identity(r.q)))
- doc.title='Targeted practice · Form '+state.version;doc.settings.support=+$('#help63').value;doc.settings.worked=true
- const notes=[]
+/* Builds a review: a warm-up for each first skill, then new questions for each entry {id,opts,n,title,original}. Also used by the class report. */
+function reviewDoc(list,prereqs,taken,help){
+ if(prereqs.length+list.reduce((n,r)=>n+r.n,0)>MAX_ITEMS)throw Error('Choose fewer questions or fewer repeats.')
+ const doc=blankState(),notes=[]
+ doc.settings.support=help;doc.settings.worked=true
  withSheet(doc,()=>{
  const add=(id,opts,n,title,original)=>{
  const sec=makeSection(id,opts,n,'long');sec.title=title
@@ -8933,8 +9011,17 @@ act.preview63=()=>{
  doc.sections.push(sec)
  }
  for(const id of prereqs)add(id,{level:1},1,'Warm-up · '+E.byId[id].name)
- for(const r of sel)add(r.it.typeId,r.it.opts,r.staticQ?1:count,'Q'+r.i+' · '+r.t.name,r)
+ for(const r of list)add(r.id,r.opts,r.n,r.title,r.original)
  })
+ return {doc,notes}
+}
+act.preview63=()=>{
+ stale63()
+ const src=data63(),sel=Array.from(studio.querySelectorAll('[data-r63]:checked'),v=>src[+v.dataset.r63-1])
+ if(!sel.length)throw Error('Mark at least one question first.')
+ const count=+$('#repeat63').value,prereqs=$('#base63').checked?[...new Set(sel.map(r=>r.pre).filter(Boolean))]:[]
+ const {doc,notes}=reviewDoc(sel.map(r=>({id:r.it.typeId,opts:r.it.opts,n:r.staticQ?1:count,title:'Q'+r.i+' · '+r.t.name,original:r})),prereqs,new Set(src.map(r=>identity(r.q))),+$('#help63').value)
+ doc.title='Targeted practice · Form '+state.version
  const preview=withSheet(doc,()=>sheetHTML())
  review63=doc
  $('#out63').innerHTML='<p><b>'+doc.sections.reduce((n,s)=>n+s.items.length,0)+' questions · Review form A</b> · The original stays open until you choose Open review.</p>'+[...new Set(notes)].map(n=>'<p>'+esc(n)+'</p>').join('')+action('save63','Save review JSON')+action('pack63','Student + key ZIP')+action('open63','Open review')+'<div class="planPreview">'+preview+'</div>'
@@ -9550,7 +9637,871 @@ $('#go60').onclick=()=>show()
 return show
 })()
 
-window.__ME = { get state() { return state; }, resolveAll, slots, sheetHTML, gridKeyHTML, importPayload, payload, ACT, ACT_ORDER, build46, makeRows46, newActivity, readActivity, save46, fitAll46, parts46, stepHelp, activityWord, packWord, playHTML, quizRows, typed46, PLAYABLE, buildPack, packFiles, readBackup, lessons, allowed46, ansKey46, get activity() { return A46; }, get activityOut() { return out46; } };
+/* Game Studio. It keeps to itself: everything it needs from the page comes in through "host". */
+function gameStudio(host) {
+/* ===== Game kit: random numbers that can be repeated, and a short fingerprint for text ===== */
+let rng = Math.random; // swapped for a seeded one while a problem set is built, so a set can be rebuilt after a reload
+const rnd = (a, b) => a + Math.floor(rng() * (b - a + 1)), one = a => a[Math.floor(rng() * a.length)], mixUp = a => a.map(v => [rng(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hashText = (s, n) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } h = Math.imul(h ^ h >>> 15, 0x5bd1e995); return (h ^ h >>> 13) >>> 0 & (2 ** n - 1); };
+
+/* ===== Typed answers. Reads what a student types and compares it with the key. =====
+   gradable(key)      -> true when the game can mark this kind of answer by itself
+   mark(key, typed, more)   -> { right } or { right: false, hint, free }   (free: equal, but in the wrong form, so it costs nothing) */
+const SUPERS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+
+function tidy(s) {
+  return String(s).normalize('NFC').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + [...m].map(c => SUPERS[c]).join('') + ')')
+    .replace(/[−–—]/g, '-').replace(/[×·∙*⋅]/g, '*').replace(/÷/g, '/').replace(/!=|=\/=|\/=/g, '≠').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/\+\/?-/g, '±')
+    .replace(/sqrt/gi, '√').replace(/\bpi\b/gi, 'π').replace(/\u00a0/g, ' ').replace(/[“”"{}]/g, '').trim();
+}
+
+// Turns "2(x + 3)^2" into a tree. Throws if it is not math.
+function parseMath(src) {
+  if (/[a-z]{3,}|[a-z]\s+[a-z]/i.test(src)) throw Error('words'); // sentences are not math
+  const toks = src.match(/\d*\.\d+|\d+|[a-zA-Zπ]|[-+*/^()√|]|\S/g) || []; let i = 0;
+  const peek = () => toks[i], take = t => { if (toks[i] !== t) throw Error('math'); i++; };
+  const sum = () => {
+    let neg = false; while (peek() === '-' || peek() === '+') { if (peek() === '-') neg = !neg; i++; }
+    let n = product(); if (neg) n = { t: 'neg', a: n }; const list = [n];
+    while (peek() === '+' || peek() === '-') { const minus = toks[i++] === '-'; let sign = minus; while (peek() === '-' || peek() === '+') { if (peek() === '-') sign = !sign; i++; } const p = product(); list.push(sign ? { t: 'neg', a: p } : p); }
+    return list.length > 1 ? { t: 'sum', list } : n;
+  };
+  const product = () => {
+    let n = power();
+    for (;;) {
+      const p = peek();
+      if (p === '*' || p === '/') { i++; let neg = false; if (peek() === '-') { i++; neg = true; } let b = power(); if (neg) b = { t: 'neg', a: b }; n = { t: p === '*' ? 'mul' : 'div', a: n, b }; }
+      else if (p !== undefined && (/[a-zA-Z0-9.π(√]/.test(p[0]) || (p === '|' && !bars))) n = { t: 'mul', a: n, b: power() };
+      else return n;
+    }
+  };
+  let bars = 0;
+  const power = () => { const a = atom(); if (peek() !== '^') return a; i++; let neg = false; if (peek() === '-') { neg = true; i++; } let b = atom(); if (neg) b = { t: 'neg', a: b }; return { t: 'pow', a, b }; };
+  const atom = () => {
+    const p = toks[i++];
+    if (p === '(') { const s = sum(); take(')'); return s; }
+    if (p === '|') { bars++; const s = sum(); take('|'); bars--; return { t: 'abs', a: s }; }
+    if (p === '√') return { t: 'root', a: atom() };
+    if (p !== undefined && /^[\d.]/.test(p)) return { t: 'num', v: +p };
+    if (p === 'π') return { t: 'num', v: Math.PI, pi: true };
+    if (p !== undefined && /^[a-zA-Z]$/.test(p)) return { t: 'var', v: p.toLowerCase() };
+    throw Error('math');
+  };
+  const tree = sum(); if (i < toks.length) throw Error('math'); return tree;
+}
+const evalMath = (n, at) => {
+  switch (n.t) {
+    case 'num': return n.v; case 'var': return at(n.v); case 'neg': return -evalMath(n.a, at); case 'sum': return n.list.reduce((s, k) => s + evalMath(k, at), 0);
+    case 'mul': return evalMath(n.a, at) * evalMath(n.b, at); case 'div': return evalMath(n.a, at) / evalMath(n.b, at); case 'pow': return Math.pow(evalMath(n.a, at), evalMath(n.b, at));
+    case 'root': return Math.sqrt(evalMath(n.a, at)); case 'abs': return Math.abs(evalMath(n.a, at));
+  }
+};
+const kids = n => n.list || [n.a, n.b].filter(Boolean), walkMath = (n, f) => { f(n); kids(n).forEach(k => walkMath(k, f)); };
+const spots = [0, 1, 2, 3].map(k => v => 1.13 + ((v.charCodeAt(0) * 7 + k * 5) % 11) * .37 + k * .291), near = (a, b) => Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b)), far = spots.map(at => v => at(v) * 3 + 11);
+const equal = (a, b) => { let seen = 0; for (const at of [...spots, ...far]) { const x = evalMath(a, at), y = evalMath(b, at); if (isFinite(x) !== isFinite(y)) return false; if (!isFinite(x)) continue; if (!near(x, y)) return false; seen++; } return seen > 1; };
+const gcf = (a, b) => b ? gcf(b, a % b) : a, coef = n => n.t === 'num' ? Math.abs(n.v) : n.t === 'neg' ? coef(n.a) : n.t === 'mul' ? coef(n.a) * coef(n.b) : 1;
+
+// Same value is not enough: "2x + 3x" equals "5x" but is not simplified. This compares size and shape.
+function sameForm(key, typed) {
+  const look = n => { let size = 0, groups = 0, loose = false, tens = false, common = false; walkMath(n, k => { if (k.t === 'num' || k.t === 'var') size++; if ((k.t === 'mul' || k.t === 'pow') && [k.a, k.b].some(q => q && q.t === 'sum')) groups++; if (k.t === 'mul' || k.t === 'pow') for (const q of [k.a, k.b]) if (q && q.t === 'sum' && q.list.map(coef).every(c => c % 1 === 0) && q.list.map(coef).reduce(gcf) > 1) common = true; if (k.t === 'pow' && k.a.t === 'num' && k.a.v === 10) tens = true; if (k.t === 'root' && k.a.t === 'num') for (let r = 2; r * r <= k.a.v; r++) if (k.a.v % (r * r) === 0) loose = true; if (k.t === 'div' && k.a.t === 'num' && k.b.t === 'num') for (let r = 2; r <= Math.min(k.a.v, k.b.v); r++) if (k.a.v % r === 0 && k.b.v % r === 0) loose = true; }); return { size, groups: groups > 0, loose, tens, common }; };
+  const a = look(key), b = look(typed); return b.size <= a.size + (hasDecimal(key) || a.groups ? 2 : 0) && a.groups === b.groups && a.tens === b.tens && (a.loose || !b.loose) && (a.common || !b.common);
+}
+const hasDecimal = n => { let d = false; walkMath(n, k => { if (k.t === 'num' && !k.pi && k.v % 1) d = true; }); return d; };
+
+const WORDS = [['no solution', 'no solutions', 'none', 'no real solution', 'no real solutions', '∅'], ['infinitely many solutions', 'infinite solutions', 'infinitely many', 'infinite', 'all real numbers', 'many solutions', '∞'], ['yes', 'true'], ['no', 'false'], ['rational'], ['irrational'], ['function', 'a function'], ['not a function'], ['linear'], ['nonlinear', 'not linear', 'non-linear'], ['quadratic'], ['exponential'], ['increasing'], ['decreasing'], ['positive'], ['negative'], ['zero'], ['undefined'], ['discrete'], ['continuous'], ['arithmetic'], ['geometric'], ['neither'], ['both']];
+const wordId = s => WORDS.findIndex(w => w.includes(s.toLowerCase().replace(/[.!]$/, '').replace(/\s+/g, ' ').trim()));
+
+// Splits at commas, "or" and "and" that are not inside brackets
+function pieces(s) { const out = ['']; let depth = 0; for (const c of s.replace(/\s+(or|and)\s+|\s*∪\s*|(?<=[)\]])\s*U\s*(?=[(\[])/gi, ';')) { if ('(['.includes(c)) depth++; if (')]'.includes(c)) depth--; if ((c === ',' || c === ';') && depth <= 0) out.push(''); else out[out.length - 1] += c; } return out.map(p => p.trim()).filter(Boolean); }
+
+const UNITS = { ft: 'feet', foot: 'feet', in: 'inches', lb: 'pounds', lbs: 'pounds', hr: 'hours', hrs: 'hours', cm: 'centimeters', mm: 'millimeters', km: 'kilometers', mi: 'miles', kg: 'kilograms', oz: 'ounces', yd: 'yards' }, sameUnit = (a, b) => !a || !b || a.slice(0, 3) === b.slice(0, 3);
+// Reads one piece: a value, an equation, an inequality, a point, an interval or a known word
+function readPiece(s) {
+  const w = wordId(s); if (w >= 0) return { t: 'word', w };
+  let m = s.match(/^([(\[])\s*([^()\[\]]+|.*?)\s*,\s*(.+?)\s*([)\]])$/);
+  if (m) {
+    const inf = v => /^[-+]?(∞|inf|infinity|oo)$/i.test(v.replace(/\s/g, '')) ? (v.trim()[0] === '-' ? -Infinity : Infinity) : null, side = v => inf(v) ?? parseMath(v), a = side(m[2]), b = side(m[3]);
+    return typeof a === 'number' || typeof b === 'number' || m[1] === '[' || m[4] === ']' ? { t: 'interval', a, b, l: m[1], r: m[4] } : { t: 'point', a, b };
+  }
+  const unit = s.match(/^(-?\s*\$?\s*-?\s*\d*\.?\d+(?:\s*\/\s*\d+)?)\s*(%|(?:ft|in|lb|cm|mm|km|mi|hr|kg|oz|yd|sec|min)\b\.?|[a-z]{3,}\.?(?:\s+[a-z]{2,}\.?){0,2})?$/i);
+  if (unit && (unit[2] || s.includes('$'))) { const u = (unit[2] || '').toLowerCase().replace('.', ''); return { t: 'value', a: parseMath(unit[1].replace(/[$\s]/g, '')), unit: UNITS[u] || u }; }
+  const but = s.match(/^all real numbers,? (?:except|but)(?: for)? (?:([a-z]) ?[=≠] ?)?(.+)$/i); if (but) return { t: 'not', a: parseMath(but[1] || 'x'), b: parseMath(but[2]) };
+  const parts = s.split(/([=<>≤≥≠])/); if (parts.length === 3 && parts[1] === '≠') return { t: 'not', a: parseMath(parts[0]), b: parseMath(parts[2]) }; if (parts.length === 1) return { t: 'value', a: parseMath(s) };
+  if (parts.length === 3 && parts[1] === '=') return { t: 'eq', a: parseMath(parts[0].replace(/^\s*[a-z]\s*\(\s*[a-z]\s*\)\s*$/i, 'y')), b: parseMath(parts[2]) };
+  if (parts.some((p, i) => i % 2 && p === '=') || parts.length > 5) throw Error('math');
+  let sides = parts.filter((_, i) => i % 2 === 0).map(parseMath), ops = parts.filter((_, i) => i % 2);
+  const flip = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }; if (ops.length === 2 && flip[ops[0]] !== ops[1] && '<≤'.includes(ops[0]) !== '<≤'.includes(ops[1])) throw Error('math');
+  if ('>≥'.includes(ops[0])) { sides = sides.reverse(); ops = ops.reverse().map(o => flip[o]); } return { t: 'ineq', sides, ops };
+}
+function readAnswer(s, asList) { // asList: commas separate values, so 43,133 is two numbers
+  s = tidy(s).replace(/\s*\.$/, ''); if (!asList) { let depth = 0; s = [...s].filter((c, i) => { if ('(['.includes(c)) depth++; if (')]'.includes(c)) depth--; return !(c === ',' && depth <= 0 && /\d/.test(s[i - 1] || '') && /^\d{3}(?!\d)/.test(s.slice(i + 1))); }).join(''); } if (!s || s.length > 120) throw Error('math'); const w = wordId(s); if (w >= 0) return [{ t: 'word', w }];
+  const list = pieces(s).flatMap(p => p.includes('±') ? [p.replace('±', '+'), p.replace('±', '-')] : [p]).map(readPiece), first = list[0];
+  // "x = 2 or 5" and "x = -5, y = 4"
+  if (first.t === 'eq' && first.a.t === 'var') for (let i = 1; i < list.length; i++) if (list[i].t === 'value') list[i] = { t: 'eq', a: first.a, b: list[i].a };
+  if (list.length === 2 && list.every(p => p.t === 'eq' && p.a.t === 'var') && list[0].a.v === 'x' && list[1].a.v === 'y') return [{ t: 'point', a: list[0].b, b: list[1].b }];
+  return list;
+}
+// "y = 2x + 1; point-slope: y - 5 = 2(x - 2)" lists two forms of one answer
+const forms = key => key.split(/;\s*point-slope:\s*/i);
+const gradable = key => { try { return forms(String(key)).every(f => { const r = readAnswer(f); return r.length <= 4 || (r.length <= 12 && r.every(p => p.t === 'value')); }); } catch (e) { return false; } };
+
+// 2: right, 1: equal but a different form, 0: wrong
+function matchPiece(k, a, bare = true) {
+  const grade = (x, y) => typeof x === 'number' || typeof y === 'number' ? (x === y ? 2 : 0) : equal(x, y) ? (sameForm(x, y) ? 2 : 1) : 0;
+  if (k.t === 'word' || a.t === 'word') return k.t === a.t && k.w === a.w ? 2 : 0;
+  if (k.t === 'value' && a.t === 'eq' && a.a.t === 'var') return grade(k.a, a.b); if (k.t === 'value' && a.t === 'value') return sameUnit(k.unit, a.unit) ? grade(k.a, a.a) : 0;
+  if (k.t === 'eq' && k.a.t === 'var' && a.t === 'value') return bare ? grade(k.b, a.a) : 0;
+  if (k.t !== a.t) return 0;
+  if (k.t === 'eq') {
+    if (a.b.t === 'var' && k.a.t === 'var' && a.b.v === k.a.v && a.a.t !== 'var') a = { ...a, a: a.b, b: a.a };
+    if (k.a.t === 'var' && a.a.t === 'var' && k.a.v === a.a.v) return grade(k.b, a.b);
+    const diff = (e, at) => evalMath(e.a, at) - evalMath(e.b, at), rs = spots.map(at => diff(k, at) / diff(a, at)); return rs.every(r => isFinite(r) && near(r, rs[0])) ? (k.a.t === 'var' || (a.a.t === 'var' && isFinite(evalMath(a.b, () => NaN))) ? 1 : 2) : 0; // "h = 8" is not the equation 10h + 32 = 112
+  }
+  if (k.t === 'not') return k.a.v === a.a.v ? grade(k.b, a.b) : 0;
+  if (k.t === 'ineq') {
+    if (k.ops.length === a.ops.length && k.ops.join() === a.ops.join()) { const g = Math.min(...k.sides.map((s, i) => grade(s, a.sides[i]))); if (g) return g; }
+    // The same inequality written another way, such as 15w ≥ 150 for 60 + 15w ≥ 210
+    if (k.ops.length === 1 && a.ops.length === 1) { const gap = (p, at) => evalMath(p.sides[1], at) - evalMath(p.sides[0], at), rs = spots.map(at => gap(k, at) / gap(a, at)); if (k.ops[0].length === a.ops[0].length && k.ops[0] === a.ops[0] && rs.every(r => isFinite(r) && r > 0 && near(r, rs[0]))) return 1; } return 0;
+  }
+  if (k.t === 'interval' && (k.l !== a.l || k.r !== a.r)) return 0; return Math.min(grade(k.a, a.a), grade(k.b, a.b));
+}
+
+/* ----- extras for question parts (see mathengine/parts.js) ----- */
+// An interval, an inequality in one variable or "all real numbers" as [low, low included, high, high included]
+function asRange(p) {
+  const v = n => evalMath(n, () => NaN), lim = n => typeof n === 'number' ? n : v(n); if (p.t === 'word') return wordId('all real numbers') === p.w ? [-Infinity, false, Infinity, false] : null;
+  if (p.t === 'interval') return [lim(p.a), p.l === '[', lim(p.b), p.r === ']']; if (p.t === 'point') return [v(p.a), false, v(p.b), false];
+  if (p.t !== 'ineq') return null; const c = p.ops.map(o => o === '≤'), s = p.sides; // sides always run from small to large
+  if (s.length === 3) return s[1].t === 'var' ? [v(s[0]), c[0], v(s[2]), c[1]] : null; return s[0].t === 'var' ? [-Infinity, false, v(s[1]), c[0]] : s[1].t === 'var' ? [v(s[0]), c[0], Infinity, false] : null;
+}
+const sameRange = (a, b) => a && b && a.every((x, i) => typeof x === 'number' ? x === b[i] || near(x, b[i]) : x === b[i]);
+// Does a value or point make every rule true? Each rule is an inequality in x, or in x and y
+function fitsAll(p, rules) {
+  const at = p.t === 'point' ? { x: evalMath(p.a, () => NaN), y: evalMath(p.b, () => NaN) } : p.t === 'value' || p.t === 'eq' ? { x: evalMath(p.t === 'eq' ? p.b : p.a, () => NaN) } : null; if (!at || Object.values(at).some(v => !isFinite(v))) return null; let all = true;
+  for (const r of rules) { const [k] = readAnswer(r), v = k.sides.map(s => evalMath(s, c => at[c] ?? NaN)); if (v.some(isNaN)) return null; k.ops.forEach((o, i) => { const gap = v[i + 1] - v[i]; if (!(Math.abs(gap) < 1e-9 ? o === '≤' : gap > 0)) all = false; }); } return all;
+}
+const uses = (n, c) => { let u = false; walkMath(n, k => { if (k.t === 'var' && k.v === c) u = true; }); return u; };
+/* The form an answer has to be in, said in words, when the question itself does not say it. Returns '' when there is nothing to add. */
+function formNote(key, text) {
+  let r; try { r = readAnswer(forms(String(key))[0]); } catch (e) { return ''; }
+  if (r.length > 1 && r[0].t === 'eq' && !/[{]/.test(key) && /[a-z].*=.*[a-z]/i.test(String(key).split(/,| and /)[0])) return `This has ${r.length} answers. Put a comma between them.`;
+  if (/slope.intercept|standard form|point.slope|start with|in terms of|\bfor [a-z]\b(?! (?:the|of|visits|months))/i.test(text) && !/y-intercept form/.test(text)) return '';
+  const k = r[0]; if (r.length > 1 || k.t !== 'eq') return '';
+  const vars = new Set(); for (const s of [k.a, k.b]) walkMath(s, n => { if (n.t === 'var') vars.add(n.v); }); if (vars.size < 2) return '';
+  if (k.a.t !== 'var') return /^\s*−?-?\d*[a-z]\s*[+−-]\s*\d*[a-z]\s*=\s*[−-]?\d+\s*$/i.test(key) ? 'Write it in standard form, Ax + By = C.' : ''; const y = String(key).trim()[0]; let abs = false; walkMath(k.b, n => { if (n.t === 'abs') abs = true; });
+  if (abs) return 'Write it like y = a|x − h| + k.'; if (k.a.v !== 'y' || !uses(k.b, 'x') || vars.size > 2) return `Start your answer with ${y} =`; const f = v => evalMath(k.b, () => v); if (!near(f(3) - f(2), f(2) - f(1))) return 'Start your answer with y =';
+  return forms(String(key)).length > 1 ? 'Write it in slope-intercept form, y = mx + b, or in point-slope form.' : 'Write it in slope-intercept form, y = mx + b.';
+}
+const isPointSlope = p => p.t === 'eq' && [[p.a, p.b], [p.b, p.a]].some(([l, r]) => uses(l, 'y') && !uses(l, 'x') && l.t !== 'var' && r.t !== 'sum' && uses(r, 'x') && !uses(r, 'y'));
+const formHint = { ps: 'That line is right, but it is not in point-slope form. Write it like y − 2 = 3(x − 1).', same: 'Do only this one step. Keep the rest of the line as it is.' };
+
+function mark(key, typed, more = {}) {
+  const r = markAs(key, typed, more); if (r.right || !/\d,\d{3}(?!\d)/.test(typed)) return r; const again = markAs(key, typed, more, true); return again.right ? again : r;
+}
+function markAs(key, typed, more, list) {
+  let mine; try { mine = readAnswer(typed, list); } catch (e) { return { right: false, free: true, hint: 'I can\u2019t read that. Check for a missing number, symbol or parenthesis.' }; }
+  if (more.fits) { const ok = mine.length === 1 ? fitsAll(mine[0], more.fits) : null, point = more.fits.some(r => /y/.test(r)); return ok === null ? { right: false, free: true, hint: point ? 'Write one point, like (2, 3).' : 'Write one number.' } : { right: more.not ? !ok : ok, hint: '' }; }
+  let got = null; for (const k of [key, ...(more.accept || [])]) { const r = markOne(k, mine); if (r.right) { got = r; break; } if (!got || (r.free && !got.free)) got = r; }
+  if (more.set && !got.right) for (const k of [key, ...(more.accept || [])]) { const want = readAnswer(k); if (want.length === mine.length && want.every((w, i) => sameRange(asRange(w), asRange(mine[i])))) return { right: true }; }
+  if (more.set && /^\{/.test(key) && !got.right && mine.length > 1) { const seen = new Set(mine.map(p => p.t === 'value' ? evalMath(p.a, () => NaN) : p)); if (seen.size < mine.length) return { right: false, free: true, hint: 'List each value only once.' }; }
+  if (more.form && (got.right || got.free) && mine[0].t === 'eq') {
+    const [k] = readAnswer(key), a = mine[0], sides = [a.a, a.b], y = sides.find(s => uses(s, 'y') && !uses(s, 'x')), both = (p, q) => equal(k.a, p) && equal(k.b, q) && sameForm(k.a, p) && sameForm(k.b, q);
+    if (more.form === 'ps' && !(y && y.t !== 'var')) return { right: false, free: true, hint: formHint.ps }; if (more.form === 'ps') return { right: true }; if (more.form === 'same') return both(a.a, a.b) || both(a.b, a.a) ? { right: true } : { right: false, free: true, hint: formHint.same };
+  }
+  return got;
+}
+function markOne(key, mine) {
+  let best = 0, close = false;
+  for (const f of forms(String(key))) {
+    const want = readAnswer(f), left = mine.slice(), bare = new Set(want.map(k => k.a?.v)).size === 1; // with two different letters, each value needs its name
+    if (left.length !== want.length) { if (want.length > 1 && left.every(a => want.some(k => matchPiece(k, a, bare)))) close = true; continue; }
+    let low = 2; for (const k of want) { let at = -1, top = 0; left.forEach((a, i) => { const g = matchPiece(k, a, bare); if (g > top) { top = g; at = i; } }); low = Math.min(low, top); if (at >= 0) left.splice(at, 1); } best = Math.max(best, low);
+  }
+  // Where point-slope form is welcome, any point on the line will do
+  if (best === 2 || (best === 1 && forms(String(key)).length > 1 && mine.length === 1 && isPointSlope(mine[0]))) return { right: true };
+  if (best === 1) { const n = formNote(key, ''); return { right: false, free: true, hint: `That is equal to the answer, and it cost you nothing. ${n && !/^This has/.test(n) ? n + ' Simplify it too.' : 'Simplify it or write it another way.'}` }; }
+  if (close) return { right: false, free: true, hint: 'That is part of the answer. There is more to find.' }; return { right: false, hint: '' };
+}
+
+/* ===== Graphing. Students place points on a grid that snaps, and the game draws the rest. =====
+   A graph step holds { tool, ... } and nothing here knows about battles.
+     line    e: an equation of a line. Two points on it are right.
+     region  e: an inequality in x and y. Two points, solid or dashed, and a side to shade.
+     abs     e: y = a|x - h| + k. The vertex, then any other point on it.
+     points  pts: every point to plot, in any order.
+     spot    fits: inequalities. Any one point that makes them all true.
+     piece   pts: the two ends of a segment as [x, y, closed].
+     numline e: an inequality in one variable, r: [low, high] of the number line.
+   ax: [x low, x high, x step, y low, y high, y step] when the plane is not -10 to 10.   names: labels for the axes */
+const PLANE = [-10, 10, 1, -10, 10, 1], n1 = v => (v < 0 ? '−' : '') + +Math.abs(v).toFixed(2), ptTxt = p => `(${n1(p[0])}, ${n1(p[1])})`;
+const GRAPHS = { line: 2, region: 2, abs: 2, piece: 2, spot: 1, points: 0, numline: 2 }, needPts = d => d.tool === 'points' ? d.pts.length : GRAPHS[d.tool];
+
+/* ----- reading the answers ----- */
+// A line or its inequality as A x + B y + C, with the direction: 0 for =, 1 when the answer is where that sum is positive, -1 where it is negative
+function lineOfKey(e) {
+  const [k] = readAnswer(e), at = (x, y) => evalMath(R, c => c === 'x' ? x : c === 'y' ? y : NaN) - evalMath(L, c => c === 'x' ? x : c === 'y' ? y : NaN); let L, R;
+  if (k.t === 'eq') [L, R] = [k.a, k.b]; else if (k.t === 'ineq' && k.ops.length === 1) [L, R] = k.sides; else throw Error('line');
+  const C = at(0, 0), A = at(1, 0) - C, B = at(0, 1) - C; if (![A, B, C].every(isFinite) || (!A && !B) || Math.abs(at(3, 7) - (3 * A + 7 * B + C)) > 1e-6) throw Error('line'); return { A, B, C, side: k.t === 'eq' ? 0 : 1, solid: k.t === 'eq' || k.ops[0] === '≤' };
+}
+const onLine = (l, p) => Math.abs(l.A * p[0] + l.B * p[1] + l.C) < 1e-6 * (1 + Math.abs(l.C)), sideOf = (l, p) => Math.sign(l.A * p[0] + l.B * p[1] + l.C);
+const through = (p, q) => ({ A: q[1] - p[1], B: p[0] - q[0], C: q[0] * p[1] - p[0] * q[1], side: 0, solid: true });
+// Is "above" (or "right" for an upright line) the side that is wanted?
+const wantsUp = l => Math.abs(l.B) > 1e-9 ? l.B > 0 : l.A > 0;
+function absOfKey(e) { const [k] = readAnswer(e); if (k.t !== 'eq' || k.a.t !== 'var') throw Error('abs'); const f = x => evalMath(k.b, () => x); for (let h = -10; h <= 10; h++) { const a = f(h + 1) - f(h); if (a && Math.abs(f(h - 1) - f(h) - a) < 1e-9 && Math.abs(f(h + 5) - f(h) - 5 * a) < 1e-9) return { h, k: f(h), a, f }; } throw Error('abs'); }
+// The parts of a number line that are shaded, as [low, low closed, high, high closed]
+function partsOfLine(e) { const r = readAnswer(e).map(asRange); if (!r.length || r.length > 2 || r.some(v => !v)) throw Error('range'); return r.sort((a, b) => a[0] - b[0]); }
+const gridSpots = (ax, ok) => { const out = []; for (let x = ax[0]; x <= ax[1] + 1e-9; x += ax[2]) for (let y = ax[3]; y <= ax[4] + 1e-9; y += ax[5]) if (ok([x, y])) out.push([x, y]); return out; };
+
+// Checks a graph step from a file. Throws if a student could not answer it on this grid.
+function readGraph(d) {
+  const o = { tool: d.tool }; if (!(d.tool in GRAPHS)) throw Error('graph'); if (d.ax) { o.ax = d.ax.map(Number); const [a, b, s, c, e, t] = o.ax; if (o.ax.length !== 6 || !o.ax.every(isFinite) || !(s > 0 && t > 0 && b > a && e > c) || (b - a) / s > 40 || (e - c) / t > 40) throw Error('axes'); }
+  const ax = o.ax || PLANE, inside = p => p[0] >= ax[0] && p[0] <= ax[1] && p[1] >= ax[3] && p[1] <= ax[4] && [[p[0] - ax[0], ax[2]], [p[1] - ax[3], ax[5]]].every(([v, s]) => Math.abs(v / s - Math.round(v / s)) < 1e-9); if (d.names) o.names = d.names.map(s => plain(String(s)).slice(0, 26));
+  if (d.tool === 'line' || d.tool === 'region') { o.e = okText(d.e); const l = lineOfKey(o.e); if (gridSpots(ax, p => onLine(l, p)).length < 2 || !l.side !== (d.tool === 'line')) throw Error('off the grid'); }
+  if (d.tool === 'abs') { o.e = okText(d.e); const v = absOfKey(o.e); if (!inside([v.h, v.k]) || !gridSpots(ax, p => p[0] !== v.h && Math.abs(v.f(p[0]) - p[1]) < 1e-9).length) throw Error('off the grid'); }
+  if (d.tool === 'points' || d.tool === 'piece') { o.pts = d.pts.map(p => [+p[0], +p[1], ...(d.tool === 'piece' ? [p[2] ? 1 : 0] : [])]); if (!o.pts.length || o.pts.length > 9 || !o.pts.every(inside) || (d.tool === 'piece' && o.pts.length !== 2)) throw Error('off the grid'); }
+  if (d.tool === 'spot') { o.fits = d.fits.map(okText); o.like = gridSpots(ax, p => o.fits.every(e => fitsPoint(e, p))); if (!o.like.length) throw Error('no point fits'); o.like = o.like.sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0]; }
+  if (d.tool === 'numline') { o.e = okText(d.e); o.r = d.r.map(Number); const ends = partsOfLine(o.e).flatMap(p => [p[0], p[2]]).filter(isFinite); if (!(o.r[1] - o.r[0] > 1 && o.r[1] - o.r[0] < 31) || !ends.length || ends.length > 2 || ends.some(v => v <= o.r[0] || v >= o.r[1] || v % 1)) throw Error('off the line'); }
+  return o;
+}
+const fitsPoint = (e, p) => { const l = lineOfKey(e), s = sideOf(l, p); return onLine(l, p) ? l.solid : s === l.side; };
+
+/* ----- marking: { right } or { hint, free } where free costs nothing ----- */
+function markGraph(d, s) {
+  const h = s.h, n = needPts(d), wait = hint => ({ right: false, free: true, hint }), no = hint => ({ right: false, hint }), swapped = ok => h.some(p => p[0] !== p[1] && ok([p[1], p[0]])) ? ' Go across first, then up or down.' : '';
+  if (d.tool === 'numline') {
+    if (!h.length) return wait('Tap the number line to place an endpoint.'); if (h.length > 1 && h[0][0] === h[1][0]) return wait('Both endpoints are in the same place. Move one.'); if (!s.shade.length) return wait('Choose where to shade.'); const e = h.slice().sort((a, b) => a[0] - b[0]), want = partsOfLine(d.e), ends = want.flatMap(p => [[p[0], p[1]], [p[2], p[3]]]).filter(v => isFinite(v[0]));
+    if (ends.length !== e.length) return no(ends.length > e.length ? 'This graph needs two endpoints.' : 'This graph needs only one endpoint.'); if (ends.some((v, i) => v[0] !== e[i][0])) return no('Check where the endpoint goes. Test the number in the inequality.');
+    const shade = [...s.shade].sort().join(), need = want.flatMap(p => e.length < 2 ? [p[0] === -Infinity ? 'left' : 'right'] : p[0] === -Infinity ? ['left'] : p[2] === Infinity ? ['right'] : ['between']).sort().join();
+    const okShade = shade === need, okDots = ends.every((v, i) => !!v[1] === !!e[i][2]); if (okShade && okDots) return { right: true }; return no(okShade ? 'The shading is right. Is each endpoint included?' : okDots ? 'The endpoints are right. Test a number to choose where to shade.' : 'Check the open and closed circles, and test a number for the shading.');
+  }
+  if (h.length < n) return wait(n === 1 ? 'Tap the graph to place your point.' : `Place ${n - h.length} more ${n - h.length === 1 ? 'point' : 'points'}.`); if (new Set(h.map(p => p[0] + ',' + p[1])).size < h.length) return wait('Two of your points are in the same place. Move one.');
+  if (d.tool === 'line' || d.tool === 'region') {
+    const l = lineOfKey(d.e), good = h.filter(p => onLine(l, p)).length, up = wantsUp(l); if (d.tool === 'region' && !s.style) return wait('Choose a solid or a dashed line.'); if (d.tool === 'region' && !s.side) return wait('Choose which side to shade.');
+    if (good < 2) return no((good ? 'One of your points is on the line. Check the other one.' : 'Neither point is on the line. Put its x-value into the equation and check y.') + (good ? '' : swapped(p => onLine(l, p))));
+    if (d.tool === 'line') return { right: true }; const okS = (s.style === 'solid') === l.solid, okU = (s.side === 'up') === up; return okS && okU ? { right: true } : no(okU ? 'The line and the shading are right. Is the line itself part of the answer?' : okS ? 'The line is right. Test a point such as (0, 0) to choose the side.' : 'The line is in the right place. Check solid or dashed, and test a point for the shading.');
+  }
+  if (d.tool === 'abs') { const v = absOfKey(d.e), okV = h[0][0] === v.h && h[0][1] === v.k, ok2 = Math.abs(v.f(h[1][0]) - h[1][1]) < 1e-9; return okV && ok2 ? { right: true } : no(okV ? 'The vertex is right. Put an x-value into the rule to find another point.' : 'Check the vertex. Which x makes the part inside the bars equal 0?'); }
+  if (d.tool === 'spot') return h[0] && d.fits.every(e => fitsPoint(e, h[0])) ? { right: true } : no('That point does not make every inequality true. Look for the part where the shading overlaps.');
+  const hit = h.filter(p => d.pts.some(q => q[0] === p[0] && q[1] === p[1])).length;
+  if (d.tool === 'piece') { if (hit < 2) return no((hit ? 'One end is right. Check the other end.' : 'Put each end of the interval into this rule to find its y-value.') + (hit ? '' : swapped(p => d.pts.some(q => q[0] === p[0] && q[1] === p[1])))); return h.every(p => d.pts.some(q => q[0] === p[0] && q[1] === p[1] && !!q[2] === !!p[2])) ? { right: true } : no('Both ends are in the right place. Which ends are included?'); }
+  return hit === h.length ? { right: true } : no(`${hit} of your ${h.length} points ${hit === 1 ? 'is' : 'are'} right.` + swapped(p => d.pts.some(q => q[0] === p[0] && q[1] === p[1])));
+}
+
+/* ----- drawing ----- */
+const GW = 300, PAD = 13, toX = (ax, x) => padL(ax) + (x - ax[0]) / (ax[1] - ax[0]) * (GW - padL(ax) - PAD), toY = (ax, y) => PAD + (ax[4] - y) / (ax[4] - ax[3]) * (GW - PAD - padB(ax)), padL = ax => ax[0] < 0 ? PAD : 34, padB = ax => ax[3] < 0 ? PAD : 22, r1 = v => Math.round(v * 10) / 10;
+function clip(l, ax) { // where a line enters and leaves the plane
+  const c = []; for (const x of [ax[0], ax[1]]) if (Math.abs(l.B) > 1e-9) { const y = -(l.A * x + l.C) / l.B; if (y >= ax[3] - 1e-9 && y <= ax[4] + 1e-9) c.push([x, y]); } for (const y of [ax[3], ax[4]]) if (Math.abs(l.A) > 1e-9) { const x = -(l.B * y + l.C) / l.A; if (x >= ax[0] - 1e-9 && x <= ax[1] + 1e-9) c.push([x, y]); }
+  return c.sort((a, b) => a[0] - b[0] || a[1] - b[1]).filter((p, i, a) => !i || i === a.length - 1);
+}
+function shadeOf(l, side, ax) { // the part of the plane on one side of a line
+  const box = [[ax[0], ax[3]], [ax[1], ax[3]], [ax[1], ax[4]], [ax[0], ax[4]]], v = p => (l.A * p[0] + l.B * p[1] + l.C) * side, out = [];
+  box.forEach((p, i) => { const q = box[(i + 1) % 4], a = v(p), b = v(q); if (a >= 0) out.push(p); if (a * b < 0) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); return out;
+}
+function planeSvg(ax, names, ink) {
+  const X = x => r1(toX(ax, x)), Y = y => r1(toY(ax, y)), left = X(ax[0]), right = X(ax[1]), top = Y(ax[4]), low = Y(ax[3]), x0 = Math.max(ax[0], 0), y0 = Math.max(ax[3], 0), every = (a, b, s) => { const n = Math.round((b - a) / s); return s * [1, 2, 4, 5, 10].find(k => n / k <= 10); }; let g = '', t = '';
+  for (let i = 0; i <= (ax[1] - ax[0]) / ax[2] + 1e-9; i++) { const x = ax[0] + i * ax[2]; g += `M${X(x)} ${top}V${low}`; } for (let i = 0; i <= (ax[4] - ax[3]) / ax[5] + 1e-9; i++) { const y = ax[3] + i * ax[5]; g += `M${left} ${Y(y)}H${right}`; }
+  const ex = every(ax[0], ax[1], ax[2]), ey = every(ax[3], ax[4], ax[5]); for (let x = Math.ceil(ax[0] / ex) * ex; x <= ax[1] + 1e-9; x += ex) if (x || ax[0] === 0) t += `<text x="${X(x)}" y="${Y(y0) + 11}" text-anchor="middle">${n1(x)}</text>`; for (let y = Math.ceil(ax[3] / ey) * ey; y <= ax[4] + 1e-9; y += ey) if (y) t += `<text x="${X(x0) - 4}" y="${Y(y) + 3.5}" text-anchor="end">${n1(y)}</text>`;
+  const [nx, ny] = names || ['x', 'y'], small = ax[0] === 0; return `<svg class="plane" viewBox="0 0 ${GW} ${GW}" role="img" aria-label="coordinate plane"><rect x="${left}" y="${top}" width="${r1(right - left)}" height="${r1(low - top)}" fill="#fff"/><path d="${g}" stroke="#cfd3cf" fill="none"/><path d="M${left} ${Y(y0)}H${right}M${X(x0)} ${top}V${low}" stroke="#1a1426" stroke-width="2" fill="none"/>${ink}<g class="ticks" font-size="10.5" fill="#1a1426">${t}</g><g font-size="12" font-style="italic" fill="#1a1426"><text x="${right - 2}" y="${Y(y0) - 5}" text-anchor="end">${esc(nx)}</text><text x="${X(x0) + 5}" y="${top + 11}">${esc(ny)}</text></g></svg>`;
+}
+const INKS = ['#1f5fbf', '#c2410c', '#6d28a8'];
+const inkLine = (l, ax, c, dash) => { const p = clip(l, ax); return p.length < 2 ? '' : `<line x1="${r1(toX(ax, p[0][0]))}" y1="${r1(toY(ax, p[0][1]))}" x2="${r1(toX(ax, p[1][0]))}" y2="${r1(toY(ax, p[1][1]))}" stroke="${c}" stroke-width="3" ${dash ? 'stroke-dasharray="8 6"' : ''}/>`; };
+const inkSide = (l, side, ax, c) => `<polygon points="${shadeOf(l, side, ax).map(p => r1(toX(ax, p[0])) + ',' + r1(toY(ax, p[1]))).join(' ')}" fill="${c}" fill-opacity=".2"/>`;
+const inkV = (h, k, a, ax, c) => { const end = s => { const f = x => k + a * Math.abs(x - h); let t = Math.abs((s < 0 ? ax[0] : ax[1]) - h); const lim = a > 0 ? (ax[4] - k) / a : (ax[3] - k) / a; t = Math.min(t, lim); return [h + s * t, f(h + t)]; }, P = p => r1(toX(ax, p[0])) + ' ' + r1(toY(ax, p[1])); return `<path d="M${P(end(-1))}L${P([h, k])}L${P(end(1))}" fill="none" stroke="${c}" stroke-width="3"/>`; };
+const inkDot = (p, ax, c, open, act) => `${act ? `<circle cx="${r1(toX(ax, p[0]))}" cy="${r1(toY(ax, p[1]))}" r="11" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 3"/>` : ''}<circle cx="${r1(toX(ax, p[0]))}" cy="${r1(toY(ax, p[1]))}" r="5.5" fill="${open ? '#fff' : c}" stroke="${c}" stroke-width="3"/>`;
+const inkSeg = (p, q, ax, c) => `<line x1="${r1(toX(ax, p[0]))}" y1="${r1(toY(ax, p[1]))}" x2="${r1(toX(ax, q[0]))}" y2="${r1(toY(ax, q[1]))}" stroke="${c}" stroke-width="3"/>`;
+// The right answer of one graph step, in ink
+function keyInk(d, ax, c) {
+  if (d.tool === 'line') return inkLine(lineOfKey(d.e), ax, c); if (d.tool === 'region') { const l = lineOfKey(d.e); return inkSide(l, 1, ax, c) + inkLine(l, ax, c, !l.solid); } if (d.tool === 'abs') { const v = absOfKey(d.e); return inkV(v.h, v.k, v.a, ax, c) + inkDot([v.h, v.k], ax, c); }
+  if (d.tool === 'piece') return inkSeg(d.pts[0], d.pts[1], ax, c) + d.pts.map(p => inkDot(p, ax, c, !p[2])).join(''); return (d.tool === 'spot' ? [d.like] : d.pts).map(p => inkDot(p, ax, c)).join('');
+}
+const lineX = (r, v) => 24 + (v - r[0]) / (r[1] - r[0]) * (GW - 48);
+function numlineSvg(r, ends, shade, act) { // ends: [value, unused, closed]
+  const X = v => r1(lineX(r, v)), e = ends.slice().sort((a, b) => a[0] - b[0]), c = INKS[0], every = r[1] - r[0] > 14 ? 2 : 1; let t = '', s = ''; for (let v = r[0]; v <= r[1]; v++) t += `<line x1="${X(v)}" y1="22" x2="${X(v)}" y2="34" stroke="#1a1426" stroke-width="1.5"/>` + ((v - r[0]) % every ? '' : `<text x="${X(v)}" y="52" text-anchor="middle">${n1(v)}</text>`);
+  const bar = (a, b) => `<line x1="${a}" y1="28" x2="${b}" y2="28" stroke="${c}" stroke-width="6"/>`; if (e.length) { if (shade.includes('left')) s += bar(6, X(e[0][0])) + `<path d="M1 28L12 20V36z" fill="${c}"/>`; if (shade.includes('right')) s += bar(X(e[e.length - 1][0]), GW - 6) + `<path d="M${GW - 1} 28L${GW - 12} 20V36z" fill="${c}"/>`; if (e.length > 1 && shade.includes('between')) s += bar(X(e[0][0]), X(e[1][0])); }
+  return `<svg class="plane line" viewBox="0 0 ${GW} 62" role="img" aria-label="number line from ${n1(r[0])} to ${n1(r[1])}"><rect width="${GW}" height="62" fill="#fff" rx="8"/><path d="M4 28H${GW - 4}" stroke="#1a1426" stroke-width="2"/><g font-size="11.5" fill="#1a1426">${t}</g>${s}${ends.map((p, i) => `${i === act ? `<circle cx="${X(p[0])}" cy="28" r="13" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 3"/>` : ''}<circle cx="${X(p[0])}" cy="28" r="7" fill="${p[2] ? c : '#fff'}" stroke="${c}" stroke-width="3"/>`).join('')}</svg>`;
+}
+// A finished picture of one or more graph steps
+function graphPic(list) {
+  const d = list[list.length - 1]; if (d.tool === 'numline') { const w = partsOfLine(d.e), ends = w.flatMap(p => [[p[0], 0, p[1]], [p[2], 0, p[3]]]).filter(v => isFinite(v[0])), shade = w.flatMap(p => p[0] === -Infinity ? ['left'] : p[2] === Infinity ? ['right'] : ['between']); return numlineSvg(d.r, ends, shade, -1); }
+  const ax = d.ax || PLANE; return planeSvg(ax, d.names, list.filter(g => g.tool !== 'numline').map((g, i) => keyInk(g, ax, INKS[i % 3])).join(''));
+}
+// The picture while a student works. s is { h: points, act, style, side, shade }
+function workPic(d, before, s) {
+  if (d.tool === 'numline') return numlineSvg(d.r, s.h, s.shade, s.act); const ax = d.ax || PLANE, c = INKS[before.length % 3], h = s.h, two = h.length > 1 && (h[0][0] !== h[1][0] || h[0][1] !== h[1][1]); let ink = before.map((g, i) => keyInk(g, ax, INKS[i % 3])).join('');
+  if (two && (d.tool === 'line' || d.tool === 'region')) { const l = through(h[0], h[1]), up = wantsUp(l) ? 1 : -1; if (s.side) ink += inkSide(l, s.side === 'up' ? up : -up, ax, c); ink += inkLine(l, ax, c, s.style === 'dashed'); }
+  if (two && d.tool === 'piece') ink += inkSeg(h[0], h[1], ax, c); if (two && d.tool === 'abs' && h[0][0] !== h[1][0] && h[0][1] !== h[1][1]) ink += inkV(h[0][0], h[0][1], (h[1][1] - h[0][1]) / Math.abs(h[1][0] - h[0][0]), ax, c);
+  return planeSvg(ax, d.names, ink + h.map((p, i) => inkDot(p, ax, c, d.tool === 'piece' && !p[2], i === s.act)).join(''));
+}
+const newGraph = () => ({ h: [], act: -1, style: '', side: '', shade: [] });
+// Puts a point at a place: picks up a point that is already there, adds one, or moves the nearest one when all are placed
+function placePoint(d, s, p) {
+  const max = needPts(d), same = s.h.findIndex(q => q[0] === p[0] && q[1] === p[1]); if (same >= 0) { s.act = same; return; }
+  if (s.h.length < (d.tool === 'numline' ? 1 : max)) { s.h.push([p[0], p[1], 0]); s.act = s.h.length - 1; return; }
+  const far = q => Math.hypot(q[0] - p[0], q[1] - p[1]); s.act = s.h.reduce((b, q, i) => far(q) < far(s.h[b]) ? i : b, 0); s.h[s.act] = [p[0], p[1], s.h[s.act][2]];
+}
+
+/* ===== Game kit: question import. Turns a file or pasted rows into problems a game can ask. =====
+   Reads: MathEngine game exports, Regents-style question files, spreadsheets (CSV or pasted cells), a plain JSON list, and this game's own files.
+   Every problem is stored in one small shape:
+     n skill name   ask directions   q question   c choices + a right choice (0 = first)   or   key typed answer   h hint   w worked steps
+   A question with several parts has p instead: a list of steps, each { k kind, l label, ask, ... }
+     k 'c' choices c + a right one, t what to say for each wrong one, keep order, line, why       k 's' tick all: c + a list of right ones
+     k 't' typed: key + more (see mark in typed.js)                                                 k 'b' table: x, y values, heads
+     k 'g' graph: g is the step for graph.js */
+const OKTAGS = new Set('i b em strong u span sup sub br p div table thead tbody tr th td svg g line path circle ellipse rect text tspan polygon polyline defs marker title img ul ol li'.split(' '));
+const OKATTR = new Set('transform class viewbox width height x y x1 y1 x2 y2 cx cy r rx ry dx dy d points fill stroke stroke-width stroke-dasharray fill-opacity stroke-opacity opacity text-anchor dominant-baseline font-size font-style font-family font-weight role aria-label stroke-linejoin stroke-linecap colspan rowspan preserveaspectratio markerwidth markerheight refx refy orient'.split(' '));
+// Rebuilds HTML from a short list of safe tags and attributes. Anything else is kept as plain text or dropped.
+function cleanHtml(html) {
+  const doc = new DOMParser().parseFromString('<body>' + String(html ?? ''), 'text/html'), safe = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  const walk = n => {
+    if (n.nodeType === 3) return safe(n.data); if (n.nodeType !== 1) return ''; const tag = n.tagName.toLowerCase(), inside = [...n.childNodes].map(walk).join('');
+    if (['script', 'style', 'iframe', 'object', 'template', 'noscript', 'foreignobject'].includes(tag)) return ''; if (!OKTAGS.has(tag)) return inside;
+    if (tag === 'img') { const src = n.getAttribute('src') || ''; return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]+$/.test(src) ? `<img src="${src}" alt="${safe(n.getAttribute('alt') || '')}">` : ''; }
+    const at = [...n.attributes].filter(a => OKATTR.has(a.name.toLowerCase()) && a.value.length < 9000 && !/url|script|expression|[<>"]/i.test(a.value)).map(a => ` ${a.name}="${safe(a.value)}"`).join(''); return tag === 'br' ? '<br>' : `<${tag}${at}>${inside}</${tag}>`;
+  }; return [...doc.body.childNodes].map(walk).join('').trim();
+}
+const plain = html => { const d = new DOMParser().parseFromString('<body>' + html, 'text/html'); return d.body.textContent.replace(/\s+/g, ' ').trim(); };
+const textToHtml = s => String(s ?? '').trim().replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';').replace(/\^\{?\(?(-?\w+)\)?\}?/g, '<sup>$1</sup>').replace(/(^|[\s(=])-(?=[\d\w(])/g, '$1−').replace(/ - /g, ' − ').replace(/\n/g, '<br>');
+
+// Builds one stored problem, or says in plain words why it can't be used
+function toItem({ name, ask, q, choices, right, key, steps = [], hint }) {
+  name = String(name || 'Solve').trim().slice(0, 60); q = String(q || '').trim(); if (!q) return { why: 'The question is blank.' }; steps = steps.filter(Boolean);
+  const item = { n: name, ask: ask || '', q };
+  if (choices && choices.length > 1) {
+    if (!(right >= 0 && right < choices.length)) return { why: 'The right answer is not marked.', q }; if (new Set(choices).size < choices.length) return { why: 'Two of the choices are the same.', q };
+    Object.assign(item, { c: choices, a: right }); if (choices.some(c => /\b(all|none|both|neither|either) of\b|^(both|neither)\b|^\(?[A-D1-4]\)? (and|or) /i.test(plain(c)))) item.keep = 1; key = plain(choices[right]);
+  } else { if (!key) return { why: 'There is no answer to check against.', q }; if (!gradable(key)) return { why: 'The answer is an explanation, a graph or has several parts, so the game can\u2019t mark it. Make it multiple choice to use it.', q }; item.key = String(key); }
+  const first = hint || (steps.length > 1 ? steps[0] : ''); if (first && (hint || !key || !plain(first).includes(key))) item.h = first; if (steps.length) item.w = steps.join('<br>'); return { item };
+}
+
+// Checks one part and makes it small and safe. Throws if anything is missing.
+const okText = v => { if (typeof v !== 'string' || !v.trim() || v.length > 200) throw Error('part'); return v; };
+function readPart(d) {
+  const c = cleanHtml, o = { l: plain(String(d.label || 'Step')).slice(0, 16), ask: c(d.ask) }, list = (d.choices || []).map(c), at = i => { if (!(i >= 0 && i < list.length)) throw Error('part'); return +i; };
+  if (['choice', 'reason', 'line', 'select'].includes(d.kind)) {
+    if (list.length < 2 || new Set(list).size < list.length || list.some(v => !v)) throw Error('part'); if (d.kind === 'select') return { k: 's', ...o, c: list, a: [...new Set(d.correct.map(at))] };
+    return { k: 'c', ...o, c: list, a: at(d.correct), ...(d.notes?.some(Boolean) ? { t: list.map((_, i) => c(d.notes[i])) } : {}), ...(d.keep ? { keep: 1 } : {}), ...(d.kind === 'line' ? { line: 1 } : {}), ...(d.kind === 'reason' ? { why: 1 } : {}) };
+  }
+  if (d.kind === 'typed') { const more = {}; if (d.accept) more.accept = d.accept.map(okText); if (d.fits) { more.fits = d.fits.map(okText); if (fitsAll(readAnswer(d.key)[0], more.fits) !== !d.not) throw Error('part'); } for (const f of ['set', 'not', 'words']) if (d[f]) more[f] = 1; if (['ps', 'same'].includes(d.form)) more.form = d.form; if (![d.key, ...(more.accept || [])].every(k => gradable(okText(k)))) throw Error('part'); return { k: 't', ...o, key: d.key.replace(/(^|[^\d.\/^A-Za-z])1(?=[a-z](?![a-z]))/g, '$1'), ...(Object.keys(more).length ? { more } : {}) }; }
+  if (d.kind === 'graph') return { k: 'g', ...o, g: readGraph(d) };
+  if (d.kind === 'table') { if (d.xs.length !== d.ys.length || !d.xs.length || !d.ys.every(y => gradable(okText(y)))) throw Error('part'); return { k: 'b', ...o, x: d.xs.map(v => plain(String(v))), y: d.ys, heads: [plain(d.xl || 'x'), plain(d.yl || 'y')] }; }
+  throw Error('part');
+}
+// The same parts, read back from this game's own files
+const partOut = p => ({ kind: p.k === 's' ? 'select' : p.k === 't' ? 'typed' : p.k === 'b' ? 'table' : p.k === 'g' ? 'graph' : p.line ? 'line' : p.why ? 'reason' : 'choice', label: p.l, ask: p.ask, choices: p.c, correct: p.a, notes: p.t, keep: p.keep, key: p.key, ...p.more, ...p.g, xs: p.x, ys: p.y, xl: p.heads?.[0], yl: p.heads?.[1] });
+
+/* ----- MathEngine: the file made by its Game export button ----- */
+function fromMathEngine(d) {
+  const list = d.questions.map(q => {
+    const c = cleanHtml, dir = /^Answer all|^Record your/i.test(q.directions || '') ? '' : c(q.directions), prompt = c(q.promptHtml), stem = c(q.stemHtml), choice = q.format === 'choice';
+    if (!choice && Array.isArray(q.parts) && q.parts.length && q.parts.length < 9) try { const p = q.parts.map(readPart), top = c(q.partPromptHtml) || (p[0].ask || /\?/.test(plain(stem)) ? '' : dir), w = (q.stepsHtml || []).map(c).filter(Boolean); return { item: { n: String(q.name || q.skill).slice(0, 60), ask: top, q: c(q.partStemHtml) || stem, p, ...(w.length ? { w: w.join('<br>') } : {}) } }; } catch (e) { /* fall through and try it as one answer */ }
+    if (!choice && /<svg/.test(q.responseHtml || '')) return { why: 'Students draw a graph for this one. Export it again from MathEngine 6.8 to use it.', q: prompt + ' ' + stem };
+    if (!choice && /<table/.test(q.responseHtml || '')) return { why: 'Students fill in a table for this one. Export it again from MathEngine 6.8 to use it.', q: prompt + ' ' + stem };
+    return toItem({ name: q.name || q.skill, ask: stem ? prompt || dir : dir, q: stem || prompt, choices: choice ? q.choicesHtml.map(c) : null, right: q.correctIndex, key: q.answerText, steps: (q.stepsHtml || []).map(c) });
+  }); return { from: 'MathEngine', title: d.title, list: [...list, ...(d.skipped || []).map(s => ({ why: s.reason || 'MathEngine left this one out.' }))] };
+}
+
+/* ----- Regents-style questions: text blocks with their own math marks ----- */
+function regentsMath(s) {
+  let i = 0; const group = () => { if (s[i] !== '{') return cell(); i++; let o = ''; while (i < s.length && s[i] !== '}') o += cell(); i++; return o; };
+  const cell = () => {
+    if (s.startsWith('\\frac', i)) { i += 5; const a = group(), b = group(); return `<span class="fr"><span class="fn">${a}</span><span class="fd">${b}</span></span>`; } if (s.startsWith('\\sqrt', i)) { i += 5; return `<span class="rad">√<span class="radi">${group()}</span></span>`; }
+    if (s[i] === '^') { i++; return `<sup>${group()}</sup>`; } if (s[i] === '_') { i++; return `<sub>${group()}</sub>`; } const w = s.slice(i).match(/^[A-Za-z]+/); if (w) { i += w[0].length; return w[0].length < 3 && !/^(or|if|is|in|to)$/.test(w[0]) ? `<i>${w[0]}</i>` : w[0]; } return s[i++].replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';').replace('-', '−');
+  }; let o = ''; while (i < s.length) o += cell(); return `<span class="m">${o}</span>`;
+}
+const regentsText = s => String(s ?? '').split(/(⟪[^⟫]*⟫)/).map(p => p[0] === '⟪' ? regentsMath(p.slice(1, -1)) : p.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';').replace(/‹([^›]*)›/g, '<i>$1</i>').replace(/\n/g, '<br>')).join('');
+const regentsPlain = s => String(s ?? '').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\^\{([^{}]*)\}/g, '^($1)').replace(/[⟪⟫‹›]/g, '');
+function regentsBlock(b) {
+  if (typeof b === 'string') return regentsText(b); if (b.t !== undefined) return `<p>${regentsText(b.t)}</p>`; if (b.svg) return cleanHtml(b.svg); if (typeof b.img === 'string') return cleanHtml(`<img src="${b.img}" alt="">`);
+  if (b.tbl) return `<table class="xyt"><tbody>${b.head ? `<tr>${b.head.map(c => `<th>${regentsText(c)}</th>`).join('')}</tr>` : ''}${b.tbl.map(r => `<tr>${[].concat(r).map(c => `<td>${regentsText(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; return b.work !== undefined ? '' : null;
+}
+const regentsLike = o => o && typeof o === 'object' && !Array.isArray(o) && (Array.isArray(o.blocks) || Array.isArray(o.stem) || typeof o.stem === 'string') && (Array.isArray(o.choices) || o.answer !== undefined || o.key !== undefined);
+function findRegents(o, out = [], deep = 0) { if (!o || typeof o !== 'object' || deep > 8) return out; if (regentsLike(o)) out.push(o); else for (const v of Object.values(o)) findRegents(v, out, deep + 1); return out; }
+function fromRegents(d, found) {
+  return { from: 'Regents question file', title: d.state?.title || d.title, list: found.map(q => {
+    const parts = [].concat(q.blocks || q.stem).map(regentsBlock), html = parts.filter(Boolean).join(' '); if (parts.includes(null) || q.choicesInFig || q.answerFig) return { why: 'It uses a picture that is stored in the Regents app, not in this file.', q: html };
+    const ch = Array.isArray(q.choices) && q.choices.length > 1 ? q.choices.map(c => typeof c === 'object' ? regentsBlock(c) : regentsText(c)) : null; if (ch && ch.some(c => !c)) return { why: 'Its choices are pictures that are not in this file.', q: html };
+    return toItem({ name: q.topic || q.skill || 'Regents question', q: html, choices: ch, right: ch ? q.key - 1 : -1, key: regentsPlain(q.answer), steps: (q.steps || []).map(s => typeof s === 'object' ? regentsBlock(s) : regentsText(s)) });
+  }) };
+}
+
+/* ----- spreadsheets: a heading row, or just question, right answer, wrong answers ----- */
+function rowsOf(text) {
+  const tab = text.split('\n')[0].includes('\t'), sep = tab ? '\t' : ',', rows = [[]]; let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i]; if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; } else if (c === '"' && !cell) quoted = true; else if (c === sep) { rows[rows.length - 1].push(cell); cell = ''; } else if (c === '\n') { rows[rows.length - 1].push(cell); cell = ''; rows.push([]); } else if (c !== '\r') cell += c; }
+  rows[rows.length - 1].push(cell); return rows.map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
+}
+function fromRows(text) {
+  const rows = rowsOf(text); if (!rows.length || rows[0].length < 2) return null; const h = rows[0].map(c => c.toLowerCase()), col = re => h.findIndex(c => re.test(c)), headed = col(/^(question|prompt|problem)/) >= 0 && col(/answer|key/) >= 0;
+  const at = headed ? { q: col(/^(question|prompt|problem)/), key: h.findIndex(c => /^(correct|right|answer|key)/.test(c)), hint: col(/hint/), sol: col(/solution|explanation|steps|worked/), skill: col(/skill|topic|standard/), wrong: h.map((c, i) => /wrong|incorrect|distractor/.test(c) ? i : -1).filter(i => i >= 0), ch: h.map((c, i) => /^(choice|option)|^\(?[a-f]\)?$/.test(c) ? i : -1).filter(i => i >= 0) } : { q: 0, key: 1, hint: -1, sol: -1, skill: -1, ch: [], wrong: rows[0].map((_, i) => i).slice(2) };
+  return { from: 'Spreadsheet', list: rows.slice(headed ? 1 : 0).map(r => plainItem({ question: r[at.q], answer: r[at.key], choices: at.ch.map(i => r[i]).filter(Boolean), wrong: at.wrong.map(i => r[i]).filter(Boolean), hint: r[at.hint], solution: r[at.sol], skill: r[at.skill] })) };
+}
+// One plain-text question: {question, answer, choices or wrong, hint, solution, skill}
+function plainItem(o) {
+  const t = textToHtml, ans = String(o.answer ?? o.correct ?? '').trim(); let ch = (o.choices || []).map(String), right = -1; if (!ch.length && o.wrong?.length) { ch = [ans, ...o.wrong.map(String)]; right = 0; }
+  if (ch.length && right < 0) { right = ch.findIndex(c => c.trim() === ans); if (right < 0 && /^\(?[a-f]\)?$/i.test(ans)) right = ans.replace(/[()]/g, '').toLowerCase().charCodeAt(0) - 97; if (right < 0 && /^[1-6]$/.test(ans)) right = +ans - 1; }
+  const sol = o.solution ?? o.steps; return toItem({ name: o.skill || o.topic || 'Solve', ask: t(o.directions), q: t(o.question ?? o.prompt), choices: ch.length ? ch.map(t) : null, right, key: ans, hint: o.hint ? t(o.hint) : '', steps: (Array.isArray(sol) ? sol : String(sol || '').split('\n')).map(t) });
+}
+
+/* ----- the game's own files: a saved library or a student file ----- */
+const packSets = sets => { const b = new TextEncoder().encode(JSON.stringify(sets)); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
+const unpackSets = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))));
+const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), setId = s => hashText(JSON.stringify(s.items) + (s.mix ? 1 : 0), 20) || 1;
+// What Game Studio puts in a game: one bank of questions, and sets that list places in the bank
+const studioSets = a => a.sets.map((s, i) => { const o = { id: 0, code: normCode(s.code) || 'SET' + (i + 1), title: String(s.title || a.title || 'Question set').slice(0, 60), mix: !!a.settings?.mix, same: !!a.settings?.same, items: s.questions.map(n => a.bank[n]) }; o.id = setId(o); return o; });
+function fromGame(d) {
+  const c = cleanHtml, sets = (typeof d.sets === 'string' ? unpackSets(d.sets) : d.sets).map(s => ({ id: +s.id, code: normCode(s.code), title: String(s.title).slice(0, 60), mix: !!s.mix, same: !!s.same, items: s.items.map(p => ({ n: String(p.n).slice(0, 60), ask: c(p.ask), q: c(p.q), ...(p.p ? { p: p.p.map(v => readPart(partOut(v))) } : p.c ? { c: p.c.map(c), a: +p.a } : { key: String(p.key) }), ...(p.h ? { h: c(p.h) } : {}), ...(p.w ? { w: c(p.w) } : {}), ...(p.keep ? { keep: 1 } : {}) })) })); return { sets };
+}
+
+// Reads anything. Returns { title, from, list } or { sets } or { error }
+function readQuestions(text) {
+  text = String(text).replace(/^\ufeff/, '').trim(); if (!text) return { error: 'There is nothing in it.' };
+  if (text[0] === '<') { const f = text.match(/<script id="mathengine-config" type="application\/json">([\s\S]*?)<\/script>/); if (f) try { const a = JSON.parse(f[1]).assignment; if (a) return fromGame({ sets: studioSets(a) }); } catch (e) { } const m = text.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/); try { const d = JSON.parse(m[1]); if (d.sets) return fromGame(d); } catch (e) { } return { error: 'This web page has no Seals of the Deep question sets in it.' }; }
+  if ('{['.includes(text[0])) {
+    let d; try { d = JSON.parse(text); } catch (e) { return { error: 'This file is damaged or not finished, so it can\u2019t be read.' }; }
+    try {
+      if (d.game === 'seals-of-the-deep' && d.sets) return fromGame(d); if (d.schema === 'mathengine.play.v1') return fromMathEngine(d);
+      if (/^mathengine/.test(d.schema || '')) return { error: 'This is a MathEngine worksheet save. In MathEngine, use Game export instead.' };
+      const found = findRegents(d); if (found.length) return fromRegents(d, found); if (d.app === 'regents-bank') return { error: 'This Regents file lists question numbers only. The questions themselves are not in it, so there is nothing to import.' };
+      const list = Array.isArray(d) ? d : d.questions; if (Array.isArray(list) && list.length && list.every(q => q && (q.question || q.prompt))) return { from: 'Question list', title: d.title, list: list.map(plainItem) };
+    } catch (e) { return { error: 'This file looks right but some questions could not be read: ' + e.message }; } return { error: 'I don\u2019t know this kind of file. Use a MathEngine game export, a Regents file with its questions inside, or a spreadsheet.' };
+  }
+  return fromRows(text) || { error: 'I can\u2019t find rows of questions. Each line needs a question, then the answer.' };
+}
+
+/* ----- for teachers: one stored question with its answer marked (needs graph.js) ----- */
+const itemHtml = p => `<p><small>${esc(p.n)}</small></p>${p.ask ? `<p>${p.ask}</p>` : ''}<div>${p.q}</div>${p.c ? `<div class="row">${p.c.map((c, i) => `<span class="${i === p.a ? 'ans' : ''}">${i === p.a ? '✓ ' : ''}${c}</span>`).join('')}</div>` : p.p ? p.p.map((d, i) => `<div class="pt"><b>${i + 1}.</b> ${d.ask || d.l} ${d.g ? `<div class="key">${graphPic([d.g])}</div>` : d.c ? d.c.map((c, j) => [].concat(d.a).includes(j) ? `<span class="ans">✓ ${c}</span>` : `<span>${c}</span>`).join(' ') : `<span class="ans">${esc(d.k === 'b' ? d.y.join(', ') : d.key)}</span>${d.more?.fits ? ' <small>or any other that works</small>' : ''}`}</div>`).join('') : `<div>Typed answer: <span class="ans">${esc(p.key)}</span></div>`}`;
+
+/* ===== The game standard, version 1. See STANDARD.md. =====
+   A game page holds one <script id="mathengine-config" type="application/json">. It says what the game can do.
+   Game Studio reads the page as text, fills in "assignment", and saves the result. Nothing in the page runs while it is read. */
+const STANDARD = 1, CONFIG = /(<script id="mathengine-config" type="application\/json">)([\s\S]*?)(<\/script>)/, KINDS = { choice: 'multiple choice', select: 'tick all that apply', typed: 'typed answers', table: 'tables', graph: 'graphing', multipart: 'several parts' };
+// Checks every detail the studio will use, and lists what is wrong in plain words
+function checkGame(c) {
+  const out = [], text = (v, n = 200) => typeof v === 'string' && v.trim() !== '' && v.length <= n, g = c.game && typeof c.game === 'object' ? c.game : {};
+  if (!/^[a-z0-9-]{2,40}$/.test(typeof g.id === 'string' ? g.id : '')) out.push('Its id is missing or has more than small letters, numbers and dashes.'); if (!text(g.name, 60)) out.push('Its name is missing.'); if (!/^\d+(\.\d+){0,3}$/.test(typeof g.version === 'string' ? g.version : '')) out.push('Its version must be a number in quotes, such as "1.0".'); if (g.about !== undefined && typeof g.about !== 'string') out.push('Its description is not text.');
+  if (!Array.isArray(c.supports) || !c.supports.length) out.push('It does not say which kinds of answers it takes.'); else { const odd = c.supports.filter(k => !Object.hasOwn(KINDS, k)); if (odd.length) out.push(`It lists a kind of answer MathEngine does not know: ${odd.map(String).join(', ').slice(0, 80)}.`); if (!c.supports.some(k => ['choice', 'typed'].includes(k))) out.push('It must take multiple choice or typed answers.'); }
+  if (c.questions !== undefined) { const q = c.questions || {}, num = v => v === undefined || Number.isInteger(v) && v >= 1 && v <= 500; if (typeof c.questions !== 'object' || !c.questions || !num(q.min) || !num(q.max)) out.push('Its smallest and largest number of questions must be whole numbers from 1 to 500.'); else if ((q.min ?? 1) > (q.max ?? 150)) out.push(`Its smallest number of questions (${q.min ?? 1}) is more than its largest (${q.max ?? 150}).`); }
+  if (c.versions !== undefined && !(Array.isArray(c.versions) && c.versions.length === 3 && ['random', 'order', 'code'].every(k => c.versions.includes(k)))) out.push('Its list of ways to give out versions must be random, order and code.'); if (c.report !== undefined && typeof c.report !== 'boolean') out.push('Its class report entry must be true or false.');
+  if (c.settings !== undefined && !Array.isArray(c.settings)) out.push('Its settings are not a list.'); else { const ids = new Set(); (c.settings || []).forEach((s, i) => {
+    const w = s && text(s.name) ? `The setting “${s.name.slice(0, 60)}”` : `Setting ${i + 1}`; if (!s || typeof s !== 'object') return out.push(`${w} is empty.`); if (!text(s.name)) out.push(`${w} has no name.`); if (!/^[a-zA-Z][\w-]{0,30}$/.test(typeof s.id === 'string' ? s.id : '')) out.push(`${w} has no id, or an id with odd characters.`); else if (ids.has(s.id)) out.push(`${w} uses the same id as another setting: ${s.id}.`); else ids.add(s.id);
+    if (s.type === 'switch') { if (s.default !== undefined && typeof s.default !== 'boolean') out.push(`${w} must start as true or false.`); } else if (s.type === 'choice') { const ok = Array.isArray(s.options) && s.options.length && s.options.every(o => Array.isArray(o) && o.length === 2 && text(o[0], 60) && text(o[1])); if (!ok) out.push(`${w} has no choices, or choices that are not complete.`); else { if (new Set(s.options.map(o => o[0])).size < s.options.length) out.push(`${w} has the same choice twice.`); if (s.default !== undefined && !s.options.some(o => o[0] === s.default)) out.push(`${w} starts on a choice it does not have.`); } } else out.push(`${w} must be a switch or a choice.`);
+  }); }
+  return out;
+}
+const versionNo = v => String(v || 0).split('.').map(Number), newer = (a, b) => { const x = versionNo(a), y = versionNo(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+// { error, list } when the game can't be used. A sound game with a damaged assignment comes back with "damage" in place of "done".
+function readGame(text) {
+  const m = String(text).match(CONFIG); if (!m) return { error: 'This file is not a game that Game Studio can fill. Choose the game’s own web page, such as Seals of the Deep 1.9 or newer.' };
+  let c; try { c = JSON.parse(m[2]); } catch (e) { return { error: 'This game file is damaged. Download it again.' }; } if (!c || typeof c !== 'object' || Array.isArray(c)) return { error: 'This game file is damaged. Download it again.' };
+  if (!(c.standard >= 1)) return { error: 'This game file does not say which game standard it follows.' }; if (c.standard > STANDARD) return { error: 'This game was made for a newer Game Studio.' };
+  const list = checkGame(c); if (list.length) return { error: 'This game can’t be used until its maker fixes this:', list };
+  const has = c.assignment !== null && c.assignment !== undefined, damage = has ? gameStudio.check(c.assignment) : [], config = { ...c, settings: c.settings || [], questions: { min: c.questions?.min ?? 1, max: c.questions?.max ?? 150 }, assignment: null };
+  return { config, done: has && !damage.length ? c.assignment : null, ...(damage.length ? { damage } : {}), html: has ? putConfig(text, config) : text };
+}
+// JSON inside a page must never look like the end of the script
+const pageJson = o => JSON.stringify(o).replace(/<\//g, '<\\/').replace(/<(?=!--|script)/gi, '\\u003c');
+const putConfig = (html, c, name) => { const out = html.replace(CONFIG, (_, a, b, z) => a + pageJson(c) + z); return name ? out.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(name)}</title>`) : out; };
+// Which kinds of answer a stored question needs
+const kindsOf = it => it.p ? [...new Set([...it.p.map(d => ({ c: 'choice', s: 'select', t: 'typed', b: 'table', g: 'graph' })[d.k]), ...(it.p.length > 1 ? ['multipart'] : [])])] : [it.c ? 'choice' : 'typed'];
+const fits = (it, config) => !config || kindsOf(it).every(k => config.supports.includes(k));
+
+// A game that is tried out or asked to read codes can't reach the internet. The rule goes ahead of anything else in the page.
+const WALL = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'">`;
+const walled = html => '<!DOCTYPE html>' + WALL + String(html).replace(/^\s*<!doctype[^>]*>/i, '');
+
+/* ===== Makes questions with MathEngine's generators and stores them the way games read them ===== */
+const ENGINE = host.engine, SKILLS = ENGINE.types.filter(t => !['figure40', 'teacher_item'].includes(t.id));
+// One generated problem as a stored question. how: 'mc' or 'open'
+function storeProblem(T, p, how) {
+  const mc = how === 'mc', order = mc ? ENGINE.rng(p.seed ^ 77).shuffle(p.choices.slice()) : [], prompt = !mc && p.openPrompt ? p.openPrompt.trim() : p.prompt, answer = mc ? p.answer : p.openAnswer || p.longAnswer || p.answer;
+  const parts = mc ? null : PARTS67.partsFor(T.id, p, answer);
+  const q = { name: T.name, directions: T.directions || '', promptHtml: prompt, stemHtml: p.stem, responseHtml: mc ? '' : p.response || '', format: mc ? 'choice' : 'written', choicesHtml: order, correctIndex: order.indexOf(p.answer), answerText: typed46(answer), stepsHtml: p.steps || [],
+    ...(parts ? { partStemHtml: parts.stem ?? p.stem, partPromptHtml: parts.prompt ?? (T.id.startsWith('seq_') || !parts.parts[0].ask ? prompt : ''), parts: parts.parts } : {}) };
+  return fromMathEngine({ questions: [q] }).list[0];
+}
+const sameAs = it => [it.q, ...(it.c || []).slice().sort(), it.ask, it.p ? JSON.stringify(it.p.map(d => [d.c, d.key, d.y, d.g])) : ''].join('|');
+// A new question for a row of the plan, different from everything in "seen". Returns { seed, item } or { why }
+function makeQuestion(row, config, seen) {
+  const T = ENGINE.byId[row.type]; let why = 'No new question came up. Ask for fewer, or change the options.', bad = 0;
+  for (let i = 0; i < 60; i++) {
+    let p; const seed = ENGINE.randomSeed(); try { p = ENGINE.make(row.type, row.opts, seed); } catch (e) { why = e.message; if (++bad > 3) break; continue; }
+    const four = p.choices.length === 4, ways = (row.how === 'mc' || p.mcOnly) && four ? ['mc'] : four ? ['open', 'mc'] : ['open'];
+    for (const how of ways) { const r = storeProblem(T, p, how); if (!r.item) { why = r.why; continue; } if (!fits(r.item, config)) { why = 'This game can’t ask it.'; continue; } const id = sameAs(r.item); if (seen.has(id)) { why = 'No new question came up. Ask for fewer, or change the options.'; break; } seen.add(id); r.item.s = T.id; if (row.opts.level) r.item.d = +row.opts.level; return { seed, item: r.item }; }
+  }
+  return { why };
+}
+
+/* ===== MathEngine worksheets: the same questions, turned into rows of the plan ===== */
+const openSheet = () => { const d = host.sheet(); return d?.schema === 'mathengine-2' && d.state?.sections?.some(s => s?.items?.length) ? d : null; };
+// forms: which of the worksheet's versions to read. Each row gets one list of questions for each of them.
+function fromWorksheet(d, config, forms) {
+  const s = d.state, open = 'ABCDE'.includes(s.version) && s.version ? s.version : 'A', F = forms || [open], rows = [], lost = new Map(), stems = F.map(() => new Set()), used = F.map(() => new Set()), frozen = d.frozen || {}; let no = 0;
+  const get = (it, seed) => { const f = frozen[`${it.typeId}|${JSON.stringify(it.opts)}|${seed >>> 0}`] || frozen[`${it.typeId}|${JSON.stringify(ENGINE.withDefaults(ENGINE.byId[it.typeId], it.opts || {}))}|${seed >>> 0}`]; if (f && typeof f.stem === 'string' && Array.isArray(f.choices) && f.choices[0] === f.answer) return { ...f, typeId: it.typeId, seed }; return ENGINE.make(it.typeId, it.opts, seed); };
+  for (const sec of s.sections || []) for (const it of sec?.items || []) {
+    const T = ENGINE.byId[it.typeId], n = ++no, skip = (why, v) => { const l = lost.get(n) || { n, name: T ? T.name : 'Unknown skill', why, in: [] }; l.in.push(v); lost.set(n, l); }; if (!T) { F.forEach(v => skip('This version of MathEngine does not have the skill.', v)); continue; } let row = null;
+    F.forEach((v, k) => {
+      try {
+        // the same rule MathEngine uses to find the question on versions B to E
+        let p, seed = it.seed; if (v === 'A') p = get(it, seed); else if (it.vseeds?.[v] != null) p = get(it, seed = it.vseeds[v]); else for (let t = 0; t < 8; t++) { p = get(it, seed = ENGINE.hashSeed(it.seed, v, t)); if (!stems[k].has(p.stem)) break; } stems[k].add(p.stem);
+        const four = p.choices.length === 4, mc = (it.format === 'mc' || p.mcOnly) && four, TT = { ...T, directions: sec.directions ?? T.directions }; let r; for (const how of mc ? ['mc'] : four ? ['open', 'mc'] : ['open']) { r = storeProblem(TT, p, how); if (r.item && !fits(r.item, config)) r = { why: 'This game can’t ask it.' }; if (r.item) break; }
+        if (!r.item) return skip(r.why, v); if (used[k].has(sameAs(r.item))) return skip('It is in the worksheet twice.', v); used[k].add(sameAs(r.item)); r.item.s = T.id; const own = T.id === 'teacher_item' || T.id === 'figure40', opts = own ? {} : ENGINE.withDefaults(T, it.opts || {}); if (opts.level) r.item.d = +opts.level;
+        if (!row) { const id = [T.id, JSON.stringify(opts), mc, sec.id].join(); row = rows[rows.length - 1]; if (row?.id !== id) rows.push(row = { id, type: own ? null : T.id, name: String(sec.typeId === T.id && sec.title || T.name).slice(0, 80), opts, how: mc ? 'mc' : 'open', lists: F.map(() => []) }); }
+        row.lists[k].push({ seed, item: r.item });
+      } catch (e) { skip('It could not be made again.', v); }
+    });
+  }
+  rows.forEach(r => delete r.id); return { title: String(s.title || ''), form: F.join(', '), rows, left: [...lost.values()].map(l => ({ ...l, in: l.in.length === F.length ? '' : l.in.join(', ') })) };
+}
+
+/* ===== Game Studio: pick a game, pick questions, choose settings, save the student file ===== */
+const root = host.root, $ = s => root.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';'), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const SHELVES = ENGINE.units.filter(u => SKILLS.some(t => t.unit === u.id)).sort((a, b) => (a.n || 99) - (b.n || 99)).map(u => [u.id, u.n ? `Unit ${u.n}: ${u.name}` : u.name]);
+const blank = () => ({ game: '', title: '', rows: [], settings: {}, n: 1, mode: 'random', codes: ['OAK', 'ELM', 'FIR', 'ASH', 'YEW'] });
+let W = blank(), GAMES = {}, page = 'game', unit = SHELVES[0][0], find = '', openRow = null, note = null, ask = null, kept = true, ver = 0; // ver: the version on the screen
+const keep = () => { kept = host.keepWork(W); }, game = () => GAMES[W.game], config = () => game()?.config, L = 'ABCDE', vs = () => Array.from({ length: W.n }, (_, i) => i), all = (v = ver) => W.rows.flatMap(r => r.lists[v] || []), every = () => vs().flatMap(all), canMany = () => !config() || Array.isArray(config().versions), codeOf = i => normCode(W.codes[i]), bad = () => every().filter(q => !fits(q.item, config())).length;
+const values = () => Object.fromEntries((config()?.settings || []).map(s => { const v = W.settings[W.game]?.[s.id]; return [s.id, s.type === 'switch' ? typeof v === 'boolean' ? v : !!s.default : s.options.some(o => o[0] === v) ? v : s.default ?? s.options[0][0]]; }));
+const say = (text, good, list) => { note = { text, good, list }; };
+
+/* ----- the finished page ----- */
+function assignment() {
+  const bank = [], at = new Map(), put = q => { const k = JSON.stringify(q.item); if (!at.has(k)) { at.set(k, bank.length); bank.push(q.item); } return at.get(k); }, name = W.title.trim() || 'Practice', many = W.n > 1; // a question used in several versions is stored once
+  const plan = W.rows.map(r => { const [a, ...more] = vs().map(v => ({ questions: (r.lists[v] || []).map(put), seeds: (r.lists[v] || []).map(q => q.seed || 0) })); return { type: r.type, name: r.name, opts: r.opts, how: r.how, ...(r.from ? { from: r.from } : {}), ...a, ...(many ? { more } : {}) }; });
+  return { title: name, made: new Date().toISOString().slice(0, 10), app: host.version, generator: ENGINE.ENGINE_VERSION, standard: STANDARD, bank, ...(many ? { versions: W.mode } : {}), sets: vs().map(v => ({ title: many ? `${name.slice(0, 48)} (Version ${L[v]})` : name, code: many && W.mode === 'code' ? codeOf(v) : L[v], questions: all(v).map(put) })), settings: values(), plan };
+}
+const setup = () => ({ schema: 'mathengine-game-1', game: W.game, name: config()?.game.name || '', assignment: assignment() });
+const finished = () => putConfig(game().html, { ...config(), assignment: assignment() }, `${W.title.trim() || 'Practice'}: ${config().game.name}`), sizeKB = () => Math.round((new Blob([game().html]).size + new Blob([pageJson(assignment())]).size) / 1024);
+function problem() {
+  if (!game()) return ['game', 'Import a game first.']; const { min, max } = config().questions, name = config().game.name, on = v => W.n > 1 ? ` in version ${L[v]}` : ''; if (!every().length) return ['questions', 'Add some questions first.'];
+  if (W.n > 1 && !canMany()) return ['questions', `This copy of ${name} can only hold one version. Import a newer copy of the game, or choose 1 version.`];
+  for (const v of vs()) { const n = all(v).length; if (n < min) return ['questions', `${name} needs at least ${min} questions. You have ${n}${on(v)}.`]; if (n > max) return ['questions', `${name} takes up to ${max} questions. You have ${n}${on(v)}.`]; }
+  if (W.n > 1) { const keys = vs().map(v => all(v).map(q => sameAs(q.item)).join()), twin = keys.findIndex((k, i) => keys.indexOf(k) < i); if (twin > 0) return ['questions', `Versions ${L[keys.indexOf(keys[twin])]} and ${L[twin]} have the same questions. Add a skill so they differ, or use fewer versions.`]; }
+  if (W.n > 1 && W.mode === 'code') { const c = vs().map(codeOf); if (c.some(x => !x)) return ['settings', 'Give every version a code.']; if (new Set(c).size < c.length) return ['settings', 'Two versions have the same code. Each one needs its own.']; }
+  return bad() ? ['questions', `${plural(bad(), 'question')} can’t be asked in ${config().game.name}. Replace or remove ${bad() === 1 ? 'it' : 'them'}.`] : null;
+}
+
+/* ----- opening files ----- */
+const install = async g => { const id = g.config.game.id; GAMES[id] = { config: g.config, html: g.html }; return host.keepGame(id, GAMES[id]); };
+// Three different things can happen here: a new game, an update, or an assignment opened with the newest copy of its game
+async function takeGame(text, older) {
+  const g = readGame(text); ask = null; if (g.error) { say(g.error, false, g.list); return draw('game'); }
+  const { id, name, version } = g.config.game, was = GAMES[id]?.config.game.version, file = g.done || g.damage, back = was && newer(was, version);
+  if (back && !file && !older) { ask = { kind: 'older', text, name, version, was }; return draw('game'); }
+  let told = ''; if (!was || newer(version, was) || !file) { const stored = await install(g); told = `${name} ${version} is ready.${was && was !== version ? ` It takes the place of version ${was}.` : ''}${stored ? '' : ' This browser would not store it, so import it again next time.'}`; } else if (back) told = `It was made with ${name} ${version}. Your newer copy, ${was}, stays and will be used.`;
+  if (g.damage) { say(`The questions in that file are damaged, so they were not opened. Nothing you were working on has changed.${told && !back ? ' ' + told : ''}`, false, g.damage); return draw('game'); }
+  if (!g.done) { W.game = id; keep(); say(told, true); return draw('game'); }
+  host.keepSent({ game: id, name, assignment: g.done }).catch(() => {}); if (W.rows.length) { ask = { kind: 'open', done: g.done, id, told }; return draw('game'); } W.game = id; reopen(g.done, told);
+}
+// The rows of an assignment. Its plan is used only when it gives back exactly the questions in the versions.
+function rowsFrom(a) {
+  const n = a.sets.length, items = fromGame({ sets: [{ id: 1, code: 'A', title: '', items: a.bank }] }).sets[0].items, lists = r => [r, ...(Array.isArray(r.more) ? r.more : [])].slice(0, n), plan = Array.isArray(a.plan) ? a.plan : [], good = plan.length && plan.every(r => r && lists(r).every(x => x && Array.isArray(x.questions) && x.questions.every(i => items[i]))) && a.sets.every((s, v) => plan.flatMap(r => lists(r)[v]?.questions || []).join() === s.questions.join());
+  const rows = good ? plan.map(r => { const T = ENGINE.byId[r.type], opts = r.opts && typeof r.opts === 'object' ? r.opts : {}; return { type: T ? r.type : null, name: String(r.name || T?.name || 'Questions').slice(0, 80), opts: T ? ENGINE.withDefaults(T, opts) : {}, how: r.how === 'mc' ? 'mc' : 'open', ...(r.from ? { from: 'sheet' } : {}), lists: lists(r).map(x => x.questions.map((q, i) => ({ seed: +x.seeds?.[i] || 0, item: { ...items[q], ...(T ? { s: r.type } : {}), ...(T && opts.level ? { d: +opts.level } : {}) } }))) }; }) : [{ type: null, name: 'Questions from the game', opts: {}, how: 'open', lists: a.sets.map(x => x.questions.map(q => ({ seed: 0, item: items[q] }))) }];
+  rows.forEach(r => { while (r.lists.length < n) r.lists.push([]); }); return rows;
+}
+const takeModes = a => { W.mode = ['random', 'order', 'code'].includes(a.versions) ? a.versions : 'random'; if (W.mode === 'code') W.codes = blank().codes.map((c, i) => normCode(a.sets[i]?.code) || c); };
+// A finished game keeps its plan, so it can be opened and changed later
+function reopen(a, told = '') {
+  const no = gameStudio.check(a); if (no.length) { say('The questions in that file are damaged, so they were not opened. Nothing you were working on has changed.', false, no); return draw('game'); }
+  let rows; try { rows = rowsFrom(a); } catch (e) { say('The questions in that file could not be read. Nothing you were working on has changed.'); return draw('game'); }
+  ask = null; delete W.sheet; delete W.left; openRow = null; ver = 0; W.rows = rows; W.n = a.sets.length; takeModes(a); W.title = String(a.title || '').slice(0, 60); W.settings[W.game] = a.settings && typeof a.settings === 'object' && !Array.isArray(a.settings) ? a.settings : {}; keep(); say(`Opened “${W.title || 'Practice'}”. ${told ? told + ' ' : ''}${config() ? 'Change anything, then save it again.' : 'Import its game to play or save it.'}`, true); draw('questions');
+}
+// Importing again swaps the last import for the worksheet as it is now. Questions added here by hand stay.
+function takeSheet(d, file) {
+  if (!d) { say('The worksheet has no questions yet. Add some on the Worksheet tab, or choose skills here.'); return draw('questions'); }
+  const r = fromWorksheet(d, config(), W.n > 1 ? vs().map(v => L[v]) : null), again = W.rows.some(x => x.from), lost = r.left.length ? ` ${r.left.length} left out. See the list below.` : ''; if (!r.rows.length) { W.left = r.left; say('None of that worksheet’s questions can be used in this game.'); return draw('questions'); }
+  W.rows = W.rows.filter(x => !x.from); let twice = 0; const have = vs().map(v => new Set(all(v).map(q => sameAs(q.item)))); for (const row of r.rows) { row.from = 'sheet'; row.lists = row.lists.map((l, v) => l.filter(q => { if (have[v].has(sameAs(q.item))) { twice++; return false; } return true; })); }
+  W.rows.unshift(...r.rows.filter(x => x.lists.some(l => l.length))); if (!W.title.trim() || W.title === W.sheet?.title) W.title = r.title.slice(0, 60); W.sheet = { title: r.title.slice(0, 60), form: r.form, mark: file ? 0 : sheetMark(d) }; W.left = r.left; openRow = null; keep();
+  const n = W.rows.filter(x => x.from).reduce((t, x) => t + x.lists[0].length, 0); say(`${again ? 'Updated. ' : ''}${plural(n, 'question')} imported from “${r.title || 'Worksheet'}”, ${W.n > 1 ? `versions ${r.form}` : `version ${r.form}`}. They are the same questions as on the worksheet.${lost}${twice ? ` ${twice} were already here.` : ''}`, true); draw('questions');
+}
+// More versions: worksheet questions come from the worksheet's own versions. Other skills get new questions of the same kind.
+function setVersions(n) {
+  const was = W.n; if (n === was) return; W.n = n; ver = Math.min(ver, n - 1); if (n < was) { W.rows.forEach(r => { r.lists.length = n; }); if (W.sheet) W.sheet.form = n > 1 ? vs().map(v => L[v]).join(', ') : L[0]; keep(); return draw(); }
+  const d = W.sheet && openSheet(), whole = d && W.sheet.mark === sheetMark(d) && !W.rows.some(r => r.from && r.edited); let same = 0, short = 0;
+  for (const r of W.rows) { while (r.lists.length < n) r.lists.push([]); if (r.from && whole) continue; if (!r.type) { for (let v = was; v < n; v++) r.lists[v] = r.lists[0].slice(); same += r.lists[0].length; continue; } r.why = ''; for (let v = was; v < n; v++) { fill(r, v, r.lists[0].length); if (r.lists[v].length < r.lists[0].length) short++; } }
+  if (whole) { takeSheet(d); if (!same) return; } keep(); if (same) say(`${plural(same, 'question')} from a file or written by you ${same === 1 ? 'is' : 'are'} the same in every version.`, true); else if (W.sheet && !whole) say('The new versions have new questions on the same skills. To use the worksheet’s own versions, press Import from worksheet.', true); draw();
+}
+function takeQuestions(text, name) {
+  ask = null; try { const d = JSON.parse(text); if (d.schema === 'mathengine-2' && d.state) return takeSheet(d, true); } catch (e) { }
+  const m = String(text).match(CONFIG); if (m) { // a finished game: its versions are known
+    let a; try { a = JSON.parse(m[2]).assignment; } catch (e) { say('This game file is damaged. Download it again.'); return draw(); } if (!a) { say('That is an empty game with no questions in it. Import it under 1. Game.'); return draw(); } const no = gameStudio.check(a); if (no.length) { say('The questions in that file are damaged, so none were added.', false, no); return draw(); }
+    let rows; try { rows = rowsFrom(a); } catch (e) { say('The questions in that file could not be read, so none were added.'); return draw(); } rows.forEach(r => { delete r.from; }); if (a.sets.length > 1) { ask = { kind: 'sets', name: String(a.title || name).slice(0, 60), rows, n: a.sets.length, titles: a.sets.map((_, i) => `Version ${L[i]}`), a, how: canMany() ? 'keep' : 'join', one: 0 }; return draw('questions', '[name=gs-how]:checked'); } return addSets(rows.map(r => ({ ...r, type: null, opts: {}, how: 'open' })), 'one', 0, String(a.title || name));
+  }
+  const d = readQuestions(text); if (d.error) { say(d.error); return draw(); } const whole = i => i && typeof i.q === 'string' && (i.c || i.key || i.p);
+  if (d.sets?.length > 1) { ask = { kind: 'sets', name: String(name).slice(0, 60), rows: [{ type: null, name: String(name).slice(0, 80), opts: {}, how: 'open', lists: d.sets.map(s => s.items.filter(whole).map(item => ({ seed: 0, item }))) }], n: d.sets.length, titles: d.sets.map((s, i) => s.title || `Set ${i + 1}`), how: 'join', one: 0 }; return draw('questions', '[name=gs-how]:checked'); }
+  const list = d.sets ? d.sets.flatMap(s => s.items.map(item => ({ item }))) : d.list, good = list.filter(x => x.item && fits(x.item, config())), left = list.length - good.length;
+  if (!good.length) say(`None of those questions can be used. ${list.find(x => x.why)?.why || ''}`); else { W.rows.push({ type: null, name: String(d.title || name).slice(0, 80), opts: {}, how: 'open', lists: vs().map(() => good.map(x => ({ seed: 0, item: x.item }))) }); keep(); say(`Added ${plural(good.length, 'question')} from that file.${left ? ` ${left} left out${list.find(x => x.why) ? `. The first one: ${list.find(x => x.why).why}` : ' because this game can’t ask them.'}` : ''}`, true); } draw();
+}
+// Adds a file that holds several versions. how: 'keep' each version apart, 'join' them without repeats, or 'one' of them
+function addSets(rows, how, one, name, a) {
+  ask = null; const empty = !W.rows.length, k = rows[0].lists.length; let lost = 0, twice = 0, more = 0;
+  if (how === 'keep') { if (empty) { W.n = k; ver = 0; if (a) { takeModes(a); if (!W.title.trim()) W.title = String(a.title || '').slice(0, 60); } } else if (W.n < k) { more = k - W.n; setVersions(k); } }
+  const have = vs().map(v => new Set(all(v).map(q => sameAs(q.item)))), can = q => { if (fits(q.item, config())) return true; lost++; return false; }, once = (l, seen) => l.filter(q => { const s = sameAs(q.item); if (seen.has(s)) { twice++; return false; } seen.add(s); return true; }); let put;
+  if (how === 'keep') put = rows.map(r => ({ ...r, lists: vs().map(v => once((r.lists[v % k] || []).filter(can), have[v])) }));
+  else { const got = new Set(vs().every(v => have[v].size) ? [...have[0]].filter(s => have.every(h => h.has(s))) : []); put = rows.map(r => { const l = once((how === 'one' ? r.lists[one] || [] : r.lists.flat()).filter(can), got); return { ...r, lists: vs().map(() => l.slice()) }; }); }
+  put = put.filter(r => r.lists.some(l => l.length)); if (!put.length) { say(twice ? 'Those questions are already here.' : 'None of those questions can be used in this game.'); return draw('questions'); } W.rows.push(...put); openRow = null; keep(); const n = put.reduce((t, r) => t + r.lists[0].length, 0);
+  say(`${how === 'keep' ? `Added ${plural(k, 'version')} from “${name}”, ${n} questions in version A.` : `Added ${plural(n, 'question')} from “${name}”${how === 'join' && k > 1 ? ', with its versions combined' : ''}.`}${twice ? ` ${plural(twice, 'repeat')} left out.` : ''}${lost ? ` ${lost} left out because this game can’t ask them.` : ''}${more ? ' Your other skills got new questions for the added versions.' : how === 'keep' && W.n > k ? ' Your later versions use them again from the start.' : ''}`, true); draw('questions');
+}
+function setsBox() {
+  const many = canMany() && ask.n <= 5, t = (v, b, x, off) => `<label class="tick"><input type="radio" name="gs-how" value="${v}" ${ask.how === v ? 'checked' : ''} ${off ? 'disabled' : ''}><span><b>${b}</b><br><small>${x}</small></span></label>`;
+  return `<div class="panel asks" role="region" aria-label="Choose how to add this file"><b>“${esc(ask.name)}” holds ${ask.n} ${ask.a ? 'versions' : 'question sets'}. How should they be added?</b>${t('keep', ask.a ? 'Keep the versions' : 'Make each set a version', many ? 'Each student gets one of them.' : ask.n > 5 ? 'A game holds up to 5 versions.' : `Your copy of ${esc(config()?.game.name)} holds one version.`, !many)}${t('join', 'Combine them', 'All the questions go together. Repeats are left out.')}${t('one', 'Use only one', 'Pick which one below.')}
+  <select class="field" id="gs-one" aria-label="Which one" ${ask.how === 'one' ? '' : 'hidden'}>${ask.titles.map((x, i) => `<option value="${i}" ${i === ask.one ? 'selected' : ''}>${esc(x)} (${plural(ask.rows.reduce((s, r) => s + r.lists[i].length, 0), 'question')})</option>`).join('')}</select><div class="row end"><button class="btn go" data-do="addsets">Add questions</button><button class="btn" data-do="dontopen">Cancel</button></div></div>`;
+}
+
+/* ----- questions ----- */
+// New questions differ from every version if they can. A skill with few questions may repeat one from another version, never from its own.
+let avoid = null; const seen = v => new Set([...(avoid || []), ...(v == null ? every() : all(v)).map(q => sameAs(q.item))]);
+function fresh1(row, v) { const q = makeQuestion(row, config(), seen()); return q.item || W.n === 1 ? q : makeQuestion(row, config(), seen(v)); }
+function fill(row, v, n) { const list = row.lists[v]; list.length = Math.min(list.length, n); while (list.length < n) { const q = fresh1(row, v); if (!q.item) { row.why = q.why; break; } list.push(q); } }
+function grow(row, n) { row.why = ''; for (const v of vs()) fill(row, v, n); }
+function remake(row, only) {
+  row.why = ''; for (const v of vs()) { const old = row.lists[v], n = old.length || row.lists[0].length || 1; if (!only) { row.lists[v] = []; fill(row, v, n); continue; } old.forEach((q, i) => { if (!only(q, v)) return; const x = fresh1(row, v); if (x.item) old[i] = x; else row.why = x.why; }); }
+}
+
+/* ----- drawing ----- */
+const PAGES = { game: ['1. Game', () => config() ? `${config().game.name} ${config().game.version}` : 'None yet'], questions: ['2. Questions', () => all(0).length ? plural(all(0).length, 'question') + (W.n > 1 ? `, ${W.n} versions` : '') : 'None yet'], settings: ['3. Settings', () => W.title.trim() || 'No title yet'], save: ['4. Try and save', () => problem() ? 'Not ready yet' : 'Ready'], report: ['Class report', () => rep.rows ? plural(rep.rows.filter(r => r.state === 'ok').length, 'code') + ' read' : 'Read finish codes'] };
+function draw(to = page, focus) {
+  const moved = to !== page, y = root.scrollTop; page = to; $('#gs-steps').innerHTML = Object.entries(PAGES).map(([k, [t, s]]) => `<button data-page="${k}" ${k === page ? 'aria-current="step"' : ''}><b>${t}</b><span>${esc(s())}</span></button>`).join('');
+  $('#gs-main').innerHTML = `${note ? `<div class="note ${note.good ? 'good' : ''}" role="${note.good ? 'status' : 'alert'}">${esc(note.text)}${note.list?.length ? `<ul>${note.list.slice(0, 8).map(x => `<li>${esc(x)}</li>`).join('')}${note.list.length > 8 ? `<li>and ${note.list.length - 8} more</li>` : ''}</ul>` : ''}${aside && page === 'questions' ? ' <button class="btn" data-do="back">Bring back my earlier game</button>' : ''}</div>` : ''}${kept ? '' : '<div class="note">This browser is not saving your work. Save your student file before you close this page.</div>'}` + ({ game: gamePage, questions: questionPage, settings: settingsPage, save: savePage, report: reportPage })[page](); note = null; if (page === 'questions') skills();
+  if (moved) { root.scrollTop = 0; $('#gs-main').focus({ preventScroll: true }); } else root.scrollTop = y; if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const next = (to, t) => `<div class="row end"><button class="btn go" data-page="${to}">${t}</button></div>`;
+function gamePage() {
+  const list = Object.entries(GAMES);
+  return `<h2>Choose a game</h2><p>Import the game’s web page. When a new version of a game comes out, import it here and it takes the place of the old one.</p>${ask?.kind === 'open' ? `<div class="note">That file holds an assignment, “${esc(ask.done.title || 'Practice')}”. ${esc(ask.told)} Opening it replaces the questions you are working on.<div class="row end"><button class="btn go" data-do="reopen">Open that assignment</button><button class="btn" data-do="dontopen">Keep my questions</button></div></div>` : ask?.kind === 'older' ? `<div class="note">That is ${esc(ask.name)} ${esc(ask.version)}. You already have ${esc(ask.was)}, which is newer.<div class="row end"><button class="btn go" data-do="dontopen">Keep ${esc(ask.was)}</button><button class="btn" data-do="older">Go back to ${esc(ask.version)}</button></div></div>` : ''}
+  <div class="drop" id="gs-drop"><b>Drop a game here</b><p>Only import games from people you trust. A game is a program that will run on your students’ devices.</p><button class="btn ${list.length ? '' : 'go'}" data-do="import">Import a game</button></div>
+  ${list.map(([id, g]) => `<div class="game ${id === W.game ? 'on' : ''}"><div><b>${esc(g.config.game.name)}</b> <small>version ${esc(g.config.game.version)}</small><br>${esc(g.config.game.about)}<br><small>Works with ${esc(g.config.supports.map(k => KINDS[k]).filter(Boolean).join(', '))}. ${g.config.questions.min} to ${g.config.questions.max} questions.</small></div>${id === W.game ? '<b>Selected</b>' : `<button class="btn" data-use="${esc(id)}">Use this game</button>`}<button class="btn" data-drop="${esc(id)}" aria-label="Remove ${esc(g.config.game.name)}">Remove</button></div>`).join('')}${list.length ? next('questions', 'Next: questions') : ''}`;
+}
+function rowHtml(r, i) {
+  const T = ENGINE.byId[r.type], open = openRow === i, list = r.lists[ver] || [], no = r.lists.flat().filter(q => !fits(q.item, config())).length, name = esc(r.name);
+  return `<div class="skill"><div class="row"><h3>${name}</h3>${T ? `<div class="count" role="group" aria-label="Number of questions: ${name}"><button data-less="${i}" aria-label="One less">−</button><output>${list.length}</output><button data-more="${i}" aria-label="One more">+</button></div>` : `<b>${plural(list.length, 'question')}</b>`}<button class="btn" data-see="${i}" aria-expanded="${open}">${open ? 'Hide' : 'See'}</button><button class="btn" data-cut="${i}" aria-label="Remove ${name}">Remove</button></div>
+  ${T ? `<div class="opts">${(T.options || []).map(o => `<label>${esc(o.label)}<select class="field" data-opt="${i}" data-key="${esc(o.key)}">${o.choices.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(r.opts[o.key]) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`).join('')}${T.openOnly ? '' : `<label>Answers<select class="field" data-how="${i}"><option value="open" ${r.how === 'open' ? 'selected' : ''}>Students work it out</option><option value="mc" ${r.how === 'mc' ? 'selected' : ''}>Multiple choice</option></select></label>`}</div>` : ''}
+  ${r.why ? `<div class="note">${list.length ? 'That is all the questions this skill can make here. ' : ''}${esc(r.why)}</div>` : ''}${no ? `<div class="note">${plural(no, 'question')} can’t be asked in this game. ${T ? `<button class="btn" data-fix="${i}">Replace ${no === 1 ? 'it' : 'them'}</button>` : `<button class="btn" data-fix="${i}">Remove ${no === 1 ? 'it' : 'them'}</button>`}</div>` : ''}
+  ${open ? `${T && list.length > 1 ? `<div class="row end"><button class="btn" data-all="${i}">Replace all ${list.length}</button></div>` : ''}${list.map((q, j) => `<div class="q"><div>${itemHtml(q.item)}</div><div>${T ? `<button class="btn" data-swap="${i}" data-n="${j}" aria-label="Replace question ${j + 1}">Replace</button>` : `<button class="btn" data-lose="${i}" data-n="${j}" aria-label="Remove question ${j + 1}">Remove</button>`}</div></div>`).join('')}` : ''}</div>`;
+}
+const sheetMark = d => { const s = d.state; return hashText(JSON.stringify([s.version, s.sections.map(x => [x.directions, x.title, (x.items || []).map(i => [i.typeId, i.opts, i.seed, i.vseeds, i.format])])]), 30); };
+function sheetBox() {
+  const d = openSheet(), on = W.sheet && W.rows.some(r => r.from), old = on && d && W.sheet.mark && sheetMark(d) !== W.sheet.mark, name = d ? esc(String(d.state.title || 'Worksheet').slice(0, 50)) : '', left = on && W.left || [];
+  return `<div class="panel fromsheet"><div class="row"><div style="flex:1 1 260px">${on ? `<b>Imported from “${esc(W.sheet.title || 'Worksheet')}”, version${W.sheet.form.length > 1 ? 's' : ''} ${W.sheet.form}</b><br><small>${old ? 'The open worksheet is different now. Import again to match it.' : 'Changes you make here don’t change the worksheet.'}</small>` : d ? `<b>Open worksheet: ${name}</b><br><small>${W.n > 1 ? `Imports versions A to ${L[W.n - 1]}` : `Imports version ${esc(d.state.version || 'A')}, the one you have open`}. The worksheet itself won’t change.</small>` : '<b>No worksheet open</b><br><small>Choose skills below, or open a file.</small>'}</div>${d && (!on || old) ? `<button class="btn go" data-do="sheet">${on ? 'Import again' : 'Import from worksheet'}</button>` : ''}<button class="btn" data-do="qfile">Open a file</button></div>
+  ${left.length ? `<details><summary>${plural(left.length, 'worksheet question')} left out</summary><ul>${left.map(x => `<li>${x.n ? `<b>${x.n}.</b> ` : ''}${esc(x.name)}${x.in ? ` (version ${x.in})` : ''}: ${esc(x.why)}</li>`).join('')}</ul></details>` : ''}</div>`;
+}
+function versionBox() {
+  return `<div class="panel vers"><div class="row"><b id="gs-vl">Versions</b><div class="seg" role="group" aria-labelledby="gs-vl">${[1, 2, 3, 4, 5].map(n => `<button data-versions="${n}" aria-pressed="${n === W.n}" ${n > 1 && !canMany() && n !== W.n ? 'disabled' : ''}>${n}</button>`).join('')}</div><small>${canMany() ? W.n > 1 ? 'Same skills, different questions. Choose how students get them under Settings.' : 'Choose 2 or more to give students different questions on the same skills.' : `Your copy of ${esc(config().game.name)} holds one version. Import a newer copy to use more.`}</small></div></div>`;
+}
+const verTabs = () => W.n > 1 ? `<div class="row showing"><span>Showing version</span><div class="seg" role="group" aria-label="Version on the screen">${vs().map(v => `<button data-ver="${v}" aria-pressed="${v === ver}">${L[v]}</button>`).join('')}</div></div>` : '';
+function questionPage() {
+  const n = all().length, c = config();
+  return `<h2>Choose questions</h2><p>Import your worksheet to use the same questions, or click a skill to add 3 new ones. You can do both.</p>${ask?.kind === 'sets' ? setsBox() : ''}${sheetBox()}${versionBox()}<div class="split"><div class="panel lib"><label><b>Skills</b><input class="field" id="gs-find" type="search" placeholder="Search all units" value="${esc(find)}"></label><select class="field" id="gs-unit" aria-label="Unit">${SHELVES.map(([k, t]) => `<option value="${k}" ${k === unit ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select><div id="gs-skills"></div></div>
+  <div><div class="row" style="margin-bottom:10px"><b style="flex:1" role="status">${n ? `${plural(n, 'question')} ${W.n > 1 ? `in version ${L[ver]}` : 'in this assignment'}` : 'No questions yet'}${c && n && (n < c.questions.min || n > c.questions.max) ? `. ${esc(c.game.name)} takes ${c.questions.min} to ${c.questions.max}.` : ''}</b>${n ? '<button class="btn go" data-page="settings">Next: settings</button>' : ''}</div>${n ? verTabs() : ''}${W.rows.map(rowHtml).join('') || '<div class="panel">Import your worksheet, or pick a skill.</div>'}</div></div>`;
+}
+function skills() {
+  const f = find.trim().toLowerCase(), list = SKILLS.filter(t => f ? `${t.name} ${t.directions || ''}`.toLowerCase().includes(f) : t.unit === unit); $('#gs-unit').disabled = !!f;
+  $('#gs-skills').innerHTML = list.map(t => `<button data-add="${t.id}"><span>${esc(t.name)}</span><i>Add</i></button>`).join('') || '<p class="small" style="padding:8px">No skill has that in its name.</p>';
+}
+const MODES = { random: ['Random', 'Each student gets the versions in their own mixed order. A new one comes up after they finish the last.'], order: ['In order', 'Everyone starts with version A. Finishing it opens B, and so on.'], code: ['By code', 'Students type the code you give them. Use it to choose who gets which version.'] };
+const modeBox = () => `<div class="panel" style="margin-bottom:14px"><b>How students get a version</b>${Object.entries(MODES).map(([k, [t, x]]) => `<label class="tick"><input type="radio" name="gs-mode" data-mode="${k}" ${W.mode === k ? 'checked' : ''}><span><b>${t}</b><br><small>${x}</small></span></label>`).join('')}${W.mode === 'code' ? `<div class="codes">${vs().map(v => `<label>Version ${L[v]}<input class="field" data-code="${v}" maxlength="12" autocomplete="off" spellcheck="false" value="${esc(W.codes[v])}"></label>`).join('')}</div>` : ''}</div>`;
+function settingsPage() {
+  const v = values(), c = config(); return `<h2>Settings</h2><p>These come from the game, so each game has its own.</p>${W.n > 1 ? modeBox() : ''}<div class="panel"><div class="set"><label for="gs-title"><b>Title students see</b></label><input class="field" id="gs-title" maxlength="60" placeholder="Unit 6 Systems Review" value="${esc(W.title)}"></div>${c ? c.settings.map(s => s.type === 'switch' ? `<div class="set"><label class="tick"><input type="checkbox" data-set="${esc(s.id)}" ${v[s.id] ? 'checked' : ''}> ${esc(s.name)}</label></div>` : `<div class="set"><label for="s-${esc(s.id)}"><b>${esc(s.name)}</b></label><select class="field" id="s-${esc(s.id)}" data-set="${esc(s.id)}">${s.options.map(([k, t]) => `<option value="${esc(k)}" ${k === v[s.id] ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`).join('') : '<div class="set">Import a game to see its settings.</div>'}</div>${next('save', 'Next: try and save')}`;
+}
+function savePage() {
+  const p = problem(); if (p) return `<h2>Try and save</h2><div class="note">${esc(p[1])}</div><button class="btn go" data-page="${p[0]}">Go there</button>`;
+  return `<h2>Try and save</h2><p>Play it as a student first. Then save one file that holds the game and every ${W.n > 1 ? 'version' : 'question'}.</p><div class="panel"><table class="sum"><tr><th>${esc(W.title.trim() || 'Practice')} in ${esc(config().game.name)}</th>${W.n > 1 ? vs().map(v => `<th>${L[v]}</th>`).join('') : '<th>Questions</th>'}</tr>${W.rows.filter(r => r.lists.some(l => l.length)).map(r => `<tr><td>${esc(r.name)}</td>${vs().map(v => `<td>${r.lists[v].length}</td>`).join('')}</tr>`).join('')}<tr><td><b>Total</b></td>${vs().map(v => `<td><b>${all(v).length}</b></td>`).join('')}</tr>${W.n > 1 && W.mode === 'code' ? `<tr><td><b>Student code</b></td>${vs().map(v => `<td><b>${codeOf(v)}</b></td>`).join('')}</tr>` : ''}</table>${W.n > 1 ? `<p class="small" style="margin-top:10px">${MODES[W.mode][0]}: ${MODES[W.mode][1]}</p>` : ''}<div class="row end"><button class="btn" data-do="try">Try the game</button><button class="btn go" data-do="save">Save student file</button><button class="btn" data-do="copy">Copy page code</button></div><p class="small" style="margin-top:10px">About ${sizeKB()} KB. Copy page code is for a Google Sites embed. The answers are inside the file, so use it for practice, not for a graded test.</p></div>`;
+}
+
+/* ----- clicks ----- */
+const fileName = () => (W.title.trim() || 'Practice').replace(/[^\w]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50) + '_' + config().game.name.replace(/[^\w]+/g, '_') + '.html';
+const remember = () => host.keepSent(setup()).catch(() => {}); // so the class report can read this assignment’s codes
+const DO = {
+  import: () => $('#gs-gamefile').click(), done: () => $('#gs-gamefile').click(), qfile: () => $('#gs-qfile').click(), sheet: () => takeSheet(openSheet()), reopen() { const { done, id, told } = ask; W.game = id; reopen(done, told); }, older: () => takeGame(ask.text, true), addsets() { const { rows, how, one, name, a } = ask; addSets(rows, how, one, name, a); },
+  fresh(b) {
+    const go = () => { ask = null; W = { ...blank(), game: W.game, settings: W.settings }; openRow = null; ver = 0; keep(); draw(game() ? 'questions' : 'game'); }; if (!W.rows.length && !W.title.trim()) return go();
+    if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'New game'; return go(); } b.dataset.sure = 1; b.textContent = 'Clear all questions?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'New game'; }, 4000);
+  },
+  async keep() { if (!W.rows.length) { say('Add some questions first.'); return draw(); } try { say(`Saved “${await host.keepGameWork(setup())}” to My work.`, true); } catch (e) { say('My work is not available in this browser. Save the student file instead.'); } draw(); }, dontopen: () => { ask = null; draw(); },
+  // The game runs walled off, so it can't reach this page or its saved work
+  try() { const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-scripts'); f.title = config().game.name; f.srcdoc = walled(finished()); $('#gs-try').append(f); $('#gs-try').showModal(); f.focus(); },
+  async save() { const name = fileName(), ok = await host.save(name, finished()); if (ok) remember(); say(ok ? `Saved as ${name}. Open it here any time to change it.` : 'The file was not saved. Try Copy page code instead.', ok); draw(); },
+  async copy() { let ok = false; try { await navigator.clipboard.writeText(finished()); ok = true; remember(); } catch (e) { } say(ok ? 'Copied. In Google Sites, choose Embed, then Embed code, and paste.' : 'This browser blocked copying. Save the student file instead.', ok); draw(); }
+};
+root.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, i = +(d.less ?? d.more ?? d.see ?? d.cut ?? d.fix ?? d.all ?? d.swap ?? d.lose), r = W.rows[i], back = s => { keep(); draw(page, s); };
+  if (d.page) return draw(d.page); if (d.versions) { setVersions(+d.versions); return $(`[data-versions="${W.n}"]`)?.focus({ preventScroll: true }); } if (d.ver) { ver = +d.ver; return draw(page, `[data-ver="${ver}"]`); } if (d.do) return DO[d.do](b);
+  if (d.use) { W.game = d.use; return back(); } if (d.drop) { delete GAMES[d.drop]; host.dropGame(d.drop); if (W.game === d.drop) W.game = Object.keys(GAMES)[0] || ''; return back(); }
+  if (d.add) { const T = ENGINE.byId[d.add], row = { type: d.add, name: T.name, opts: ENGINE.withDefaults(T, {}), how: 'open', lists: vs().map(() => []) }; W.rows.push(row); grow(row, 3); openRow = W.rows.length - 1; return back(`[data-add="${d.add}"]`); }
+  const cur = r?.lists[ver]; if (r && (d.less || d.more || d.fix || d.all || d.swap || d.lose)) r.edited = 1;
+  if (d.less) { if (cur.length > 1) grow(r, cur.length - 1); return back(`[data-less="${i}"]`); } if (d.more) { grow(r, cur.length + 1); return back(`[data-more="${i}"]`); }
+  if (d.see) { openRow = openRow === i ? null : i; return back(`[data-see="${i}"]`); } if (d.cut) { W.rows.splice(i, 1); openRow = null; return back(); }
+  if (d.fix) { if (r.type) remake(r, q => !fits(q.item, config())); else r.lists = r.lists.map(l => l.filter(q => fits(q.item, config()))); if (!r.lists.some(l => l.length)) W.rows.splice(i, 1); return back(); }
+  if (d.all) { remake(r); return back(`[data-all="${i}"]`); } if (d.swap) { remake(r, (x, v) => v === ver && x === cur[d.n]); return back(`[data-swap="${i}"][data-n="${d.n}"]`); }
+  if (d.lose) { r.lists.forEach(l => l.splice(d.n, 1)); if (!r.lists.some(l => l.length)) W.rows.splice(i, 1); return back(); }
+});
+root.addEventListener('change', async e => {
+  const t = e.target, d = t.dataset; if (t.id === 'gs-gamefile' || t.id === 'gs-qfile') { const f = t.files[0]; t.value = ''; if (!f) return; const text = await f.text(); return t.id === 'gs-gamefile' ? takeGame(text) : takeQuestions(text, f.name.replace(/\.[^.]*$/, '').replace(/[_-]+/g, ' ')); }
+  if (t.id === 'gs-repfile') { const f = t.files[0]; t.value = ''; return f && takeStudentFile(await f.text()); } if (t.id === 'gs-which') { rep.at = +t.value; rep.on.clear(); rep.off.clear(); return draw(page, '#gs-which'); } if (t.id === 'gs-each') { rep.n = +t.value; return; } if (t.id === 'gs-warm') { rep.warm = t.checked; return; }
+  if (d.skill) { const s = sumUp(rep.list[rep.at]).list[d.skill]; rep[t.checked ? 'on' : 'off'].add(s.name); rep[t.checked ? 'off' : 'on'].delete(s.name); return draw(page, `[data-skill="${d.skill}"]`); }
+  if (t.name === 'gs-how') { ask.how = t.value; return draw(page, `[name=gs-how][value=${t.value}]`); } if (t.id === 'gs-one') { ask.one = +t.value; return; }
+  if (t.id === 'gs-unit') { unit = t.value; return skills(); }
+  if (d.mode) { W.mode = d.mode; keep(); return draw(page, `[data-mode="${d.mode}"]`); }
+  if (d.opt) { const r = W.rows[d.opt]; r.edited = 1; r.opts = ENGINE.withDefaults(ENGINE.byId[r.type], { ...r.opts, [d.key]: t.value }); remake(r); keep(); return draw(page, `[data-opt="${d.opt}"][data-key="${d.key}"]`); }
+  if (d.how) { const r = W.rows[d.how]; r.edited = 1; r.how = t.value; remake(r); keep(); return draw(page, `[data-how="${d.how}"]`); }
+  if (d.set) { (W.settings[W.game] = W.settings[W.game] || {})[d.set] = t.type === 'checkbox' ? t.checked : t.value; keep(); }
+});
+root.addEventListener('input', e => { if (e.target.id === 'gs-codes') rep.text = e.target.value; if (e.target.id === 'gs-find') { find = e.target.value; skills(); } if (e.target.dataset.code) { W.codes[e.target.dataset.code] = e.target.value; keep(); } if (e.target.id === 'gs-title') { W.title = e.target.value; keep(); $('[data-page="settings"] span').textContent = W.title.trim() || 'No title yet'; } });
+root.addEventListener('dragover', e => { e.preventDefault(); $('#gs-drop')?.classList.add('over'); }); root.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#gs-drop')?.classList.remove('over'); });
+root.addEventListener('drop', async e => { e.preventDefault(); $('#gs-drop')?.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) { const t = await f.text(); if (page === 'report') takeStudentFile(t); else if (CONFIG.test(t) || page === 'game') takeGame(t); else if (page === 'questions') takeQuestions(t, f.name); } });
+$('#gs-closetry').onclick = () => $('#gs-try').close(); $('#gs-try').onclose = () => $('#gs-try iframe')?.remove();
+
+/* ===== Class report: finish codes in, skills to work on out =====
+   Only the game knows how to read its codes. It runs walled off and out of sight, gets the assignments made here and the pasted lines, and answers with marks.
+   A mark for each step: 1 right first time, 2 right later, 3 needed the worked solution. Names stay on this screen. They are never stored, and the game gets the codes alone. */
+const HELPAT = .6, LOW = .7, rep = { text: '', rows: null, list: [], at: 0, note: '', busy: false, n: 3, warm: true, off: new Set(), on: new Set() };
+const readable = () => Object.entries(GAMES).filter(([, g]) => g.config.report);
+function askGame(g, assignments, lines) {
+  return new Promise(done => {
+    const f = document.createElement('iframe'), id = Math.random().toString(36).slice(2), end = rows => { clearTimeout(late); removeEventListener('message', hear); f.remove(); done(rows); }, late = setTimeout(() => end(null), 12000);
+    const hear = e => { if (e.source === f.contentWindow && e.data?.type === 'mathengine-results' && e.data.id === id && Array.isArray(e.data.rows)) end(e.data.rows); };
+    addEventListener('message', hear); f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;height:600px;border:0'; f.onload = () => f.contentWindow.postMessage({ type: 'mathengine-read', id, assignments, lines }, '*'); f.srcdoc = walled(g.html); root.append(f);
+  });
+}
+// Every assignment this browser knows, newest first: saved student files, set-ups in My work, and the one being made now
+async function assignments() {
+  const list = [...await host.sent()]; if (every().length && W.game) list.unshift({ game: W.game, assignment: assignment() }); const seen = new Set();
+  return list.flatMap(x => { try { const s = gameStudio.readSetup({ schema: 'mathengine-game-1', ...x }), a = s.assignment, k = s.game + JSON.stringify([a.bank, a.sets.map(t => t.questions), !!a.settings?.mix]); if (seen.has(k)) return []; seen.add(k); return [s]; } catch (e) { return []; } });
+}
+// Takes a line apart into the name and the code, so only the code goes to the game. A code is groups of letters and numbers: 5, then more groups joined by dashes.
+function splitCode(line) {
+  const t = line.replace(/["“”]/g, ' ').trim(), re = /(?:^|[\s,;:|])([0-9A-Za-z]{5}(?:-[0-9A-Za-z]{1,5})+)(?=$|[\s,;:|])/g, name = s => s.replace(/[\s,;:|]+$/, '').trim().slice(0, 60); let m, hit; while ((m = re.exec(t))) { hit = m; re.lastIndex = m.index + m[0].length; }
+  if (hit) return { name: name(t.slice(0, hit.index)), code: hit[1] }; const cut = t.match(/^(.*)[,;:|\t]\s*([^,;:|\t]+)$/), rest = cut ? cut[2] : t; if (/^[0-9A-Za-z]{5}([\s-]+[0-9A-Za-z]{1,5})+$/.test(rest) && (cut || /^\S*\d/.test(rest))) return { name: cut ? name(cut[1]) : '', code: rest.trim().replace(/[\s-]+/g, '-') };
+  const w = t.split(/\s+/), i = w.findIndex((x, i) => i && /\d/.test(x) && x.length === 5); return i > 0 && w.slice(i).every(x => /^[0-9A-Za-z-]{1,5}$/.test(x)) && w.length - i > 1 ? { name: name(w.slice(0, i).join(' ')), code: w.slice(i).join('-') } : { name: t.slice(0, 60), code: '' };
+}
+async function readCodes() {
+  const lines = rep.text.split('\n').map(l => l.trim().slice(0, 600)).filter(Boolean).slice(0, 400); rep.rows = null; rep.note = ''; rep.at = 0; rep.off.clear(); rep.on.clear(); if (!lines.length) { rep.note = 'Paste at least one finish code.'; return draw('report'); }
+  if (!readable().length) { rep.note = game() ? `Your copy of ${config().game.name} can’t share its codes. Import a newer copy under 1. Game.` : 'Import the game your students played, under 1. Game.'; return draw('report'); }
+  rep.busy = true; draw('report'); const known = await assignments(), split = lines.map(splitCode), out = split.map(s => ({ name: s.name, state: 'bad' })); let silent = 0;
+  for (const [id, g] of readable()) { const mine = known.filter(x => x.game === id), rows = await askGame(g, mine.map(x => x.assignment), split.map(s => s.code)); if (!rows) { silent++; continue; } rows.slice(0, lines.length).forEach((r, i) => { const c = checkRow(r, mine); if (c && ['bad', 'unknown'].includes(out[i].state) && c.state !== 'bad') out[i] = c; else if (c && out[i].state === 'bad') out[i] = c; }); }
+  const codes = new Map(); out.forEach((r, i) => { r.name = split[i].name; if (r.state === 'ok') r.code = split[i].code.toUpperCase(); if (r.state !== 'ok') return; if (codes.has(r.code)) r.twin = codes.get(r.code); else codes.set(r.code, i + 1); });
+  rep.busy = false; rep.rows = out; rep.list = [...new Set(out.filter(r => r.state === 'ok').map(r => r.from))]; if (silent && !rep.list.length) rep.note = 'The game did not answer. Try again, or import it again under 1. Game.'; draw('report');
+}
+// What a game sends back is checked before it is used
+function checkRow(r, known) {
+  if (!r || typeof r !== 'object') return null; const name = String(r.name || '').slice(0, 60); if (['bad', 'unknown'].includes(r.state)) return { name, state: r.state }; if (r.state === 'other') return { name, state: 'other', title: String(r.title || '').slice(0, 80) }; const from = known[r.assignment], set = from?.assignment.sets[r.set]; if (r.state !== 'ok' || !set || !Array.isArray(r.marks)) return null; const small = v => Math.max(0, Math.min(99999, Math.round(+v) || 0));
+  const marks = r.marks.filter(m => Array.isArray(m) && set.questions[m[0]] !== undefined && Array.isArray(m[1])).map(([q, v]) => [set.questions[q], v.slice(0, 12).map(x => [1, 2, 3].includes(x) ? x : 0)]), picks = (Array.isArray(r.picks) ? r.picks : []).filter(k => Array.isArray(k) && set.questions[k[0]] !== undefined).map(k => [set.questions[k[0]], small(k[1]), small(k[2])]);
+  return { name, state: 'ok', from, set: r.set, code: String(r.code || '').slice(0, 600), practice: !!r.practice, minutes: small(r.minutes), marks, picks, extra: (Array.isArray(r.extra) ? r.extra : []).slice(0, 6).filter(Array.isArray).map(([k, v]) => [String(k).slice(0, 40), small(v)]) };
+}
+const pct = (a, b) => Math.round(100 * a / (b || 1)), stepName = (it, i) => it.n + (it.p?.length > 1 && it.p[i] ? ': ' + it.p[i].l : '');
+function score(r) { const t = { steps: 0, first: 0, helped: 0, miss: {} }, bank = r.from.assignment.bank; for (const [q, v] of r.marks) v.forEach((x, i) => { if (!x) return; t.steps++; if (x === 1) t.first++; else { const n = stepName(bank[q], i); t.miss[n] = (t.miss[n] || 0) + 1; } if (x === 3) t.helped++; }); return t; }
+// Adds up one assignment over all its versions. A code turned in twice counts once, and practice runs are left out.
+function sumUp(from) {
+  const skills = new Map(), asked = new Map(), a = from.assignment, tot = [0, 0], kids = new Set(), rowOf = new Map(); for (const p of a.plan || []) for (const x of [p, ...(p.more || [])]) for (const q of x.questions || []) if (!rowOf.has(q)) rowOf.set(q, p);
+  rep.rows.forEach((r, line) => {
+    if (r.state !== 'ok' || r.from !== from || r.twin || r.practice) return; const who = r.name || `Line ${line + 1}`; kids.add(who.toLowerCase());
+    for (const [q, v] of r.marks) { const it = a.bank[q], s = skills.get(it.n) || skills.set(it.n, { name: it.n, n: 0, ok: 0, who: new Map(), rows: new Map() }).get(it.n), pr = rowOf.get(q); v.forEach((x, i) => { if (!x) return; const good = x === 1, w = s.who.get(who) || s.who.set(who, [0, 0]).get(who); s.n++; w[0]++; tot[0]++; if (good) { s.ok++; w[1]++; tot[1]++; } if (pr) { const m = s.rows.get(pr) || s.rows.set(pr, [0, 0]).get(pr); m[0]++; if (!good) m[1]++; } const k = q + '.' + i, z = asked.get(k) || asked.set(k, { q, i, n: 0, miss: 0, picks: {} }).get(k); z.n++; if (!good) z.miss++; }); }
+    for (const [q, i, c] of r.picks) { const z = asked.get(q + '.' + i); if (z) z.picks[c] = (z.picks[c] || 0) + 1; }
+  });
+  const list = [...skills.values()].map(s => { const pr = [...s.rows].sort((x, y) => y[1][1] / y[1][0] - x[1][1] / x[1][0])[0]?.[0], T = pr && ENGINE.byId[pr.type]; return { ...s, r: s.ok / s.n, type: T && SKILLS.includes(T) ? T.id : null, opts: T ? ENGINE.withDefaults(T, pr.opts || {}) : {}, how: pr?.how === 'mc' ? 'mc' : 'open', help: [...s.who].filter(([, [n, k]]) => k / n < HELPAT).map(([w]) => w) }; }).sort((x, y) => x.r - y.r);
+  return { list, asked: [...asked.values()].filter(z => z.miss).sort((x, y) => y.miss / y.n - x.miss / x.n || y.miss - x.miss), tot, kids: kids.size };
+}
+const ticked = s => s.type && !rep.off.has(s.name) && (s.r < LOW || rep.on.has(s.name));
+function reportPage() {
+  const from = rep.list[rep.at]; let h = `<h2>Class report</h2><p>Paste your students’ finish codes, one per line. A name can come before the code. Names stay on this screen and are not saved.</p>${rep.note ? `<div class="note" role="alert">${esc(rep.note)}</div>` : ''}<div class="panel"><label for="gs-codes"><b>Finish codes</b></label><textarea class="field" id="gs-codes" rows="6" spellcheck="false" placeholder="Ana, DF0VY-4XNHY-R040P">${esc(rep.text)}</textarea><div class="row end"><button class="btn go" data-do="read" ${rep.busy ? 'disabled' : ''}>${rep.busy ? 'Reading…' : 'Read codes'}</button><button class="btn" data-do="repfile">Open the student file</button>${rep.text ? '<button class="btn" data-do="repclear">Clear</button>' : ''}</div><p class="small" style="margin-top:10px">MathEngine remembers the student files you save in this browser. For one made somewhere else, open that student file here first.</p></div>`;
+  if (!rep.rows) return h; const bads = rep.rows.map((r, i) => [r, i + 1]).filter(([r]) => r.state !== 'ok'), why = { bad: 'Not a finish code. Check for a comma after the name, or ask for the code again.', unknown: 'Good code, but the student file is not in this browser. Open it above, then read the codes again.', other: 'Good code, but not from an assignment made here' };
+  if (bads.length) h += `<div class="note"><b>${plural(bads.length, 'line')} could not be used</b><ul>${bads.map(([r, i]) => `<li>${esc(r.name || 'Line ' + i)}: ${why[r.state]}${r.title ? ` (${esc(r.title)}).` : r.state === 'other' ? '.' : ''}</li>`).join('')}</ul></div>`; if (!from) return h;
+  if (rep.list.length > 1) h += `<div class="panel"><label><b>Assignment</b><select class="field" id="gs-which">${rep.list.map((x, i) => `<option value="${i}" ${i === rep.at ? 'selected' : ''}>${esc(x.assignment.title || 'Practice')} (${plural(rep.rows.filter(r => r.from === x).length, 'code')})</option>`).join('')}</select></label></div>`;
+  const s = sumUp(from), a = from.assignment, many = a.sets.length > 1, mine = rep.rows.filter(r => r.from === from), pick = s.list.filter(ticked);
+  h += `<h3 class="big">${esc(a.title || 'Practice')}</h3>${s.kids ? `<div class="stats"><div><b>${s.kids}</b>${s.kids === 1 ? 'student' : 'students'}</div><div><b>${pct(s.tot[1], s.tot[0])}%</b>right on the first try</div><div><b>${s.list.filter(x => x.r < LOW).length}</b>${s.list.filter(x => x.r < LOW).length === 1 ? 'skill' : 'skills'} below ${LOW * 100}%</div></div>` : ''}`;
+  if (s.list.length) h += `<div class="panel"><h3>Skills, weakest first</h3><p class="small">A student is listed when they got less than ${HELPAT * 100}% of that skill right on the first try.${many ? ' All versions are counted together.' : ''}</p><div class="wide"><table class="sum rep"><tr><th>Skill</th><th>Right first try</th><th>May need help</th></tr>${s.list.map((x, i) => `<tr><td>${x.type ? `<label class="tick"><input type="checkbox" data-skill="${i}" ${ticked(x) ? 'checked' : ''}><span>${esc(x.name)}</span></label>` : `${esc(x.name)}<br><small>MathEngine can’t make new questions for this one.</small>`}</td><td><b>${pct(x.ok, x.n)}%</b><i class="bar"><i style="width:${pct(x.ok, x.n)}%"></i></i></td><td data-wrap>${x.help.length ? `${x.help.map(esc).join(', ')}<br><small>${x.help.length} of ${x.who.size}</small>` : 'No one'}</td></tr>`).join('')}</table></div>
+    <div class="next"><h3>Work on the ticked skills</h3><div class="row"><label class="row">New questions for each skill <select class="field short" id="gs-each">${[1, 2, 3, 4, 5, 6].map(n => `<option ${n === rep.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${host.review ? `<label class="tick"><input type="checkbox" id="gs-warm" ${rep.warm ? 'checked' : ''}> Start the worksheet with an easier warm-up skill</label>` : ''}</div><div class="row end">${host.review ? `<button class="btn go" data-do="torev" ${pick.length ? '' : 'disabled'}>Make a review worksheet</button>` : ''}<button class="btn ${host.review ? '' : 'go'}" data-do="togame" ${pick.length ? '' : 'disabled'}>Make a practice game</button></div></div></div>`;
+  h += `<div class="panel"><h3>Students</h3><div class="wide"><table class="sum rep"><tr><th>Student</th>${many ? '<th>Version</th>' : ''}<th>Right first try</th><th>Needed the worked solution</th><th>Missed most</th><th>Time</th></tr>${mine.map(r => { const t = score(r), worst = Object.entries(t.miss).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([n, c]) => `${esc(n)} (${c})`).join(', '); return `<tr><td>${esc(r.name || 'Line ' + (rep.rows.indexOf(r) + 1))}${r.twin ? `<br><small><b>Same code as line ${r.twin}, so it is not counted</b></small>` : ''}${r.practice ? '<br><small>Practice run, not counted</small>' : ''}</td>${many ? `<td>${L[r.set]}</td>` : ''}<td><b>${pct(t.first, t.steps)}%</b><br><small>${t.first} of ${t.steps}</small></td><td>${t.helped}</td><td data-wrap>${worst || 'None'}</td><td>${r.minutes} min</td></tr>`; }).join('')}</table></div><div class="row end"><button class="btn" data-do="tsv">Copy for Google Sheets</button></div></div>`;
+  if (s.asked.length) h += `<div class="panel"><h3>Questions missed most</h3>${s.asked.slice(0, 6).map(z => { const it = a.bank[z.q], part = it.p?.length > 1 && it.p[z.i], top = Object.entries(z.picks).filter(([c]) => it.p?.[z.i]?.c?.[c] !== undefined).sort((x, y) => y[1] - x[1])[0]; return `<div class="q"><div>${itemHtml(it)}${top ? `<p class="small">Most common wrong reason (${top[1]}): ${it.p[z.i].c[top[0]]}</p>` : ''}</div><div><b>${pct(z.miss, z.n)}% missed</b><br><small>${z.miss} of ${z.n}${part ? `<br>on part ${z.i + 1}` : ''}</small></div></div>`; }).join('')}</div>`;
+  return h;
+}
+function repTsv() {
+  const from = rep.list[rep.at], mine = rep.rows.filter(r => r.from === from), extra = [...new Set(mine.flatMap(r => r.extra.map(e => e[0])))], cell = v => { const t = String(v).replace(/[\t\r\n]+/g, ' '); return /^[=+@-]/.test(t) ? "'" + t : t; }; // a name can't turn into a formula
+  return [['Name', 'Assignment', 'Version', 'First try', 'Steps', 'Percent', 'Needed the worked solution', 'Minutes', ...extra, 'Note'], ...mine.map(r => { const t = score(r); return [r.name || 'Line ' + (rep.rows.indexOf(r) + 1), from.assignment.title || 'Practice', L[r.set], t.first, t.steps, pct(t.first, t.steps) + '%', t.helped, r.minutes, ...extra.map(k => r.extra.find(e => e[0] === k)?.[1] ?? ''), r.twin ? 'Same code as line ' + r.twin : r.practice ? 'Practice run' : '']; })].map(l => l.map(cell).join('\t')).join('\n');
+}
+const repPick = () => { const from = rep.list[rep.at], a = from.assignment; return { title: `Review: ${a.title || 'Practice'}`.slice(0, 60), list: sumUp(from).list.filter(ticked), used: (a.plan || []).filter(p => p.type).flatMap(p => [p, ...(p.more || [])].flatMap(x => (x.seeds || []).map(seed => ({ type: p.type, opts: p.opts, seed })))), bank: a.bank }; };
+let aside = null; // the game that was open before a practice game took its place
+Object.assign(DO, {
+  read: () => readCodes(), repfile: () => $('#gs-repfile').click(), repclear() { Object.assign(rep, { text: '', rows: null, list: [], note: '' }); draw('report', '#gs-codes'); },
+  async tsv(b) { let ok = false; try { await navigator.clipboard.writeText(repTsv()); ok = true; } catch (e) { } b.textContent = ok ? 'Copied' : 'This browser blocked copying'; setTimeout(() => { b.textContent = 'Copy for Google Sheets'; }, 2500); },
+  torev() { const p = repPick(); try { host.review({ ...p, each: rep.n, warm: rep.warm }); } catch (e) { rep.note = e.message; draw('report'); } },
+  togame() {
+    const p = repPick(), old = W; W = { ...blank(), game: W.game, settings: W.settings, title: p.title }; ver = 0; openRow = null; avoid = new Set(p.bank.map(sameAs)); for (const s of p.list) { const row = { type: s.type, name: ENGINE.byId[s.type].name, opts: s.opts, how: s.how, lists: [[]] }; W.rows.push(row); grow(row, rep.n); if (!row.lists[0].length) W.rows.pop(); } avoid = null;
+    if (!W.rows.length) { W = old; rep.note = 'No new questions came up for those skills.'; return draw('report'); } aside = old.rows.length ? old : null; keep(); say(`${plural(all().length, 'new question')} on ${plural(W.rows.length, 'skill')}. None of them were in the last assignment.`, true); draw('questions');
+  },
+  back() { W = aside; aside = null; ver = 0; openRow = null; keep(); say('Your earlier game is back.', true); draw('questions'); }
+});
+async function takeStudentFile(text) {
+  const g = readGame(text); if (g.error || !g.done) { rep.note = [g.error || (g.damage ? 'The questions in that file are damaged.' : 'That is an empty game. Open the student file you saved for the class.'), ...(g.list || g.damage || []).slice(0, 5)].join(' '); return draw('report'); }
+  let ok = true; try { gameStudio.readSetup({ schema: 'mathengine-game-1', game: g.config.game.id, assignment: g.done }); await host.keepSent({ game: g.config.game.id, name: g.config.game.name, assignment: g.done }); } catch (e) { ok = false; } rep.note = ''; if (!ok) { rep.note = 'The questions in that file could not be read.'; return draw('report'); }
+  if (!GAMES[g.config.game.id]) { GAMES[g.config.game.id] = { config: g.config, html: g.html }; await host.keepGame(g.config.game.id, GAMES[g.config.game.id]); W.game ||= g.config.game.id; } if (rep.text.trim()) return readCodes(); say(`“${g.done.title || 'Practice'}” is ready. Now paste the finish codes.`, true); draw('report', '#gs-codes');
+}
+
+// Work and games kept in this browser are checked too. A damaged piece is left out, so it can't stop the screen from opening.
+function soundWork(w) {
+  const b = blank(), obj = v => v && typeof v === 'object' && !Array.isArray(v); if (!obj(w)) return { work: b, cut: 0 }; let cut = 0; const n = Number.isInteger(w.n) && w.n >= 1 && w.n <= 5 ? w.n : 1, out = { ...b, ...w, n, title: typeof w.title === 'string' ? w.title : '', settings: obj(w.settings) ? w.settings : {}, codes: b.codes.map((c, i) => typeof w.codes?.[i] === 'string' ? w.codes[i] : c), mode: MODES[w.mode] ? w.mode : 'random' }, good = q => { const ok = q && !gameStudio.check({ bank: [q.item], sets: [{ questions: [0] }] }).length; if (!ok) cut++; return ok; };
+  out.rows = (Array.isArray(w.rows) ? w.rows : []).filter(obj).map(({ list, ...r }) => ({ ...r, type: ENGINE.byId[r.type] ? r.type : null, name: String(r.name || 'Questions'), opts: obj(r.opts) ? r.opts : {}, lists: Array.from({ length: n }, (_, v) => { const l = (Array.isArray(r.lists) ? r.lists : [list])[v]; return Array.isArray(l) ? l.filter(good) : []; }) })).filter(r => r.lists.some(l => l.length)); if (!out.rows.some(r => r.from)) { delete out.sheet; delete out.left; } return { work: out, cut };
+}
+const ready = host.load().then(x => {
+  const { work, cut } = soundWork(x.work); W = work; for (const [id, g] of Object.entries(x.games || {})) { const r = readGame(g?.html); if (!r.error && r.config.game.id === id) GAMES[id] = { config: r.config, html: r.html }; } if (!GAMES[W.game]) W.game = Object.keys(GAMES)[0] || ''; if (cut) { keep(); say(`${plural(cut, 'damaged question')} left out of the game you were working on.`); } draw(game() ? 'questions' : 'game'); });
+return { ready, show: () => ready.then(() => draw()), openSetup(d) { const x = gameStudio.readSetup(d); note = null; W.game = GAMES[x.game] ? x.game : W.game; W.settings[W.game] = {}; reopen(x.assignment); if (!GAMES[x.game] && x.name) { say(`Opened “${W.title || 'Practice'}”. It was made for ${x.name}. ${config() ? `It will use ${config().game.name} unless you import that game.` : 'Import that game to play or save it.'}`, true); draw(); } }, get W() { return W; }, get ver() { return ver; }, all, every, assignment, setVersions, values, config, plain, openSheet, fromWorksheet, KINDS, SKILLS, mark, bad, makeQuestion, storeProblem, problem, takeGame, splitCode, check: gameStudio.check, walled, rep, sumUp, score, repTsv, remember };
+
+}
+// Looks over a whole assignment before anything in it is used. Returns a list of problems in plain words, empty when it is sound.
+gameStudio.check = a => {
+  const out = [], say = t => { if (!out.includes(t)) out.push(t); }, text = v => typeof v === 'string' && v.trim() !== '', whole = (v, n) => Number.isInteger(v) && v >= 0 && v < n; if (!a || typeof a !== 'object' || Array.isArray(a)) return ['The assignment is missing.'];
+  if (!Array.isArray(a.bank) || !a.bank.length) return ['There are no questions in it.']; if (a.bank.length > 750) say('It has more than 750 questions.'); if (!Array.isArray(a.sets) || !a.sets.length) return [...out, 'The list of versions is missing.']; if (a.sets.length > 5) say(`It has ${a.sets.length} versions. A game holds up to 5.`);
+  const answer = (o, kind) => {
+    if (kind === 'c' || kind === 's') { if (!Array.isArray(o.c) || o.c.length < 2 || !o.c.every(c => typeof c === 'string')) return 'has no answer choices'; if (kind === 'c' ? !whole(o.a, o.c.length) : !Array.isArray(o.a) || !o.a.length || !o.a.every(i => whole(i, o.c.length))) return 'does not say which choice is right'; }
+    else if (kind === 't') { if (!text(o.key)) return 'has no answer'; } else if (kind === 'b') { if (!Array.isArray(o.x) || !Array.isArray(o.y) || !o.y.length || o.x.length !== o.y.length) return 'has a table that is not complete'; } else if (kind === 'g') { if (!o.g || typeof o.g !== 'object' || !text(o.g.tool)) return 'has a graph with no answer'; } else return 'has a kind of answer MathEngine does not know';
+  };
+  a.bank.forEach((q, i) => {
+    const w = `Question ${i + 1}`; if (!q || typeof q !== 'object') return say(`${w} is missing.`); if (!text(q.q) && !text(q.ask) && !Array.isArray(q.p)) say(`${w} is blank.`); if (q.p !== undefined) { if (!Array.isArray(q.p) || !q.p.length) return say(`${w} has no parts.`); q.p.forEach((d, j) => { const no = d && typeof d === 'object' ? answer(d, d.k) : 'is missing'; if (no) say(`${w}, part ${j + 1} ${no}.`); }); return; } const no = answer(q, q.c !== undefined ? 'c' : 't'); if (no) say(`${w} ${no}.`);
+  });
+  const L = 'ABCDEFGHIJ'; let total = 0; a.sets.forEach((s, i) => { const w = a.sets.length > 1 ? `Version ${L[i] || i + 1}` : 'The question list'; if (!s || !Array.isArray(s.questions)) return say(`${w} has no question list.`); total += s.questions.length; if (s.questions.some(n => !whole(n, a.bank.length))) say(`${w} points to a question that is not in the file.`); }); if (!total) say('There are no questions in it.');
+  return out;
+};
+// A game set-up kept in My work or a backup. Its questions are cleaned when it opens.
+gameStudio.readSetup = d => {
+  const a = d && d.schema === 'mathengine-game-1' && d.assignment; if (!a || gameStudio.check(a).length) throw Error('That game set-up could not be read.');
+  return { schema: d.schema, game: /^[a-z0-9-]{2,40}$/.test(d.game || '') ? d.game : '', name: String(d.name || '').slice(0, 60), assignment: a };
+};
+
+/* ---------- Games ----------
+   The screen itself is Game Studio (../../gamestudio). This file gives it the open worksheet and a place to keep things.
+   Imported games and saved game set-ups live in their own database, so V6.9 can go on using the My work database as it is. */
+const GAME_WORK = 'mathengine.v7.game', gamesRoot = $('#games'); let studio70 = null;
+gamesRoot.addEventListener('keydown', e => e.stopPropagation());
+const readGameSetup = d => gameStudio.readSetup(d);
+function leaveGames() { if (!document.body.classList.contains('gamesMode')) return; document.body.classList.remove('gamesMode'); $('#openGames').setAttribute('aria-pressed', 'false'); }
+function openGames() {
+  closeMenus(); toggleDrawer(false); pop.hidden = true; $('#toast').hidden = true; select46(false); select41(false); document.body.classList.add('gamesMode');
+  $('#generator41').setAttribute('aria-pressed', 'false'); $('#openGames').setAttribute('aria-pressed', 'true');
+  if (studio70) studio70.show(); else studio70 = gameStudio({
+    root: gamesRoot, engine: E, version: 'MathEngine V7.5', sheet: () => JSON.parse(JSON.stringify(payload())), save: (name, text) => saveFile(name, new Blob([text], { type: 'text/html' })),
+    async load() {
+      let work = null, games = {}; try { work = JSON.parse(localStorage.getItem(GAME_WORK)); } catch { /* start empty */ }
+      try { for (const g of await gameDo('games', 'readonly', s => s.getAll())) games[g.id] = { config: g.config, html: g.html }; } catch { /* games can still be imported for this visit */ }
+      return { work, games };
+    },
+    keepWork(w) { try { localStorage.setItem(GAME_WORK, JSON.stringify(w)); return true; } catch { return false; } },
+    keepGame: (id, g) => gameDo('games', 'readwrite', s => s.put({ id, ...g })).then(() => true, () => false),
+    dropGame: id => gameDo('games', 'readwrite', s => s.delete(id)).catch(() => {}),
+    keepSent, sent: async () => { const l = await sentAll().catch(() => []), w = await gameDo('work', 'readonly', s => s.getAll()).catch(() => []); return [...l, ...w.sort((a, b) => b.at - a.at).map(e => e.data)]; },
+    review: reviewFromReport,
+    keepGameWork: async d => (await keepWork('game', d, d.assignment.title)).name
+  });
+  return studio70;
+}
+$('#openGames').onclick = openGames;
+async function openGameSetup(d) { const s = openGames(); await s.ready; s.openSetup(d); }
+/* The class report's weak skills become a review worksheet, built the same way as Reteach */
+function reviewFromReport({ title, list, used, each, warm }) {
+  const taken = new Set(); for (const u of used) { try { taken.add(identity(E.make(u.type, u.opts, u.seed))); } catch { /* a question this version can't rebuild */ } }
+  const { doc } = reviewDoc(list.map(s => ({ id: s.type, opts: s.opts, n: each, title: E.byId[s.type].name })), warm ? [...new Set(list.map(s => prereq63[s.type]).filter(id => E.byId[id] && !list.some(s => s.type === id)))] : [], taken, 1); doc.title = title;
+  $('#generator41').click(); commit(() => { state = doc; view = 'student'; }); toast('Review worksheet opened. Undo brings back your last worksheet.', true);
+}
+window.__ME = { get games() { return studio70; },  get state() { return state; }, resolveAll, slots, sheetHTML, gridKeyHTML, importPayload, payload, ACT, ACT_ORDER, build46, makeRows46, newActivity, readActivity, save46, fitAll46, parts46, stepHelp, activityWord, packWord, playHTML, quizRows, typed46, PLAYABLE, buildPack, packFiles, readBackup, lessons, allowed46, ansKey46, get activity() { return A46; }, get activityOut() { return out46; } };
 })();
 
 </script>
@@ -9574,6 +10525,8 @@ window.__ME = { get state() { return state; }, resolveAll, slots, sheetHTML, gri
 #start42 .more42{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px}#start42 .more42 button{padding:16px 24px;gap:4px;color:#17466b}#start42 .more42 strong{font-size:18px}
 @media(max-width:650px){#start42 .more42{grid-template-columns:1fr;gap:12px}}
 @media(min-width:900px){#start42 article{width:min(1080px,100%);padding:22px}#start42 section{grid-template-columns:repeat(3,1fr)}#start42 h1{margin:8px 0 18px}#start42 section button{padding:18px}#start42 svg{height:110px}#start42 p{margin-top:14px}}
+
+@media(min-width:1000px){#start42 article{width:min(1240px,100%)}#start42 section{grid-template-columns:repeat(4,1fr);gap:16px}}
 </style>
 <dialog id="start42" aria-labelledby="welcomeTitle"><article>
 <small>MathEngine &nbsp; / &nbsp; Algebra 1A</small>
@@ -9583,17 +10536,19 @@ window.__ME = { get state() { return state; }, resolveAll, slots, sheetHTML, gri
 <strong>Worksheet</strong><span>Build a complete worksheet, quiz or review. Choose skills, set the number of questions and print a matching answer key.</span><b>Build a worksheet →</b></button>
 <button id="goActivities"><svg aria-hidden="true" viewBox="0 0 300 130" fill="white" stroke="currentColor" stroke-width="1.8"><path d="M96 34H142M188 34H204M165 56V74M96 96H142M204 56V74" stroke="#d98a3d" stroke-width="3"/><rect x="50" y="14" width="46" height="40" rx="6"/><rect x="142" y="14" width="46" height="40" rx="6"/><rect x="204" y="14" width="46" height="40" rx="6"/><rect x="50" y="76" width="46" height="40" rx="6"/><rect x="142" y="76" width="46" height="40" rx="6"/><rect x="204" y="76" width="46" height="40" rx="6"/></svg>
 <strong>Activities</strong><span>Turn skills or your worksheet into a maze, circuit, matching set, puzzle or game, with a checked answer key.</span><b>Make an activity →</b></button>
+<button id="goGames"><svg aria-hidden="true" viewBox="0 0 300 130" fill="white" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M150 12 216 38V92L150 118 84 92V38Z"/><path d="M84 38 118 80 150 12 182 80 216 38M118 80H182L150 118ZM118 80 84 92M182 80 216 92" fill="none"/><text x="150" y="74" text-anchor="middle" font-family="Georgia" font-size="19" font-weight="700" fill="currentColor" stroke="none">20</text></svg>
+<strong>Games</strong><span>Import a game, fill it with skills or your worksheet, and save one file for students to play.</span><b>Make a game →</b></button>
 <button id="goFigures"><svg aria-hidden="true" viewBox="0 0 300 130" fill="none" stroke="currentColor"><defs><pattern id="squares42" width="12" height="12" patternUnits="userSpaceOnUse" x="6"><path d="M0 12V0H12" stroke="#97cabc"/></pattern></defs><rect x="66" y="12" width="168" height="108" fill="url(#squares42)" stroke="#97cabc"/><path d="M66 60H234M150 12V120"/><path d="M90 36L126 96 186 24 218 56M207 54L218 56 216 45" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="36" r="5" stroke-width="2.5" fill="white"/><circle cx="126" cy="96" r="4" fill="currentColor"/></svg>
 <strong>Math Figures Studio</strong><span>Make a graph, diagram or model for a worksheet you’re writing by hand. Copy the image or save it as PNG or SVG.</span><b>Create a figure →</b></button>
 </section>
-<div class="more42"><button id="goPack"><strong>Lesson pack</strong><span>Pick a lesson. Get worked examples, practice, an activity, an exit ticket and keys together.</span></button><button id="goWork"><strong>My work</strong><span>Open a worksheet or activity you saved in this browser.</span></button><button id="goHelp"><strong>Help</strong><span>New here? Make a worksheet in two minutes, or read the teacher guide.</span></button></div>
+<div class="more42"><button id="goPack"><strong>Lesson pack</strong><span>Pick a lesson. Get worked examples, practice, an activity, an exit ticket and keys together.</span></button><button id="goWork"><strong>My work</strong><span>Open a worksheet, activity or game you saved in this browser.</span></button><button id="goHelp"><strong>Help</strong><span>New here? Make a worksheet in two minutes, or read the teacher guide.</span></button></div>
 <p>Send a figure to your worksheet by choosing <strong style="font-size:inherit;letter-spacing:0">Add to worksheet</strong> in the studio. Your figure and question will appear in your worksheet.</p>
 </article></dialog>
 <script>
 {
  const start=document.getElementById('start42')
  document.getElementById('home42').onclick=()=>start.showModal()
- for(const [from,to] of [['goProblems','generator41'],['goActivities','openAct'],['goFigures','openFS']])document.getElementById(from).onclick=()=>{
+ for(const [from,to] of [['goProblems','generator41'],['goActivities','openAct'],['goGames','openGames'],['goFigures','openFS']])document.getElementById(from).onclick=()=>{
  start.close();const tab=document.getElementById(to);tab.click();tab.focus()
  }
  start.onkeydown=e=>e.stopPropagation()
