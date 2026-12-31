@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="frame-src 'self' blob: data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MathEngine · Algebra 1A V7.7</title>
+<title>MathEngine · Algebra 1A V7.8</title>
 <meta name="description" content="Build Algebra 1A practice sets, reviews and quizzes with matching answer keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316324a'/%3E%3Ctext x='7' y='24' fill='white' font-size='22' font-family='Georgia'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <style>
@@ -645,7 +645,7 @@ body.gamesMode>:is(.top,.layout,#drawer,#act46,#fig40){display:none!important}
 <body>
 <nav id="workTabs" aria-label="MathEngine workspaces"><button id="home42">Home</button><button id="generator41" aria-pressed="true">Worksheet</button><button id="openAct" aria-pressed="false">Activities</button><button id="openGames" aria-pressed="false">Games</button><button id="openFS" aria-pressed="false">Figures</button><button id="openWork">My work</button><button id="openHelp">Help</button></nav>
 <header class="top" role="banner">
-  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V7.7</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V7.8</span></div>
   <button class="tbtn libtoggle" id="libToggle" aria-expanded="true" aria-controls="library">Library</button>
   <div class="seg" role="group" aria-label="Worksheet type" id="modeSeg">
     <button data-mode="practice">Practice</button><button data-mode="review">Review</button><button data-mode="quiz">Quiz</button>
@@ -8936,8 +8936,8 @@ function drawGuide() {
   if (!guideBox.open) guideBox.showModal();
 }
 const showGuide = id => { guideAt = GUIDE.some(g => g.id === id) ? id : guideAt; const s = $('#start42'); if (s && s.open) s.close(); drawGuide(); };
-const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V7.7 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
-const testerText = () => `MathEngine V7.7 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
+const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V7.8 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
+const testerText = () => `MathEngine V7.8 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
 guideBox.addEventListener('click', async e => {
   const b = e.target.closest('[data-g]'); if (!b) return; const w = b.dataset.g, v = b.dataset.v;
   if (w === 'close') guideBox.close(); else if (w === 'at') { guideAt = v; drawGuide(); const n = guideBox.querySelector('[aria-current]'); if (n) n.focus(); }
@@ -10143,8 +10143,8 @@ function makeQuestion(row, config, seen) {
 const openSheet = () => { const d = host.sheet(); return d?.schema === 'mathengine-2' && d.state?.sections?.some(s => s?.items?.length) ? d : null; };
 // forms: which of the worksheet's versions to read. Each row gets one list of questions for each of them.
 function fromWorksheet(d, config, forms) {
-  const s = d.state, open = 'ABCDE'.includes(s.version) && s.version ? s.version : 'A', F = forms || [open], rows = [], lost = new Map(), stems = F.map(() => new Set()), used = F.map(() => new Set()), frozen = d.frozen || {}; let no = 0;
-  const get = (it, seed) => { const f = frozen[`${it.typeId}|${JSON.stringify(it.opts)}|${seed >>> 0}`] || frozen[`${it.typeId}|${JSON.stringify(ENGINE.withDefaults(ENGINE.byId[it.typeId], it.opts || {}))}|${seed >>> 0}`]; if (f && typeof f.stem === 'string' && Array.isArray(f.choices) && f.choices[0] === f.answer) return { ...f, typeId: it.typeId, seed }; return ENGINE.make(it.typeId, it.opts, seed); };
+  const s = d.state, open = 'ABCDE'.includes(s.version) && s.version ? s.version : 'A', F = forms || [open], rows = [], lost = new Map(), stems = F.map(() => new Set()), used = F.map(() => new Set()), frozen = d.frozen || {}, turned = new Map(); let no = 0;
+  const get = (it, seed) => { const f = frozen[`${it.typeId}|${JSON.stringify(it.opts)}|${seed >>> 0}`] || frozen[`${it.typeId}|${JSON.stringify(ENGINE.withDefaults(ENGINE.byId[it.typeId], it.opts || {}))}|${seed >>> 0}`]; if (f && typeof f.stem === 'string' && Array.isArray(f.choices) && f.choices[0] === f.answer) { let now = null; try { now = ENGINE.make(it.typeId, it.opts, seed); } catch (e) { /* these settings are no longer accepted */ } return now && now.stem === f.stem && JSON.stringify(now.choices) === JSON.stringify(f.choices) && JSON.stringify(now.steps) === JSON.stringify(f.steps || []) && now.prompt === (f.prompt || '') && now.openAnswer === (f.openAnswer || '') ? now : { ...f, typeId: it.typeId, seed }; } /* the full question holds more than the saved text, such as what a typed point is checked against */ return ENGINE.make(it.typeId, it.opts, seed); };
   for (const sec of s.sections || []) for (const it of sec?.items || []) {
     const T = ENGINE.byId[it.typeId], n = ++no, skip = (why, v) => { const l = lost.get(n) || { n, name: T ? T.name : 'Unknown skill', why, in: [] }; l.in.push(v); lost.set(n, l); }; if (!T) { F.forEach(v => skip('This version of MathEngine does not have the skill.', v)); continue; } let row = null;
     F.forEach((v, k) => {
@@ -10152,13 +10152,13 @@ function fromWorksheet(d, config, forms) {
         // the same rule MathEngine uses to find the question on versions B to E
         let p, seed = it.seed; if (v === 'A') p = get(it, seed); else if (it.vseeds?.[v] != null) p = get(it, seed = it.vseeds[v]); else for (let t = 0; t < 8; t++) { p = get(it, seed = ENGINE.hashSeed(it.seed, v, t)); if (!stems[k].has(p.stem)) break; } stems[k].add(p.stem);
         const four = p.choices.length === 4, mc = (it.format === 'mc' || p.mcOnly) && four, TT = { ...T, directions: sec.directions ?? T.directions }; let r; for (const how of mc ? ['mc'] : four ? ['open', 'mc'] : ['open']) { r = storeProblem(TT, p, how); if (r.item && !fits(r.item, config)) r = { why: 'This game can’t ask it.' }; if (r.item) break; }
-        if (!r.item) return skip(r.why, v); if (used[k].has(sameAs(r.item))) return skip('It is in the worksheet twice.', v); used[k].add(sameAs(r.item)); r.item.s = T.id; const own = T.id === 'teacher_item' || T.id === 'figure40', opts = own ? {} : ENGINE.withDefaults(T, it.opts || {}); if (opts.level) r.item.d = +opts.level;
+        if (!r.item) return skip(r.why, v); if (used[k].has(sameAs(r.item))) return skip('It is in the worksheet twice.', v); used[k].add(sameAs(r.item)); if (!mc && r.item.c) turned.set(n, T.name); r.item.s = T.id; const own = T.id === 'teacher_item' || T.id === 'figure40', opts = own ? {} : ENGINE.withDefaults(T, it.opts || {}); if (opts.level) r.item.d = +opts.level;
         if (!row) { const id = [T.id, JSON.stringify(opts), mc, sec.id].join(); row = rows[rows.length - 1]; if (row?.id !== id) rows.push(row = { id, type: own ? null : T.id, name: String(sec.typeId === T.id && sec.title || T.name).slice(0, 80), opts, how: mc ? 'mc' : 'open', lists: F.map(() => []) }); }
         row.lists[k].push({ seed, item: r.item });
       } catch (e) { skip('It could not be made again.', v); }
     });
   }
-  rows.forEach(r => delete r.id); return { title: String(s.title || ''), form: F.join(', '), rows, left: [...lost.values()].map(l => ({ ...l, in: l.in.length === F.length ? '' : l.in.join(', ') })) };
+  rows.forEach(r => delete r.id); return { title: String(s.title || ''), form: F.join(', '), rows, turned: [...turned].map(([n, name]) => ({ n, name })), left: [...lost.values()].map(l => ({ ...l, in: l.in.length === F.length ? '' : l.in.join(', ') })) };
 }
 
 /* ===== Game Studio: pick a game, pick questions, choose settings, save the student file ===== */
@@ -10218,7 +10218,7 @@ function takeSheet(d, file) {
   const r = fromWorksheet(d, config(), W.n > 1 ? vs().map(v => L[v]) : null), again = W.rows.some(x => x.from), lost = r.left.length ? ` ${r.left.length} left out. See the list below.` : ''; if (!r.rows.length) { W.left = r.left; say('None of that worksheet’s questions can be used in this game.'); return draw('questions'); }
   W.rows = W.rows.filter(x => !x.from); let twice = 0; const have = vs().map(v => new Set(all(v).map(q => sameAs(q.item)))); for (const row of r.rows) { row.from = 'sheet'; row.lists = row.lists.map((l, v) => l.filter(q => { if (have[v].has(sameAs(q.item))) { twice++; return false; } return true; })); }
   W.rows.unshift(...r.rows.filter(x => x.lists.some(l => l.length))); if (!W.title.trim() || W.title === W.sheet?.title) W.title = r.title.slice(0, 60); W.sheet = { title: r.title.slice(0, 60), form: r.form, mark: file ? 0 : sheetMark(d) }; W.left = r.left; openRow = null; keep();
-  const n = W.rows.filter(x => x.from).reduce((t, x) => t + x.lists[0].length, 0); say(`${again ? 'Updated. ' : ''}${plural(n, 'question')} imported from “${r.title || 'Worksheet'}”, ${W.n > 1 ? `versions ${r.form}` : `version ${r.form}`}. They are the same questions as on the worksheet.${lost}${twice ? ` ${twice} were already here.` : ''}`, true); draw('questions');
+  const n = W.rows.filter(x => x.from).reduce((t, x) => t + x.lists[0].length, 0), changed = r.turned.length ? ` ${plural(r.turned.length, 'open response question')} became multiple choice here, because a game can’t check every right answer: ${r.turned.map(x => `question ${x.n} (${x.name})`).join(', ')}.` : ''; say(`${again ? 'Updated. ' : ''}${plural(n, 'question')} imported from “${r.title || 'Worksheet'}”, ${W.n > 1 ? `versions ${r.form}` : `version ${r.form}`}. They are the same questions as on the worksheet.${changed}${lost}${twice ? ` ${twice} were already here.` : ''}`, true); draw('questions');
 }
 // More versions: worksheet questions come from the worksheet's own versions. Other skills get new questions of the same kind.
 function setVersions(n) {
@@ -10484,7 +10484,7 @@ function openGames() {
   closeMenus(); toggleDrawer(false); pop.hidden = true; $('#toast').hidden = true; select46(false); select41(false); document.body.classList.add('gamesMode');
   $('#generator41').setAttribute('aria-pressed', 'false'); $('#openGames').setAttribute('aria-pressed', 'true');
   if (studio70) studio70.show(); else studio70 = gameStudio({
-    root: gamesRoot, engine: E, version: 'MathEngine V7.7', sheet: () => JSON.parse(JSON.stringify(payload())), save: (name, text) => saveFile(name, new Blob([text], { type: 'text/html' })),
+    root: gamesRoot, engine: E, version: 'MathEngine V7.8', sheet: () => JSON.parse(JSON.stringify(payload())), save: (name, text) => saveFile(name, new Blob([text], { type: 'text/html' })),
     async load() {
       let work = null, games = {}; try { work = JSON.parse(localStorage.getItem(GAME_WORK)); } catch { /* start empty */ }
       try { for (const g of await gameDo('games', 'readonly', s => s.getAll())) games[g.id] = { config: g.config, html: g.html }; } catch { /* games can still be imported for this visit */ }

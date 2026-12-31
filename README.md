@@ -58,7 +58,7 @@ The Penny Skyscraper asks: would you take \$1,000,000 now, or a penny that doubl
 We built the same thing twice: a worksheet that becomes a dungeon game. Compare how the questions get from one tool to the other.
 
 - **Approach 1: pass a file.** The two tools below are separate. MathEngine saves the questions as a JSON file, and the game imports it. Each tool works without the other, and any program that writes the same JSON can join in. The teacher has more steps and an extra file to keep track of.
-- **Approach 2: build it in.** The newer [MathEngine V7.7](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A.html) imports the [Seals V2.1 game](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Seals_of_the_Deep.html) itself, fills it with the worksheet, and saves one student file. The teacher never sees JSON, but every game has to follow MathEngine’s game standard.
+- **Approach 2: build it in.** The newer [MathEngine V7.8](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A.html) imports the [Seals V2.1 game](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Seals_of_the_Deep.html) itself, fills it with the worksheet, and saves one student file. The teacher never sees JSON, but every game has to follow MathEngine’s game standard.
 
 | | |
 |---|---|
