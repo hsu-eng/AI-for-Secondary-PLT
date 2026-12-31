@@ -53,6 +53,18 @@ The Penny Skyscraper asks: would you take \$1,000,000 now, or a penny that doubl
 | <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_ChatGPT_Astra_V3.html"><img src="thumbnails/penny-chatgpt.jpg" width="300" alt="Screenshot of Penny Skyscraper · ChatGPT"></a> | **Penny Skyscraper · ChatGPT**<br>Algebra 1 · 35 KB · made with ChatGPT<br><br>An illustrated version with landmarks for scale and a linked graph, table and equation.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_ChatGPT_Astra_V3.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=penny-chatgpt)** |
 | <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Gemini_Neon.html"><img src="thumbnails/penny-gemini.jpg" width="300" alt="Screenshot of Penny Skyscraper · Gemini"></a> | **Penny Skyscraper · Gemini**<br>Algebra 1 · 129 KB · made with Gemini<br><br>A neon version that sets the doubling penny beside a \$100,000-a-day plan.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Penny_Skyscraper_Gemini_Neon.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=penny-gemini)** |
 
+## One idea, two approaches
+
+We built the same thing twice: a worksheet that becomes a dungeon game. Compare how the questions get from one tool to the other.
+
+- **Approach 1: pass a file.** The two tools below are separate. MathEngine saves the questions as a JSON file, and the game imports it. Each tool works without the other, and any program that writes the same JSON can join in. The teacher has more steps and an extra file to keep track of.
+- **Approach 2: build it in.** The newer [MathEngine V7.5](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A.html) imports the [Seals V2.1 game](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Seals_of_the_Deep.html) itself, fills it with the worksheet, and saves one student file. The teacher never sees JSON, but every game has to follow MathEngine’s game standard.
+
+| | |
+|---|---|
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A_V6.9.html"><img src="thumbnails/mathengine-json.jpg" width="300" alt="Screenshot of MathEngine V6.9 · JSON export"></a> | **MathEngine V6.9 · JSON export**<br>Algebra 1A · 926 KB<br><br>Step 1. Build a worksheet, open Game export, and press Question bank JSON to save the questions.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/MathEngine_1A_V6.9.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=mathengine-json)** |
+| <a href="https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Seals_of_the_Deep_V1.8.html"><img src="thumbnails/seals-json.jpg" width="300" alt="Screenshot of Seals of the Deep V1.8 · JSON import"></a> | **Seals of the Deep V1.8 · JSON import**<br>Algebra 1 · 333 KB<br><br>Step 2. Open Teacher tools, add the JSON file, and make the student file. It also reads finish codes.<br><br>**[Open](https://hsu-eng.github.io/AI-for-Secondary-PLT/apps/Seals_of_the_Deep_V1.8.html)** · **[Download](https://hsu-eng.github.io/AI-for-Secondary-PLT/?download=seals-json)** |
+
 ## Teacher tool
 
 | | |
