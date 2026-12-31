@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MathEngine · Algebra 1A V6.6</title>
+<title>MathEngine · Algebra 1A V6.9</title>
 <meta name="description" content="Build Algebra 1A practice sets, reviews and quizzes with matching answer keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316324a'/%3E%3Ctext x='7' y='24' fill='white' font-size='22' font-family='Georgia'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <style>
@@ -598,7 +598,7 @@ body.activityMode>:is(.top,.layout,#drawer){display:none!important}
 <body>
 <nav id="workTabs" aria-label="MathEngine workspaces"><button id="home42">Home</button><button id="generator41" aria-pressed="true">Worksheet</button><button id="openAct" aria-pressed="false">Activities</button><button id="openFS" aria-pressed="false">Figures</button><button id="openWork">My work</button><button id="openHelp">Help</button></nav>
 <header class="top" role="banner">
-  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V6.6</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true">Σ</span><span class="bname">MathEngine</span><span class="bsub">Algebra 1A · V6.9</span></div>
   <button class="tbtn libtoggle" id="libToggle" aria-expanded="true" aria-controls="library">Library</button>
   <div class="seg" role="group" aria-label="Worksheet type" id="modeSeg">
     <button data-mode="practice">Practice</button><button data-mode="review">Review</button><button data-mode="quiz">Quiz</button>
@@ -670,7 +670,7 @@ body.activityMode>:is(.top,.layout,#drawer){display:none!important}
    ========================================================================== */
 (function (root) {
 'use strict';
-const ENGINE_VERSION = '6.6.0';
+const ENGINE_VERSION = '6.9.0';
 
 /* ---------- Seeded randomness ---------- */
 function hashSeed() {
@@ -2839,7 +2839,7 @@ def({
   }
 });
 
-const COUNT = { one: 'One solution: the slopes are different', none: 'No solution: same slope, different y-intercepts', inf: 'Infinitely many solutions: the equations are the same line', bad: 'No solution: the slopes are different' };
+const COUNT = { one: 'One solution: the slopes are different', none: 'No solution: the lines are parallel (same slope, different y-intercepts)', inf: 'Infinitely many solutions: both equations represent the same line', bad: 'No solution: the slopes are different' };
 def({
   id: 'sys_count', unit: 'systems', name: 'Number of solutions',
   directions: 'Without solving, decide how many solutions each system has. Explain.',
@@ -2854,7 +2854,7 @@ def({
     const show = (mm, b, force) => (o.level > 1 && (force || R.chance(0.5)) ? stdText(stdOf(mm, b).map(v => v * (force ? fac : 1))) : siText(mm, b));
     const e1 = siText(m1, b1);
     const e2 = kind === 'inf' && o.level === 1 ? (b1 ? `${YV} = ${num(b1)}${Q.of(m1).n < 0 ? ` ${MINUS} ` : ' + '}${slopeCoef(Q.of(m1).n < 0 ? m1.neg() : m1)}${XV}` : `${YV} = ${expr([[m1, XV]])}`) : show(m2, b2, kind === 'inf' && o.level > 1);
-    return { stem: m(sysHTML(e1, e2)), answer: COUNT[kind], distractors: Object.keys(COUNT).filter(k => k !== kind).map(k => COUNT[k]), longAnswer: `${COUNT[kind]} (${m(`${V('m')} = ${qh(m1)}, ${V('b')} = ${num(b1)}`)} and ${m(`${V('m')} = ${qh(m2)}, ${V('b')} = ${num(b2)}`)}).`, steps: ['Write both equations in slope-intercept form and compare slopes and y-intercepts.'], check: true };
+    return { stem: m(sysHTML(e1, e2)), answer: COUNT[kind], distractors: Object.keys(COUNT).filter(k => k !== kind).map(k => COUNT[k]), longAnswer: `${COUNT[kind]}. Here ${m(`${V('m')} = ${qh(m1)}, ${V('b')} = ${num(b1)}`)} and ${m(`${V('m')} = ${qh(m2)}, ${V('b')} = ${num(b2)}`)}.`, steps: ['Write both equations in slope-intercept form and compare slopes and y-intercepts.', { one: 'The slopes are different, so the lines cross at one point.', none: 'The slopes are the same and the y-intercepts are different, so the lines are parallel and never meet.', inf: 'The slopes and y-intercepts are the same, so the lines coincide. Both equations represent the same line.' }[kind]], check: true };
   }
 });
 
@@ -3025,7 +3025,7 @@ def({
       stem: `${nm} says that the ${word} ${m(disp)} is ${claimRat ? 'rational' : 'irrational'}. Is ${nm} correct? Explain your reasoning.`,
       answer: `${verdict}: it is ${truth}`, longAnswer: `${verdict}. ${reason}`,
       distractors: [`${correct ? 'No' : 'Yes'}: it is ${isRat ? 'irrational' : 'rational'}`, `${correct ? 'No' : 'Yes'}: you cannot tell without a calculator`, `${verdict}: every ${word} of two real numbers is ${truth}`],
-      steps: [reason], check: true
+      steps: [reason, isRat ? `As a decimal, the ${word} ends or repeats.` : `As a decimal, the ${word} never ends and never repeats.`], check: true
     };
   }
 });
@@ -3193,7 +3193,7 @@ def({
     };
     if (o.ask === 'each') {
       const isLin = R.chance(0.5), T = isLin ? linear() : R.pick(Object.values(NON))();
-      return { stem: xyTable(T.rows), prompt: 'Could this table represent a linear function? Explain.', answer: isLin ? 'Yes: the rate of change is constant' : 'No: the rate of change is not constant', longAnswer: `${isLin ? 'Yes' : 'No'}. ${T.why}`, distractors: [isLin ? 'No: the rate of change is not constant' : 'Yes: the rate of change is constant', 'Yes: the x-values go up by the same amount', 'No: the y-values are not in order'], steps: ['Find the change in y for each equal change in x. Linear means the rate of change is always the same.'], check: true };
+      return { stem: xyTable(T.rows), prompt: 'Could this table represent a linear function? Explain.', answer: isLin ? 'Yes: the rate of change is constant' : 'No: the rate of change is not constant', longAnswer: `${isLin ? 'Yes' : 'No'}. ${T.why}`, distractors: [isLin ? 'No: the rate of change is not constant' : 'Yes: the rate of change is constant', 'Yes: the x-values go up by the same amount', 'No: the y-values are not in order'], steps: ['Find the rate of change (slope) between rows: change in y ÷ change in x.', T.why.startsWith('An x') ? 'One x-value has two different y-values, so the table is not a function and cannot be linear.' : isLin ? 'The rate of change is constant, so the table is linear.' : 'The rate of change is not constant, so the table is not linear.'], check: true };
     }
     const L0 = linear(), others = R.shuffle(Object.keys(NON)).slice(0, 3).map(k => NON[k]());
     return { stem: 'Which of the following tables could represent a linear function?', answer: xyTable(L0.rows), distractors: others.map(t => xyTable(t.rows)), mcOnly: true, choiceWidth: 'tbl', steps: [L0.why, 'In each of the other tables the rate of change is not constant.'], check: true };
@@ -3334,6 +3334,7 @@ def({
       openPrompt: ' ',
       response: `<div class="rtext">a) Write the coordinates of any point that is a solution${sys ? ' of the system' : ''}.<br>b) Write the coordinates of any point that is NOT a solution.</div>`,
       answer: m(ptText(...sol)), distractors: wrong.map(m),
+      _lines: ls.map(l => sig(ineqLineText(l.mm, l.b, l.op)).replace(/-/g, '−')),
       openAnswer: `a) any point in the ${sys ? 'overlapping ' : ''}shaded region (not on a dashed line), for example ${m(ptText(...sol))}<br>b) any point outside it${ls.some(l => l.op.length === 1) ? ' or on a dashed line' : ''}, for example ${m(ptText(...nonsol))}`,
       steps: [sys ? 'A solution must be in the region shaded by both inequalities.' : 'A solution is in the shaded region.', `${ls.some(l => l.op.length === 1) ? 'Points on a dashed boundary are not solutions; ' : ''}${ls.some(l => l.op.length === 2) ? 'points on a solid boundary are solutions.' : ''}`, `Check ${m(ptText(...sol))}: it makes ${sys ? 'both inequalities' : 'the inequality'} true.`], check: inAll(...sol)
     };
@@ -3848,7 +3849,7 @@ extra('U2L5','verify_eq','Check a solution in the original equation',R=>{
 // A15
 extra('U2L6–7','solution_count','One, none or infinitely many solutions',R=>{
  let a=R.int(2,7),b=R.nz(-6,6),mode=R.int(0,2),x=R.nz(-6,6),c=mode===0?a+1:a,h=a*b+(mode===0?-x:mode===1?R.nz(-5,5):0)
- return ['Classify the solution set. Justify your answer.<br>'+m(a+'(x'+plus(b)+') = '+lin25(c,h)),[m('x = '+num(x))+' only','No solution','Infinitely many solutions'][mode],[m(lin25(a,a*b)+' = '+lin25(c,h)),mode===0?m(num(a*b)+' = '+lin25(1,h)):m(num(a*b)+' = '+num(h))+(mode===1?' is false.':' is always true.')]]
+ return ['Classify the solution set. Justify your answer.<br>'+m(a+'(x'+plus(b)+') = '+lin25(c,h)),[m('x = '+num(x))+' only','No solution','Infinitely many solutions'][mode],[step('Distribute:',lin25(a,a*b)+' = '+lin25(c,h)),...(mode===0?[step('Subtract '+lin25(a,0)+' from both sides:',num(a*b)+' = '+lin25(1,h))]:['Subtract '+m(lin25(a,0))+' from both sides. The variables cancel: '+m(num(a*b)+' = '+num(h))+'.',mode===1?'This equation is false, so no value of x works.':'This equation is always true, so every value of x works.'])]]
 },4,true)
 extra('U2L8','race_gap','Catch-up race with a head start',R=>{
  let v=R.int(2,5),d=R.int(1,4),t=R.int(4,15),h=t*d
@@ -4026,7 +4027,7 @@ function make(typeId, opts, seed) {
     const picked = R.shuffle(pool).slice(0, 3);
     for (const f of uniq(p.fillers || [])) if (picked.length < 3 && f !== p.answer && !picked.includes(f)) picked.push(f);
     if(typeId==='property'&&picked.some(x=>blockedText(sig(x))))continue; if(T.openOnly)picked.length=0; else if(picked.length<3 || (typeId==="property"&&picked.some(x=>blockedText(sig(x)))) || new Set([p.answer,...picked].map(visible)).size<4 || new Set([p.answer,...picked].map(v=>studio5.key(v))).size<4) continue;
-    return { typeId, seed: seed >>> 0, engine: ENGINE_VERSION, prompt: p.prompt || '', stem: p.stem, answer: p.answer, longAnswer: p.longAnswer || '', response: p.response || '', keyResponse: p.keyResponse || '', choices: [p.answer, ...R.shuffle(picked)], steps: p.steps || [],
+    return { typeId, seed: seed >>> 0, engine: ENGINE_VERSION, prompt: p.prompt || '', stem: p.stem, answer: p.answer, longAnswer: p.longAnswer || '', response: p.response || '', keyResponse: p.keyResponse || '', ...(p._lines ? {_lines: p._lines} : {}), choices: [p.answer, ...R.shuffle(picked)], steps: p.steps || [],
       openPrompt: p.openPrompt || '', openAnswer: p.openAnswer || '', mcOnly: !!p.mcOnly, choiceWidth: p.choiceWidth || '', slips: picked.reduce((o, c) => { const w = SLIPS.get(slipKey(c)); if (w) o[c] = w; return o; }, {}) };
   }
   throw new Error('Could not generate a valid “' + T.name + '” problem with these options.');
@@ -8853,8 +8854,8 @@ function drawGuide() {
   if (!guideBox.open) guideBox.showModal();
 }
 const showGuide = id => { guideAt = GUIDE.some(g => g.id === id) ? id : guideAt; const s = $('#start42'); if (s && s.open) s.close(); drawGuide(); };
-const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V6.6 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
-const testerText = () => `MathEngine V6.6 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
+const guidePages = () => { const page = (title, ids) => page46(title, '', ids.map(id => { const g = GUIDE.find(x => x.id === id); return `<div class="gpt"><h2>${g.name}</h2>${guideTopic(g)}</div>`; }).join(''), { first: false }); return [page('MathEngine V6.9 · Getting started', ['start','sheet','act','pack']),page('Project and discuss', ['present60','figures61','talk62']),page('Plan the next lesson', ['review63','bank64','lesson65']),page('Save, print and share',['online','save','print','private'])]; };
+const testerText = () => `MathEngine V6.9 · tester notes\n\n${TRY.map((t, i) => `[${tried.done.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}\n\nNotes:\n${tried.note.trim() || '(none)'}\n`;
 guideBox.addEventListener('click', async e => {
   const b = e.target.closest('[data-g]'); if (!b) return; const w = b.dataset.g, v = b.dataset.v;
   if (w === 'close') guideBox.close(); else if (w === 'at') { guideAt = v; drawGuide(); const n = guideBox.querySelector('[aria-current]'); if (n) n.focus(); }
@@ -8943,6 +8944,214 @@ act.save63=()=>saveFile('Targeted_Practice.mathengine.json',new Blob([withSheet(
 act.pack63=()=>saveFile('Targeted_Practice.zip',new Blob([DOCX.zip(withSheet(review63,()=>[['Student.html',printable(false)],['Teacher_Key.html',printable(true)],['Review.mathengine.json',JSON.stringify(payload())]]))],{type:'application/zip'}))
 act.open63=()=>{if(!review63)return;commit(()=>{state=review63;view='student'});studio.close();if(narrow.matches)toggleLibrary(false);toast('Review opened. Undo restores the previous worksheet.',true)}
 
+/* ===== Question parts for games =====
+   partsFor(id, p, answerHtml) -> { stem?, parts } or null
+   A game asks the parts in order. Each part has its own answer, so nothing has to be guessed from a sentence.
+   Every reader below matches one exact answer pattern. If a pattern does not match, it returns null and the question exports the old way.
+
+   Part kinds
+     choice  { label, ask, choices, correct, notes? }          notes: what to tell a student who picks that wrong choice
+     reason  the same as choice, for "explain why"             notes: the common mistake behind each wrong reason
+     select  { label, ask, choices, correct: [..] }            tick every one that fits
+     line    { label, ask, choices, correct }                  tap the wrong line of worked steps, keep the order
+     typed   { label, ask, key, accept?, set?, form?, fits?, not? }
+               accept: other right answers   set: an interval and an inequality both count   form: 'ps' point-slope, 'same' keep both sides
+               fits: any value or point that makes these true counts   not: any that does not
+     table   { label, ask, xl, yl, xs, ys }                    students fill in ys
+     graph   { label, ask, tool, ... }                         ax: [x low, high, step, y low, high, step], only when it is not -10 to 10
+               line e: equation   region e: inequality in x and y   abs e: y = a|x - h| + k   points pts: [[x, y]]
+               spot fits: any point that makes these true   piece pts: two ends [x, y, closed]   numline e: inequality in x, r: [low, high] */
+const PARTS67 = (() => {
+  const read = h => typed46(String(h || '').replace(/<svg[\s\S]*?<\/svg>|<table[\s\S]*?<\/table>/g, ' ')) || '';
+  const lt = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const typed = (label, ask, key, more) => ({ kind: 'typed', label, ask, key: String(key).trim(), ...more });
+  const pick = (kind, label, ask, list, keep) => ({ kind, label, ask, choices: list.map(v => v[0]), correct: 0, notes: list.map(v => v[1] || ''), ...(keep ? { keep: true } : {}) });
+  // Yes and No always stay in that order
+  const yesNo = (label, ask, yes) => ({ kind: 'choice', label, ask, choices: ['Yes', 'No'], correct: yes ? 0 : 1, keep: true });
+  const either = (label, ask, a, b, first) => ({ kind: 'choice', label, ask, choices: [a, b], correct: first ? 0 : 1, keep: true });
+  const why = (key, fill = {}, ask = 'Why?') => { const put = s => s.replace(/\{(\w+)\}/g, (_, k) => fill[k]); return pick('reason', 'Reason', ask, REASONS[key].map(([t, n]) => [put(t), n && put(n)])); };
+  const choicesOf = (p, label, ask) => p.choices?.length === 4 && new Set(p.choices).size === 4 ? [{ kind: 'choice', label, ask, choices: p.choices.slice(), correct: 0 }] : null;
+  const cut = (html, re) => html.replace(re, '').replace(/(<br>\s*)+$/, '').trim();
+  const cells = t => [...t.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(m => read(m[1]));
+  const signed = s => +String(s).replace('−', '-'), show = n => n < 0 ? '−' + -n : '' + n;
+
+  /* ----- Every reason students choose from. The first one is right. The second string is the mistake behind a wrong one. ----- */
+  const REASONS = {
+    function: [['Each input has exactly one output.'], ['Each output has exactly one input.', 'That test is backward. An output may repeat. Check the inputs.'], ['No output repeats.', 'Outputs are allowed to repeat. Check whether an input has two outputs.'], ['There are at least as many inputs as outputs.', 'Counting does not decide it. Check each input for a second output.']],
+    notFunction: [['One input has two different outputs.'], ['Two inputs share the same output.', 'Sharing an output is allowed. Look for an input with two outputs.'], ['The inputs are not in order.', 'The order never matters. Look for an input with two outputs.'], ['The outputs do not follow a pattern.', 'A function does not need a pattern. Look for an input with two outputs.']],
+    functionGraph: [['Every vertical line meets the graph at most once.'], ['Every horizontal line meets the graph at most once.', 'Use vertical lines. Each one stands for a single input.'], ['The graph has no breaks.', 'A function can have breaks. Use the vertical line test.'], ['The graph passes through the y-axis.', 'Crossing the y-axis does not decide it. Use the vertical line test.']],
+    notFunctionGraph: [['Some vertical line meets the graph more than once.'], ['Some horizontal line meets the graph more than once.', 'Use vertical lines. Horizontal lines check something else.'], ['The graph is not a straight line.', 'Curves can be functions. Use the vertical line test.'], ['The graph does not go on forever.', 'A function can stop. Use the vertical line test.']],
+    linear: [['The rate of change (slope) is constant.'], ['The x-values go up by the same amount.', 'Even steps in x are not enough. Find the rate of change between rows.'], ['No y-value repeats.', 'That can be true of a curve too. Find the rate of change between rows.'], ['Every x-value has a y-value.', 'That is true of any table. Find the rate of change between rows.']],
+    notLinear: [['The rate of change (slope) is not constant.'], ['The x-values go up by the same amount.', 'Even steps in x are fine. Find the rate of change between rows.'], ['Some of the numbers are negative.', 'Lines can have negative values. Find the rate of change between rows.'], ['The table does not include (0, 0).', 'A line does not have to pass through the origin. Find the rate of change between rows.']],
+    notLinearRepeat: [['An x-value repeats with two different y-values.'], ['Some of the numbers are negative.', 'Lines can have negative values. Look at the x-values.'], ['The table does not include (0, 0).', 'A line does not have to pass through the origin. Look at the x-values.'], ['The y-values are too far apart.', 'A line can be steep. Look at the x-values.']],
+    ratEnds: [['It is a decimal that ends.'], ['It is a repeating decimal.', 'Simplify it or divide first. Does the decimal go on?'], ['It is a never-ending, non-repeating decimal.', 'That would make it irrational. Simplify it or divide first.'], ['It can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.']],
+    ratRepeats: [['It is a repeating decimal.'], ['It is a decimal that ends.', 'Divide again. Does it ever stop?'], ['It is a never-ending, non-repeating decimal.', 'That would make it irrational. Look for digits that repeat.'], ['It can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.']],
+    irrational: [['It is a never-ending, non-repeating decimal.'], ['It is a repeating decimal.', 'A repeating decimal is rational.'], ['It is a decimal that ends.', 'A decimal that ends is rational.'], ['It can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.']],
+    ratPlusRat: [['The {op} is a decimal that ends or repeats.'], ['The {op} is a never-ending, non-repeating decimal.', 'Both numbers are rational, so each decimal ends or repeats. The {op} does too.'], ['The {op} can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.'], ['Both numbers are real numbers.', 'That is true of every {op} here. Think about what the decimal does.']],
+    ratPlusIrr: [['The {op} is a never-ending, non-repeating decimal.'], ['The {op} is a decimal that ends or repeats.', 'One of these numbers is irrational. Its decimal never ends and never repeats.'], ['The {op} can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.'], ['Both numbers are real numbers.', 'That is true of every {op} here. Think about what the decimal does.']],
+    irrTimesIrr: [['The product is a whole number, so its decimal ends.'], ['The product is a never-ending, non-repeating decimal.', 'Multiply the numbers under the roots. Is the result a perfect square?'], ['The product of two irrational numbers is always rational.', 'Try √2 · √3. That gives √6, which is irrational.'], ['The product can be written as a decimal.', 'Every real number can be written as a decimal. Look at what that decimal does.']],
+    flip: [['Dividing by a negative number reverses the inequality symbol.'], ['The constant should be added, not subtracted.', 'Line 2 is correct. Look at the step after it.'], ['The answer should have an equal sign.', 'The answer to an inequality is still an inequality.'], ['Dividing by a negative number never changes the symbol.', 'Test a number from the answer in line 1.']],
+    distribute: [['The {a} must multiply both terms inside the parentheses.'], ['The {a} should be added to each term.', 'A number in front of parentheses multiplies.'], ['The {k} should be multiplied by {a} too.', 'Only the terms inside the parentheses are multiplied.'], ['The {b} should be subtracted from {k} first.', 'The {b} is still inside the parentheses, so it cannot be moved yet.']],
+    substitute: [['The {c} must multiply every term of the expression for y.'], ['The {c} should only multiply the x-term.', 'That is the mistake. The {c} multiplies the whole expression.'], ['The expression for y should replace x.', 'The first equation says what y equals, so it replaces y.'], ['The two equations should be added.', 'Adding is a different method. Check the substitution.']],
+    noSolution: [['The variables cancel and leave a false equation.'], ['The variables cancel and leave a true equation.', 'Compare the two numbers that are left. Are they equal?'], ['x equals 0.', 'If x = 0 worked, there would be one solution. Test it.'], ['The equation has x on both sides.', 'Many equations with x on both sides have one solution.']],
+    allSolutions: [['The variables cancel and leave a true equation.'], ['The variables cancel and leave a false equation.', 'Compare the two numbers that are left. Are they equal?'], ['x can only be a positive number.', 'Test a negative number. It works too.'], ['The equation has x on both sides.', 'Many equations with x on both sides have one solution.']],
+    sysOne: [['The lines cross at one point: different slopes.'], ['The lines are parallel: same slope, different y-intercepts.', 'Write both in slope-intercept form and compare the slopes again.'], ['The lines coincide: both equations represent the same line.', 'Write both in slope-intercept form and compare the slopes again.'], ['Any two lines cross at one point.', 'Parallel lines never cross.']],
+    sysNone: [['The lines are parallel: same slope, different y-intercepts.'], ['The lines cross at one point: different slopes.', 'Lines with different slopes cross once. Compare the slopes again.'], ['The lines coincide: both equations represent the same line.', 'Compare the y-intercepts.'], ['The lines cross on the y-axis: same y-intercept.', 'Write both in slope-intercept form. Compare the slopes and the y-intercepts.']],
+    sysAll: [['The lines coincide: both equations represent the same line.'], ['The lines are parallel: same slope, different y-intercepts.', 'Compare the y-intercepts again.'], ['The lines cross at one point: different slopes.', 'Compare the slopes again.'], ['The lines cross on the y-axis: same y-intercept.', 'Write both in slope-intercept form. Compare the slopes and the y-intercepts.']],
+    parallel: [['The slopes are the same and the y-intercepts are different.'], ['The y-intercepts are the same.', 'Then the lines would meet at that point.'], ['The slopes are opposites.', 'Lines with opposite slopes cross.'], ['Both lines cross the y-axis.', 'So does every line that is not vertical.']],
+    sameLine: [['Both equations represent the same line.'], ['The slopes are different.', 'Write both in slope-intercept form and compare again.'], ['The y-intercepts are different.', 'Write both in slope-intercept form and compare again.'], ['One equation is in standard form.', 'The form does not matter. Compare the slopes and y-intercepts.']],
+    crossing: [['The slopes are different.'], ['The y-intercepts are different.', 'Parallel lines have different y-intercepts too. Compare the slopes.'], ['Both equations represent the same line.', 'Compare the slopes again.'], ['One equation is in standard form.', 'The form does not matter. Compare the slopes.']]
+  };
+
+  const setKey = s => s.replace(/^[^{]*/, ''), domain = (d, r) => [typed('Domain', 'What is the domain?', d, { set: true }), typed('Range', 'What is the range?', r, { set: true })];
+  const isFn = (yes, graph) => [yesNo('Function?', 'Is it a function?', yes), why((yes ? 'function' : 'notFunction') + (graph ? 'Graph' : ''))];
+  const OPS = { '≥': 'at least', '≤': 'at most', '>': 'more than', '<': 'less than' };
+
+  /* ----- graphing ----- */
+  const graph = (label, ask, tool, more) => ({ kind: 'graph', label, ask, tool, ...more }), LINE = 'Place two points on the line.', SIDE = 'Place two points on the line. Then choose solid or dashed, and a side to shade.';
+  const nl = (p, e) => { const m = String(p.response || p.keyResponse || p.answer).match(/aria-label="number line from (-?\d+) to (-?\d+)"/); return m && graph('Graph', 'Graph it on the number line.', 'numline', { e, r: [+m[1], +m[2]] }); };
+  const pairOf = html => { const m = html.match(/<span class="sys(?: branches)?">([\s\S]*)<\/span>/), rows = m && m[1].split(/<\/span><span>/).map(t => read(t)); return rows?.length === 2 ? rows : null; };
+  const lineStep = (p, e) => p.response && [graph('Graph', LINE, 'line', { e })];
+  const num2 = t => { const m = t.match(/^\(?(−?\d+)\)?(?:\/\(?(\d+)\)?)?$/); return m ? signed(m[1]) / (m[2] || 1) : NaN; };
+  // A plane that starts at 0. The y-step is the smallest one that keeps the grid readable and has two grid points on every line
+  function firstPlane(xmax, rules) {
+    const top = Math.max(...rules.flatMap(([m, b]) => [b, m * xmax + b])), step = [1, 2, 3, 4, 5, 6, 10, 15, 20, 25, 30, 50, 75, 100].find(s => top / s <= 20 && rules.every(([m, b]) => [...Array(xmax + 1).keys()].filter(x => Math.abs((m * x + b) / s - Math.round((m * x + b) / s)) < 1e-9).length > 1));
+    return step && [0, xmax, 1, 0, Math.ceil(top / step) * step, step];
+  }
+
+  // One reader for each skill: (p, a = the full answer as text, s = the question as text) -> parts
+  const READ = {
+    ineq_graph: (p, a, s) => { const g = nl(p, s); return g && [{ ...g, ask: '' }]; },
+    ineq_solve: (p, a) => { const g = p.response && nl(p, a); return g && [typed('Solve', 'Solve the inequality.', a), g]; },
+    compound: (p, a) => { const g = p.response && nl(p, a); return g && [typed('Solve', 'Solve the inequality.', a), g]; },
+    ineq_chain: (p, a) => { const m = a.match(/^(x [<>≤≥] \S+) · (.+?[\])])\. Examples in order: (\S+), (\S+)$/); return m && { stem: cut(p.stem, /<br>\(a\)[\s\S]*$/), parts: [typed('Solve', 'Solve the inequality.', m[1]), nl(p, m[1]), typed('Interval', 'Write the answer in interval notation.', m[2]), typed('Solution', 'Type any number that is a solution.', m[3], { fits: [m[1]] }), typed('Not one', 'Type any number that is <b>not</b> a solution.', m[4], { fits: [m[1]], not: true })] }; },
+    graphtable: (p, a) => {
+      const t = a.replace(/^Points: /, '').match(/\([^,]+, (?:\([^)]*\)\/\([^)]*\)|\([^)]*\)|[^()])+\)/g)?.map(v => v.slice(1, -1).split(/,\s*/)); if (!t || t.some(v => v.length !== 2 || isNaN(num2(v[1])))) return; const pts = t.map(v => [signed(v[0]), num2(v[1])]), whole = pts.filter(v => Number.isInteger(v[1])); if (whole.length < 2) return;
+      return [{ kind: 'table', label: 'Table', ask: 'Fill in the table.', xl: 'x', yl: 'y', xs: t.map(v => v[0]), ys: t.map(v => v[1].replace(/[()]/g, '')) }, graph('Graph', whole.length < pts.length ? `Plot the ${whole.length} points whose y-values are whole numbers.` : 'Plot every point from the table.', 'points', { pts: whole })];
+    },
+    graph_si: (p, a, s) => lineStep(p, s), graph_ps: (p, a, s) => lineStep(p, s), graph_std: (p, a, s) => lineStep(p, s), horiz_vert: (p, a, s) => /^[xy] = −?\d+$/.test(s) ? lineStep(p, s) : null,
+    abs_eq: (p, a, s) => p.response && [graph('Graph', 'Place the vertex first. Then place another point on the graph.', 'abs', { e: s })],
+    sys_graph: (p, a) => { const e = p.response && pairOf(p.stem); return e && [graph('First line', `Graph ${lt(e[0])}. ${LINE}`, 'line', { e: e[0] }), graph('Second line', `Graph ${lt(e[1])}. ${LINE}`, 'line', { e: e[1] }), typed('Solution', 'What is the solution of the system?', a, { words: true })]; },
+    ineq2_graph: (p, a, s) => p.response && [graph('Graph', SIDE, 'region', { e: s })],
+    sysineq_graph: p => { const e = p.response && pairOf(p.stem); return e && [...e.map((t, i) => graph(i ? 'Second' : 'First', `Graph ${lt(t)}. ${SIDE}`, 'region', { e: t })), graph('One solution', 'Place a point that is a solution of the system.', 'spot', { fits: e })]; },
+    shade_test: (p, a, s) => { const e = pairOf(p.stem.replace(/<\/span>\(b\)[\s\S]*$/, '</span>')), q = s.match(/\(b\) Is each point in S\? (.+)$/)?.[1].match(/\([^)]+\)/g), y = a.split(', '); return e && q?.length === y.length && { stem: p.stem.match(/<span class="sys">[\s\S]*(?=\(b\))/)[0], parts: [...e.map((t, i) => graph(i ? 'Second' : 'First', `Graph ${lt(t)}. ${SIDE}`, 'region', { e: t })), ...q.map((t, i) => yesNo(t, `Is ${t} a solution of the system?`, y[i] === 'Yes'))] }; },
+    piece_graph: p => {
+      const rows = p.stem.match(/<span class="sys branches">([\s\S]*)<\/span>/)?.[1].split(/<\/span><span>/).map(t => read(t).match(/^(.+?)\s+if (−?\d+) ([<≤]) x ([<≤]) (−?\d+)$/)); if (!rows || rows.some(r => !r)) return;
+      return { stem: cut(p.stem, /<br>Graph f\.[\s\S]*$/), parts: rows.map((r, i) => { const m = r[1].match(/^(−?)x(?: ([+−]) (\d+))?$/) || r[1].match(/^()()()(−?\d+)$/), f = x => m[4] !== undefined ? signed(m[4]) : (m[1] ? -x : x) + (m[3] ? (m[2] === '−' ? -m[3] : +m[3]) : 0), x = [signed(r[2]), signed(r[5])]; return graph('Piece ' + (i + 1), `Graph ${lt(r[1])} for ${lt(`${r[2]} ${r[3]} x ${r[4]} ${r[5]}`)}. Place both ends. Then make each one open or closed.`, 'piece', { pts: [[x[0], f(x[0]), r[3] === '≤'], [x[1], f(x[1]), r[4] === '≤']] }); }) };
+    },
+    figure40: (p, a, s) => { const m = s.match(/^Graph ([xy] = .+) on this coordinate plane\.$/); return m && { stem: `Graph <span class="m">${lt(m[1])}</span>.`, parts: [graph('Graph', LINE, 'line', { e: m[1] })] }; },
+    /* ----- foundations ----- */
+    classify: (p, a) => { const all = ['Natural', 'Whole', 'Integer', 'Rational', 'Irrational', 'Real'], got = a.split(/,\s*/); return got.every(g => all.includes(g)) && [{ kind: 'select', label: 'Sets', ask: 'Choose every set this number belongs to.', choices: all, correct: got.map(g => all.indexOf(g)) }]; },
+    ratirr: (p, a) => { const m = a.match(/^(Rational|Irrational): ([\s\S]*)$/); if (!m) return; const key = m[1] === 'Irrational' ? 'irrational' : /a repeating decimal$/.test(m[2]) ? 'ratRepeats' : /terminating decimal\)?$/.test(m[2]) ? 'ratEnds' : ''; return key && [either('Type', 'Is it rational or irrational?', 'Rational', 'Irrational', m[1] === 'Rational'), why(key)]; },
+    property: p => choicesOf(p, 'Property', /\?/.test(p.stem) ? '' : 'Which property does this show?'),
+    closure: (p, a, s) => {
+      const m = a.match(/^(Yes|No)\. /), op = /\b(sum|product)\b/.exec(s)?.[1]; if (!m || !op) return;
+      const key = /two irrational numbers can be rational/.test(a) ? 'irrTimesIrr' : /of two rational numbers is always rational/.test(a) ? 'ratPlusRat' : /an irrational number is always irrational/.test(a) ? 'ratPlusIrr' : '';
+      return key && [yesNo('Correct?', /^[^.]*? says/.test(s) ? 'Is the student correct?' : 'Is it correct?', m[1] === 'Yes'), why(key, { op }, `Why is the ${op} ${key === 'ratPlusIrr' ? 'irrational' : 'rational'}?`)];
+    },
+    root_pair: (p, a) => { const m = a.match(/^(Rational|Irrational)\. (?:The value is (\S+?)\.?|(.+))$/); return m && [typed('Simplify', 'Simplify it.', m[2] || m[3]), either('Type', 'Is it rational or irrational?', 'Rational', 'Irrational', m[1] === 'Rational')]; },
+    /* ----- equations ----- */
+    model_eq: (p, a) => { const m = a.match(/^(.+=.+), h = (\d+) hours\.$/); return m && { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [typed('Equation', 'Write an equation. Use h for the number of hours.', m[1]), typed('Hours', 'How many hours was it rented?', m[2])] }; },
+    err_dist: (p, a, s) => { const m = a.match(/^Line 2\. Multiply both terms by (\d+)\. (.+), so x = (\d+)\.$/), q = s.match(/1\. (.+?) 2\. (.+?) 3\. (.+?) Identify/); if (!m || !q) return; const n = q[1].match(/^\d+\(x \+ (\d+)\) = (\d+)$/); return n && { stem: 'A student solved an equation and made a mistake.', parts: [lineOf(q.slice(1), 1), why('distribute', { a: m[1], b: n[1], k: n[2] }, 'What went wrong?'), typed('Fix it', 'Write line 2 correctly.', m[2], { form: 'same' }), typed('Solve', 'What is the solution?', 'x = ' + m[3])] }; },
+    verify_eq: (p, a, s) => {
+      const m = a.match(/^(Correct|Incorrect)\. (x = \S+)$/), n = read(p.steps[0]).match(/left side is (\S+) and the right side is (\S+)\.$/), g = s.match(/says (x = \S+) solves (.+?)\. Check/); if (!m || !n || !g) return;
+      return { stem: cut(p.stem, / Check the claim[\s\S]*$/), parts: [typed('Check', `Put ${lt(g[1])} into the left side. What does it equal?`, n[1]), yesNo('Correct?', 'Is the student correct?', m[1] === 'Correct'), typed('Solution', 'What is the solution?', m[2])] };
+    },
+    solution_count: (p, a) => {
+      const kind = /only$/.test(a) ? 0 : a === 'No solution' ? 1 : a === 'Infinitely many solutions' ? 2 : -1; if (kind < 0) return;
+      const q = read(p.stem).match(/(\d+)\(x ([+−]) (\d+)\)/), n = kind && read(p.steps[1]).match(/cancel: (\S+) = (\S+?)\.$/); if (kind && (!q || !n)) return;
+      const ax = q && q[1] + 'x', left = kind && pick('choice', 'Solve', `Distribute, then subtract ${ax} from both sides. What is left?`, [[`${n[1]} = ${n[2]}`], [`${q[2] === '−' ? '−' : ''}${q[3]} = ${n[2]}`, `The ${q[1]} multiplies both terms inside the parentheses.`], [`${ax} ${n[1][0] === '−' ? '− ' + n[1].slice(1) : '+ ' + n[1]} = ${n[2]}`, `Subtract ${ax} from the left side too.`], ['x = 0', 'Both x-terms cancel, so no x is left.']]);
+      return { stem: cut(p.stem, /^Classify the solution set\. Justify your answer\.<br>/), parts: [{ kind: 'choice', label: 'How many?', ask: 'How many solutions does it have?', choices: ['One solution', 'No solution', 'Infinitely many solutions'], correct: kind, keep: true }, ...(kind ? [left, why(kind === 1 ? 'noSolution' : 'allSolutions')] : [typed('Solution', 'What is it?', a.replace(' only', ''))])] };
+    },
+    /* ----- inequalities ----- */
+    ineq_model: (p, a) => {
+      let m = a.match(/^(.+ [<>≤≥] \d+); (.) ([<>≤≥]) (\d+)$/); if (m) return { stem: p.stem, parts: [typed('Write it', 'Write the inequality.', m[1]), typed('Solve it', 'Solve it.', `${m[2]} ${m[3]} ${m[4]}`)] };
+      m = a.match(/^(.+) ([<>≤≥]) (\d+); (.+) = (\d+), and \5 is (?:not )?([a-z ]+) \3, so (yes|no)\.$/); if (!m || OPS[m[2]] !== m[6]) return;
+      const at = m[4].match(/\((\d+)\).*\((\d+)\)/), t = p.stem.match(/^([\s\S]*?Write an inequality for this situation\.)\s*([\s\S]+)$/); return at && t && { stem: t[1].replace(' Write an inequality for this situation.', ''), parts: [typed('Write it', 'Write an inequality for this situation.', `${m[1]} ${m[2]} ${m[3]}`), typed('Test it', `What is the left side when x = ${at[1]} and y = ${at[2]}?`, m[5]), yesNo('Decide', t[2], m[7] === 'yes')] };
+    },
+    test_ineq: (p, a, s) => { const m = a.match(/^(\S+) ([<>≤≥]) (\S+) is (true|false)\.$/), x = s.match(/^Is (x = \S+) a solution/); return m && x && { stem: cut(p.stem, /\s*Show substitution and state true or false\./), parts: [typed('Left side', `What does the left side equal when ${x[1]}?`, m[1]), typed('Right side', `What does the right side equal when ${x[1]}?`, m[3]), yesNo('Solution?', `Is ${x[1]} a solution?`, m[4] === 'true')] }; },
+    err_flip: (p, a, s) => { const m = a.match(/^Line 3\. (x > (\S+))\. Example: (\S+?)\.$/), q = s.match(/1\. (.+?) 2\. (.+?) 3\. (.+?) Locate/); return m && q && { stem: 'A student solved an inequality and made a mistake.', parts: [lineOf(q.slice(1), 2), why('flip', {}, 'What went wrong?'), typed('Fix it', 'Write line 3 correctly.', m[1]), typed('Test it', 'Give a value of x that is a solution.', m[3], { fits: [m[1]] })] }; },
+    two_budget: (p, a) => { const m = a.match(/^(.+ ≤ [\d.]+)\. At most (\d+) (\w+) of (\w+)\.$/), v = read(p.steps[0]).match(/^Use x for (\w+) and y for (\w+)/), t = p.stem.match(/^([\s\S]*?) Write a two-variable inequality\. ([\s\S]+)$/); return m && v && t && { stem: `${t[1]} ${t[2]}`, parts: [typed('Inequality', `Write an inequality. Use x for ${m[3]} of ${v[1]} and y for ${m[3]} of ${v[2]}.`, m[1]), typed('Most', `What is the greatest whole number of ${m[3]} of ${m[4]}?`, m[2])] }; },
+    ticket_goal: (p, a) => { const m = a.match(/^(.+ ≥ \d+)\. At least (\d+) regular tickets\.$/), t = p.stem.match(/^([\s\S]*?) Write an inequality\. ([\s\S]+)$/); return m && t && { stem: `${t[1]} ${t[2]}`, parts: [typed('Inequality', 'Write an inequality. Use r for regular tickets and v for VIP tickets.', m[1]), typed('Fewest', 'What is the fewest regular tickets needed?', m[2])] }; },
+    /* ----- functions ----- */
+    isfunc: (p, a) => /^(Function|Not a function): /.test(a) ? isFn(a[0] === 'F', /vertical line/.test(a)) : p.mcOnly ? choicesOf(p, 'Choose', '') : null,
+    domrange: (p, a) => { const m = a.match(/^Domain: (.+?) Range: (.+)$/); return m && domain(m[1], m[2]); },
+    trace_bounds: (p, a) => { const m = a.match(/^Domain (.+?) Range (.+?[\])]) (Yes|No)\. /); return m && { stem: p.stem.replace(/^State the domain and range[\s\S]*?Explain\. /, ''), parts: [...domain(m[1], m[2]), ...isFn(m[3] === 'Yes', true)] }; },
+    discrete_bounds: (p, a) => { const m = a.match(/^Domain (\{.+?\}) Range (\{.+?\}) (Yes|No)\. /); return m && { stem: p.stem.replace(/^List the domain[\s\S]*?a function\. /, ''), parts: [...domain(m[1], m[2]), ...isFn(m[3] === 'Yes')] }; },
+    maketable: (p, a) => tableOf(p, a.replace(/^y: /, '')),
+    piece_table: (p, a) => { const t = tableOf(p, a); return t && { stem: cut(p.stem, /<br>Complete the table\.$/), parts: t }; },
+    seq_arith: (p, a) => { const m = a.match(/^aₙ = (.+), or (.+)$/); return m ? [typed('Formula', 'Finish the formula: a<sub>n</sub> =', m[2], { accept: [m[1]] })] : recursion(p, a); }, seq_general: (p, a) => /^(Arithmetic|Geometric|Neither)/.test(a) ? choicesOf(p, 'Type', '') : recursion(p, a),
+    lin_table: (p, a) => { const m = a.match(/^(Yes|No)\. /); return m ? [yesNo('Linear?', 'Could this table represent a linear function?', m[1] === 'Yes'), why(m[1] === 'Yes' ? 'linear' : /x-value repeats/.test(a) ? 'notLinearRepeat' : 'notLinear')] : p.mcOnly ? choicesOf(p, 'Choose', '') : null; },
+    read_set: (p, a) => { const m = a.match(/^\(a\) (\S+) \(b\) (.+?) \(c\) \((\S+), (\S+)\) \(d\) (\S+)$/), q = read(p.stem).match(/\(a\) Find (f\(\S+\))\..*\(d\) Give its (minimum|maximum) value\./); return m && q && { stem: cut(p.stem, /\(a\)[\s\S]*$/), parts: [typed(q[1], `Find ${q[1]}.`, m[1]), typed('Inputs', 'Find every input with that same output.', m[2]), typed('Increasing', 'On what interval is f increasing?', `(${m[3]}, ${m[4]})`, { set: true, accept: [`[${m[3]}, ${m[4]}]`] }), typed(q[2] === 'minimum' ? 'Minimum' : 'Maximum', `What is the ${q[2]} value?`, m[5])] }; },
+    story_trip: (p, a) => { const m = a.match(/^\(a\) (\d+) min \(b\) (\d+) min \(c\) Returns to the start by minute (\d+) \(d\) (\d+) m$/); return m && { stem: cut(p.stem, /\(a\)[\s\S]*$/), parts: [typed('First stop', 'At what minute does it first stop?', m[1]), typed('Wait', 'How many minutes does it wait?', m[2]), pick('choice', 'Last part', 'What happens in the last part of the graph?', [['It returns to the start.'], ['It rolls down a hill.', 'The graph is not a picture of the ground. It shows distance from the start.'], ['It slows down until it stops.', 'The line is straight, so the speed stays the same. What happens to the distance?'], ['It keeps moving away from the start.', 'Check whether the distance is going up or down.']]), typed('Distance', 'How many meters does it travel altogether?', m[4])] }; },
+    practical: (p, a) => {
+      const d = a.match(/^Discrete\. D = \{(.+?)\}, R = \{(.+?)\}\. No\.$/), c = a.match(/^Continuous\. D = \[0, (\d+)\], R = \[0, (\d+)\]\. Yes\.$/); if (!d && !c) return; const n = +(d ? d[1].split(', ').pop() : c[1]), top = +(d ? d[2].split(', ').pop() : c[2]), step = top / n, list = (k, from = 0) => '{' + Array.from({ length: n + 1 - from }, (_, i) => (i + from) * k).join(', ') + '}';
+      const opts = (k, end) => d ? [[list(k)], [`[0, ${end}]`, 'That includes fractions of one. Can you have part of one here?'], [list(k, 1), 'Zero is possible too.']] : [[`[0, ${end}]`], [list(k), 'The values in between count too.'], [`[1, ${end}]`, 'It starts at zero.']];
+      return { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [either('Input', 'Is the input discrete or continuous?', 'Discrete', 'Continuous', !!d), pick('choice', 'Domain', 'What is the domain?', opts(1, n)), pick('choice', 'Range', 'What is the range?', opts(step, top)), yesNo('Connect?', 'Should the points on the graph be connected?', !d)] };
+    },
+    sequence_bridge: (p, a) => { const m = a.match(/^f\(n\) = (.+?) f\(1\) = (\S+), f\(n\) = f\(n − 1\) ([+−]) (\d+) for n ≥ 2\. f\((\d+)\) = (\S+)$/); return m && { stem: p.stem.replace(/^Write an explicit[\s\S]*?Find term \d+\./, 'This is an arithmetic sequence.'), parts: [typed('Explicit', 'Write an explicit rule. Start with f(n) =', 'f(n) = ' + m[1]), typed('First term', 'Now the recursive rule. What is f(1)?', m[2]), ruleStep('f(n)', 'f(n − 1)', m[3], +m[4]), typed('Term ' + m[5], `Find f(${m[5]}).`, m[6])] }; },
+    /* ----- linear functions ----- */
+    write_eq: (p, a) => { const m = a.match(/^(.+?) \(any point on the line works\), or (y = .+)$/); return m && [typed('Equation', '', m[1])]; },
+    linmodel: (p, a) => { if (p.response) {
+      const rule = read(p.stem).match(/function rule (\w) = (.+?) represents/), q = p.stem.match(/^([\s\S]*?)<br>Complete the table[\s\S]*?<br>([\s\S]+)$/), ys = p.keyResponse && cells(p.keyResponse.match(/<table[\s\S]*?<\/table>/)[0]), v = a.match(/^(.+?)\. When (\w) = 0/); if (!rule || !q || !ys || !v) return; const n = ys.length / 2, xs = ys.slice(1, n), y = ys.slice(n + 1).map(signed), m = y[1] - y[0], ax = firstPlane(8, [[m, y[0]]]), names = p.response.match(/aria-label="(.+?) versus (.+?) grid"/);
+      return ax && { stem: q[1], parts: [{ kind: 'table', label: 'Table', ask: 'Fill in the table.', xl: ys[0], yl: ys[n], xs, ys: ys.slice(n + 1) }, graph('Graph', 'Graph the rule. ' + LINE, 'line', { e: `y = ${m < 0 ? '−' : ''}${Math.abs(m)}x + ${y[0]}`, ax, names: names.slice(1).map(t => t.replace(/ \(.*$/, '')) }), typed('Start', q[2], v[1])] };
+    } const m = a.match(/^(\w = .+); (\S+)$/); if (m) { const x = read(p.stem).match(/find (\w) when (\w = \d+)\.$/); return x && { stem: cut(p.stem, /<br><b>Write an equation, then[\s\S]*$/), parts: [typed('Equation', 'Write an equation.', m[1]), typed('Predict', `Find ${x[1]} when ${x[2]}.`, m[2])] }; } return /What does the (slope|y-intercept) represent/.test(p.stem) ? choicesOf(p, 'Meaning', '') : null; },
+    parallel: (p, a) => { const m = a.match(/^(Parallel|Not parallel): (same slope|they are the same line|the slopes are different)/); if (m) return [yesNo('Parallel?', '', m[1] === 'Parallel'), why({ s: 'parallel', t: m[2] === 'they are the same line' ? 'sameLine' : 'crossing' }[m[1] === 'Parallel' ? 's' : 't'])]; const q = a.match(/^(y = .+?) \(or .+\)$/); return q ? [typed('Equation', '', q[1])] : null; },
+    initial: (p, a) => { const m = a.match(/^C\(v\) = (\d+)v \+ (\d+)\. .*Total \$(\d+)\.$/); return m && { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [typed('Rule', 'Write a rule for the cost C of v visits.', `C = ${m[1]}v + ${m[2]}`), meaning(`What does the ${m[1]} mean?`, 'The price of each visit', 'The one-time fee', 'The number of visits', 'The total cost'), typed('15 visits', 'What is the cost for 15 visits, in dollars?', m[3])] }; },
+    commission_pair: (p, a) => { const m = a.match(/^P = (\d+)n \+ (\d+)\. .* (\d+) bookings\.$/), g = read(p.stem).match(/needed for \$(\d+)\.$/); return m && g && { stem: cut(p.stem, / Write the pay rule[\s\S]*$/), parts: [typed('Rule', 'Write a rule for the weekly pay P with n bookings.', `P = ${m[1]}n + ${m[2]}`), meaning(`What does the ${m[2]} mean?`, 'The weekly base salary', 'The pay for each booking', 'The number of bookings', 'The total pay'), typed('Bookings', `How many bookings are needed to earn $${g[1]}?`, m[3])] }; },
+    profit_goal: (p, a) => { const m = a.match(/^(P = .+)\. At least (\d+) packs\.$/), t = p.stem.match(/^([\s\S]*?) Write a profit rule\. ([\s\S]+)$/); return m && t && { stem: t[1], parts: [typed('Rule', 'Write a rule for the profit P from n packs.', m[1]), typed('Packs', t[2], m[2])] }; },
+    temperature_pair: (p, a) => { const m = a.match(/^(F = .+) and (\S+)°C\.$/), q = read(p.stem).match(/corresponds to (\S+)°F\?/); return m && q && { stem: p.stem.replace(/^Use the two[\s\S]*?°F\?/, 'These two readings are on the same line.'), parts: [typed('Rule', 'Write a linear rule for F in terms of C.', m[1]), typed('Celsius', `What Celsius reading matches ${q[1]}°F?`, m[2])] }; },
+    race_segments: (p, a) => { const m = a.match(/^(\d+) s stopped\. Faster from (\d+) to (\d+) s\.$/), r = read(p.steps[1]).match(/= (\d+) m\/s\. Last speed .* = (\d+) m\/s\.$/), t = cells(p.stem).slice(1, 5).map(Number); if (!m || !r || t.length < 4) return; const seg = [[0, 1], [1, 2], [2, 3]].map(([i, j]) => `${t[i]} to ${t[j]} s`), at = seg.indexOf(`${m[2]} to ${m[3]} s`); return at >= 0 && { stem: p.stem.replace(/ How long was the stop\?[\s\S]*?Justify with rates\./, ''), parts: [typed('Stop', 'How many seconds did the stop last?', m[1]), typed('First speed', `What was the speed from ${t[0]} to ${t[1]} seconds, in meters per second?`, r[1]), typed('Last speed', `What was the speed from ${t[2]} to ${t[3]} seconds, in meters per second?`, r[2]), { kind: 'choice', label: 'Faster', ask: 'When was the cyclist fastest?', choices: seg, correct: at, keep: true }] }; },
+    line_point_dual: (p, a) => { const m = a.match(/^(y [+−] \d+ = .+?\)) (y = .+)$/); return m && { stem: p.stem.replace(/^Use the marked point[\s\S]*?slope-intercept form\. /, ''), parts: [typed('Point-slope', 'Use the marked point to write the line in point-slope form.', m[1], { form: 'ps' }), typed('Slope-intercept', 'Now write it in slope-intercept form.', m[2])] }; },
+    /* ----- systems ----- */
+    sys_count: (p, a) => { const kind = ['One solution', 'No solution', 'Infinitely many solutions'].findIndex(t => a.startsWith(t)); return kind >= 0 && [{ kind: 'choice', label: 'How many?', ask: 'How many solutions does the system have?', choices: ['One solution', 'No solution', 'Infinitely many solutions'], correct: kind, keep: true }, why(['sysOne', 'sysNone', 'sysAll'][kind])]; },
+    sys_check: (p, a) => { const m = a.match(/^(Yes|No): it makes (both|only the first|only the second|neither) true/), q = read(p.prompt).match(/^Is (\(.+\)) a solution\?$/); if (!m || !q) return; const one = m[2] === 'both' || /first/.test(m[2]), two = m[2] === 'both' || /second/.test(m[2]); return { prompt: '', parts: [yesNo('First', `Does ${q[1]} make the first one true?`, one), yesNo('Second', `Does ${q[1]} make the second one true?`, two), yesNo('Solution?', `Is ${q[1]} a solution of the system?`, one && two)] }; },
+    ineq_pts: (p, a) => null, // built in partsFor, because it needs the boundary lines
+    sys_word: (p, a, s, html) => {
+      if (p.response) {
+        const t = read(p.stem), q = [...t.matchAll(/\$([\d.]+) (?:to join|per week) plus \$([\d.]+) per (visit|watch)/g)].map(m => [+m[2], +m[1], m[3]]), at = a.slice(a.lastIndexOf('=')).match(/: \$?(\d+) .*: \$(\d+)$/) ; if (q.length !== 2 || !at) return; const gym = q[0][2] === 'visit', ax = firstPlane(12, q), who = gym ? ['Gym A', 'Gym B'] : ['Plan A', 'Plan B'], e = q.map(([m, b]) => `y = ${m}x + ${b}`), names = [gym ? 'visits' : 'watches', gym ? 'cost' : 'pay'];
+        return ax && [...e.map((r, i) => typed(who[i], `Write an equation for ${who[i]}. Use x for the number of ${names[0]} and y for the ${gym ? 'cost' : 'weekly pay'}.`, r)), ...e.map((r, i) => graph('Graph ' + 'AB'[i], `Graph ${who[i]}. ${LINE}`, 'line', { e: r, ax, names })), typed(gym ? 'Visits' : 'Watches', `For how many ${names[0]} are they the same?`, at[1]), typed(gym ? 'Cost' : 'Pay', `What is the ${gym ? 'cost' : 'weekly pay'} at that point?`, '$' + at[2])];
+      } const sys = html.match(/<span class="sys"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>(?=<\/span>)/), eq = sys && [read(sys[1]), read(sys[2])]; if (!eq) return p.choices && /Which system/.test(p.stem) ? choicesOf(p, 'System', '') : null;
+      const rest = a.slice(a.indexOf(eq[1]) + eq[1].length).trim(); let x, y, nx, ny, let_ = a.match(/^Let x represent (.+?) and y represent (.+?)(?: \(in dollars\))?\./), m;
+      if (let_ && (m = rest.match(/^(.+?): (\$?\S+) (.+?): (\$?\S+)$/))) { nx = let_[1]; x = m[2]; ny = let_[2]; y = m[4]; } else if (!let_ && (m = rest.match(/one (.+?) costs (\$\S+) and one (.+?) costs (\$\S+?)\.$/))) { nx = 'the cost of one ' + m[1]; x = m[2]; ny = 'the cost of one ' + m[3]; y = m[4]; } else return p.choices && !rest ? choicesOf(p, 'System', '') : null;
+      const wrong = badSystems(sys[1], sys[2], eq); return wrong && { parts: [pick('choice', 'System', `Let x = ${nx} and y = ${ny}. Which system fits?`, wrong), typed('Find x', `Find x, ${nx}.`, x), typed('Find y', `Find y, ${ny}.`, y)] };
+    },
+    break_even: (p, a) => { const m = a.match(/^(A = .+?), (B = .+?)\. At (\d+) visits both cost \$(\d+)\. Plan (A|B) is cheaper afterward\.$/); return m && { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [typed('Plan A', 'Write a rule for the cost A of v visits with Plan A.', m[1]), typed('Plan B', 'Write a rule for the cost B of v visits with Plan B.', m[2]), typed('Equal', 'After how many visits are the costs equal?', m[3]), either('Cheaper', 'Which plan is cheaper after that?', 'Plan A', 'Plan B', m[5] === 'A')] }; },
+    feasible: (p, a) => { const m = a.match(/^(s \+ l ≥ \d+), (.+ ≤ \d+) with nonnegative integers\. At most (\d+) large\. Buy (\d+) small and \3 large\.$/); return m && { stem: cut(p.stem, / \(a\)[\s\S]*$/), parts: [typed('Count', 'Use s for small prizes and l for large prizes. Write an inequality for the number of prizes.', m[1]), typed('Money', 'Use s and l again. Write an inequality for the money.', m[2]), typed('Most large', 'What is the greatest number of large prizes possible?', m[3]), typed('Small', `If you buy ${m[3]} large prizes, how many small prizes should you buy?`, m[4])] }; },
+    system_check_error: (p, a, s) => { const m = a.match(/The solution is (\(.+\))\.$/), c = s.match(/and x \+ (\d+)y = /); return m && c && { stem: cut(p.stem, / Explain the error and solve the system\.$/), parts: [why('substitute', { c: c[1] }, 'What went wrong?'), typed('Solve', 'What is the solution of the system?', m[1])] }; }
+  };
+
+  function lineOf(lines, wrong) { return { kind: 'line', label: 'Find it', ask: 'Tap the first line that is wrong.', choices: lines.map((l, i) => `${i + 1}. ${lt(l)}`), correct: wrong, keep: true }; }
+  function meaning(ask, right, b, c, d) { return pick('choice', 'Meaning', ask, [[right], [b, 'That is the other number in the rule.'], [c, 'That is the variable.'], [d, 'That is what the whole rule finds.']]); }
+  function tableOf(p, list) { const at = p.response?.match(/<table[\s\S]*?<\/table>/)?.[0]; if (!at || /<svg/.test(p.response)) return null; const wide = /hxyt/.test(at), c = cells(at), half = c.length / 2, xs = wide ? c.slice(1, half) : c.slice(2).filter((_, i) => i % 2 === 0), ys = list.split(/,\s*/); return xs.length === ys.length && xs.length > 1 && [{ kind: 'table', label: 'Table', ask: 'Fill in the table.', xl: 'x', yl: 'y', xs, ys }]; }
+  function ruleStep(now, before, sign, d) { const s = v => `${now} = ${before} ${v}`, flip = sign === '+' ? '−' : '+'; return pick('choice', 'Rule', 'Which rule gives the next term?', [[s(`${sign} ${d}`)], [s(`${flip} ${d}`), 'Check whether the terms go up or down.'], [`${now} = ${sign === '−' ? '−' : ''}${d === 1 ? 2 : d} · ${before}`, 'The same number is added each time, not multiplied.']]); }
+  // a₁ = 3; aₙ = aₙ₋₁ − 4   or   a₁ = 3; aₙ = 4aₙ₋₁
+  function recursion(p, a) {
+    let m = a.match(/^a₁ = (\S+); aₙ = aₙ₋₁ ([+−]) (\d+)$/); const first = v => typed('First term', 'The recursive rule needs a first term. What is a<sub>1</sub>?', v), A = 'a<sub>n</sub>', B = 'a<sub>n−1</sub>'; if (m) return [first(m[1]), ruleStep(A, B, m[2], +m[3])];
+    m = a.match(/^a₁ = (\S+); aₙ = (−?\d+)aₙ₋₁$/); if (!m) return null; const r = signed(m[2]), a1 = signed(m[1]), add = a1 * r - a1, plus = v => (v < 0 ? '− ' : '+ ') + Math.abs(v), other = r === 2 ? 3 : 2;
+    return [first(m[1]), pick('choice', 'Rule', 'Which rule gives the next term?', [[`${A} = ${show(r)}${B}`], [`${A} = ${B} ${plus(add)}`, 'That works once. Check the next pair of terms.'], [`${A} = ${show(other)}${B}`, 'Divide a term by the one before it.']])];
+  }
+  const sysHtml = (a, b) => `<span class="m"><span class="sys"><span>${a}</span><span>${b}</span></span></span>`;
+  // Wrong systems made from the right one: totals swapped, numbers in front of x and y swapped, one sign changed
+  function badSystems(h1, h2, eq) {
+    const parse = t => { const m = t.replace(/\s/g, '').match(/^(\d*\.?\d*)x([+−])(\d*\.?\d*)y=(−?[\d.]+)$/) || t.replace(/\s/g, '').match(/^x=y([+−])([\d.]+)$/); if (!m) return null; return m.length === 5 ? [m[1] === '' ? 1 : +m[1], (m[2] === '−' ? -1 : 1) * (m[3] === '' ? 1 : +m[3]), m[4]] : [1, -1, (m[1] === '−' ? '−' : '') + m[2]]; };
+    const A = parse(eq[0]), B = parse(eq[1]); if (!A || !B) return null; const co = (k, v) => (Math.abs(k) === 1 ? '' : Math.abs(k)) + `<i>${v}</i>`, line = ([a, b, c]) => `${a < 0 ? '−' : ''}${co(a, 'x')} ${b < 0 ? '−' : '+'} ${co(b, 'y')} = ${c}`, key = (P, Q) => [P, Q].map(L => { const s = L[0] < 0 || (!L[0] && L[1] < 0) ? -1 : 1; return [L[0] * s, L[1] * s, signed(L[2]) * s].join(); }).sort().join('|'), seen = new Set([key(A, B)]), out = [];
+    for (const [P, Q, note] of [[[A[0], A[1], B[2]], [B[0], B[1], A[2]], 'Match each total with its own sentence.'], [[A[1] < 0 ? -A[1] : A[1], A[1] < 0 ? -A[0] : A[0], A[2]], [B[1] < 0 ? -B[1] : B[1], B[1] < 0 ? -B[0] : B[0], B[2]], 'Check which number goes with x and which goes with y.'], [A, [B[0], -B[1], B[2]], 'Check the sign in the second equation.'], [[A[0], -A[1], A[2]], B, 'Check the sign in the first equation.']]) { const k = key(P, Q); if (!seen.has(k) && out.length < 3) { seen.add(k); out.push([sysHtml(line(P), line(Q)), note]); } }
+    return out.length === 3 ? [[sysHtml(line(A), line(B))], ...out] : null; // all four are written the same way, so the style gives nothing away
+  }
+
+  function partsFor(id, p, answerHtml) {
+    try {
+      let r;
+      if (id === 'ineq_pts') { const ls = p._lines; if (!ls) return null; const fits = ls, sys = ls.length > 1; r = [typed('Solution', `Type any point that is a solution${sys ? ' of the system' : ''}. Write it like (2, 3).`, read(answerHtml).match(/for example (\(.+?\))/)[1], { fits }), typed('Not one', 'Type any point that is <b>not</b> a solution.', read(answerHtml).match(/for example (\([^)]+\))$/)[1], { fits, not: true })]; }
+      else { const f = READ[id]; if (!f) return null; r = f(p, read(answerHtml), read(p.stem), answerHtml); }
+      if (!r) return null; const o = Array.isArray(r) ? { parts: r } : r; return o.parts?.length && o.parts.every(Boolean) ? o : null;
+    } catch (e) { return null; }
+  }
+  return { partsFor, REASONS };
+})();
+// A written question also lists its parts. partStemHtml leaves out the (a), (b), (c) directions, because each part has its own.
+const partsOut=(id,p)=>{const r=PARTS67.partsFor(id,p,openAns(p));return r?{partStemHtml:r.stem??p.stem,partPromptHtml:r.prompt??(id.startsWith('seq_')||!r.parts[0].ask?p.openPrompt?.trim()||p.prompt:''),parts:r.parts}:{}}
 function bank64(form,filter='all'){
  const ps=resolveAll(form),order=slots(form,[],ps),questions=[],skipped=[]
  let pos=0
@@ -8959,7 +9168,7 @@ function bank64(form,filter='all'){
  if(/<img\b/i.test(html)){skip('Attached picture');continue}
  if(filter==='text'&&(!mc||!typed46(p.stem)||choices.some(v=>!typed46(v))||/<svg|<table/.test(prompt))){skip('Written response or graphic');continue}
  if([prompt,p.stem,answer,response,worked,...choices,...(p.steps||[])].some(h=>h.length>80000)){skip('Large figure');continue}
- questions.push({id:form+'-'+pos,position:pos,skill:it.typeId,name:E.byId[it.typeId].name,unit:E.byId[it.typeId].unit,lesson:lessons.filter(x=>x[1].split(' ').includes(it.typeId)).map(x=>x[0]),format:mc?'choice':'written',directions:sec.directions||'',promptHtml:prompt,stemHtml:p.stem,responseHtml:response,text:typed46(p.stem),choicesHtml:choices,choicesText:choices.map(typed46),labels:choices.map((_,i)=>choiceLabel(i)),correctIndex:correct,answerHtml:answer,keyResponseHtml:worked,answerText:typed46(answer),stepsHtml:p.steps||[],points:ptsOf(it,sec)})
+ questions.push({id:form+'-'+pos,position:pos,skill:it.typeId,name:E.byId[it.typeId].name,unit:E.byId[it.typeId].unit,lesson:lessons.filter(x=>x[1].split(' ').includes(it.typeId)).map(x=>x[0]),format:mc?'choice':'written',directions:sec.directions||'',promptHtml:prompt,stemHtml:p.stem,responseHtml:response,text:typed46(p.stem),choicesHtml:choices,choicesText:choices.map(typed46),labels:choices.map((_,i)=>choiceLabel(i)),correctIndex:correct,answerHtml:answer,keyResponseHtml:worked,answerText:typed46(answer),stepsHtml:p.steps||[],points:ptsOf(it,sec),...(mc?{}:partsOut(it.typeId,p))})
  }
  return {schema:'mathengine.play.v1',engine:E.ENGINE_VERSION,title:state.title,form,questions,skipped}
 }
@@ -9017,7 +9226,7 @@ const format64=`MathEngine • mathengine.play.v1
 Open Practice.html in Chrome to use the example player. The player already contains the selected questions. Use Open question bank to swap in another .play.json file. No installation is needed.
 
 For developers
-Read questions in array order. Use directions as plain text. Render promptHtml, stemHtml and responseHtml as sanitized HTML, including inline SVG. For choice items, display choicesHtml in order. correctIndex starts at zero. If you shuffle choices, remap the index. Written items use null and need self-check or teacher review. answerHtml, keyResponseHtml and stepsHtml contain the key. Plain text fields may be null for visual items. The skipped list gives source positions and reasons. math.css supplies the math styles. Filter by unit, skill, lesson or format. Stable IDs refer to positions within this export.
+Read questions in array order. Use directions as plain text. Render promptHtml, stemHtml and responseHtml as sanitized HTML, including inline SVG. For choice items, display choicesHtml in order. correctIndex starts at zero. If you shuffle choices, remap the index. Written items use null and need self-check or teacher review. Written items may also have parts: an ordered list of choice, reason, select, line, typed, table and graph steps, each with its own answer. Show partStemHtml above them. answerHtml, keyResponseHtml and stepsHtml contain the key. Plain text fields may be null for visual items. The skipped list gives source positions and reasons. math.css supplies the math styles. Filter by unit, skill, lesson or format. Stable IDs refer to positions within this export.
 
 These files include solutions. Use them for practice. A game must implement this format before loading a bank.`
 studioTabs['Play bank']=()=>'<div class="lab5"><h2>Game export · Form '+state.version+'</h2><p>Export the active worksheet or try its questions in a standalone practice player. Keys are included. Use this for practice only.</p>'+selection('scope64','Question types',[['all','All supported questions'],['mc','Multiple choice only'],['text','Text-only multiple choice']])+action('inspect64','Preview')+action('json64','Question bank JSON')+action('html64','Practice player HTML')+action('zip64','Developer ZIP')+'<div id="report64"></div></div>'
@@ -9087,7 +9296,7 @@ const hints66 = {
   word_eq: 'Find the word that means “equals.” Write each side.',
   ineq_member: 'Substitute each choice, or solve first.',
   abs_eq: 'Find the vertex. Which way does the graph open?',
-  lin_table: 'Does y change at the same rate each time x changes?',
+  lin_table: 'Is the rate of change (slope) constant? Does any x-value repeat?',
   on_line: 'Substitute x. Do you get the matching y?',
   parallel: 'How are the slopes related?',
   horiz_vert: 'Sketch the line. Which coordinate never changes?',
